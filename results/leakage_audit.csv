@@ -1,0 +1,4 @@
+scenario,recording_auc,subject_auc_mean
+"CORRECT: grouped CV, selection inside folds",0.8593472960992907,0.8803191489361701
+LEAKY: recordings split independently (StratifiedKFold),0.9662289450354609,0.9873670212765957
+LEAKY: feature selection on full data before grouped CV,0.8797466016548463,0.9026761968085106

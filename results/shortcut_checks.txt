@@ -1,0 +1,20 @@
+
+[1] lightgbm: PD-vs-healthy AUC inside each sex (sex-only baseline AUC = 0.605)
+        n_PD  n_HC    auc  auc_sd  sensitivity  specificity auc_ci95_repeat1
+group                                                                      
+all     188    64  0.871   0.025        0.810        0.771        0.84-0.93
+men     107    23  0.853   0.049        0.860        0.652        0.81-0.94
+women    81    41  0.878   0.010        0.745        0.837        0.81-0.95
+
+[2] Voice features (gender column removed) predict speaker sex: subject AUC = 0.955, accuracy = 0.881
+
+[3] lightgbm default params, same folds: subject AUC with gender column = 0.887, without = 0.876
+
+[4] AUC from one recording (all recordings scored separately) = 0.851; first recording only = 0.853; three recordings, soft voting = 0.871
+
+[5] Using sensitivity=0.810, specificity=0.771:
+  prevalence   PPV   NPV  false_alarms_per_true_case
+      0.010 0.034 0.998                      27.999
+      0.050 0.157 0.987                       5.374
+      0.200 0.469 0.942                       1.131
+      0.746 0.912 0.580                       0.096

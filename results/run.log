@@ -1,0 +1,90 @@
+10:42:29 | Config: {"data": "data/parkinsons_speech.xlsx", "out": "results", "id_col": "id", "target_col": "class", "recordings_per_subject": 3, "models": ["enet_logreg", "svm_rbf", "random_forest", "xgboost", "lightgbm"], "cv": "sgkf", "n_splits": 5, "repeats": 3, "inner_splits": 3, "tune": true, "threshold": "youden_inner", "corr_threshold": 0.95, "corr_method": "spearman", "early_fusion": true, "leakage_audit": true, "final_model": true, "final_aggregator": "mean", "bootstrap": 2000, "seed": 42, "n_jobs": -1}
+10:42:33 | Loaded 756 recordings x 753 features | 252 subjects (188 PD, 64 healthy) | recordings/subject: {3: 252} | missing cells: 0
+10:42:33 | Outer folds (repeat 1), all verified subject-disjoint:
+ fold  test_subjects  test_PD  test_HC  test_recordings  train_subjects  subject_overlap
+    0             51       38       13              153             201                0
+    1             50       38       12              150             202                0
+    2             51       38       13              153             201                0
+    3             50       37       13              150             202                0
+    4             50       37       13              150             202                0
+10:42:33 | Nested, subject-grouped CV (late fusion: 1 row per recording)
+10:44:49 |   enet_logreg                  15 outer folds in 136s
+10:46:27 |   svm_rbf                      15 outer folds in 98s
+10:49:58 |   random_forest                15 outer folds in 211s
+10:52:07 |   xgboost                      15 outer folds in 129s
+10:54:09 |   lightgbm                     15 outer folds in 122s
+10:54:09 | Nested CV (early fusion: features averaged per subject, 1 row per subject)
+10:55:21 |   enet_logreg [early fusion]   15 outer folds in 72s
+10:56:12 |   svm_rbf [early fusion]       15 outer folds in 51s
+10:58:31 |   random_forest [early fusion] 15 outer folds in 139s
+10:59:45 |   xgboost [early fusion]       15 outer folds in 74s
+11:00:56 |   lightgbm [early fusion]      15 outer folds in 71s
+11:00:56 | Pooled out-of-fold metrics (mean ± sd over 3 repeat(s)):
+                       model              level       roc_auc   sensitivity   specificity            f1 balanced_accuracy           mcc
+                 enet_logreg          recording 0.829 ± 0.017 0.783 ± 0.017 0.693 ± 0.015 0.829 ± 0.013     0.738 ± 0.016 0.438 ± 0.033
+                 enet_logreg subject_logit_mean 0.851 ± 0.016 0.801 ± 0.014 0.708 ± 0.048 0.843 ± 0.010     0.755 ± 0.024 0.473 ± 0.040
+                 enet_logreg   subject_majority 0.794 ± 0.015 0.798 ± 0.017 0.724 ± 0.019 0.843 ± 0.012     0.761 ± 0.015 0.482 ± 0.030
+                 enet_logreg       subject_mean 0.855 ± 0.012 0.810 ± 0.020 0.698 ± 0.052 0.847 ± 0.011     0.754 ± 0.023 0.475 ± 0.037
+                 enet_logreg     subject_median 0.853 ± 0.012 0.809 ± 0.036 0.724 ± 0.048 0.850 ± 0.016     0.766 ± 0.014 0.496 ± 0.024
+  enet_logreg [early fusion]       subject_mean 0.826 ± 0.017 0.801 ± 0.011 0.703 ± 0.034 0.843 ± 0.012     0.752 ± 0.022 0.468 ± 0.041
+                    lightgbm          recording 0.851 ± 0.018 0.798 ± 0.015 0.738 ± 0.025 0.846 ± 0.013     0.768 ± 0.019 0.494 ± 0.037
+                    lightgbm subject_logit_mean 0.871 ± 0.020 0.805 ± 0.046 0.750 ± 0.056 0.851 ± 0.020     0.777 ± 0.006 0.515 ± 0.011
+                    lightgbm   subject_majority 0.826 ± 0.027 0.809 ± 0.016 0.740 ± 0.039 0.852 ± 0.015     0.774 ± 0.026 0.507 ± 0.049
+                    lightgbm       subject_mean 0.871 ± 0.021 0.810 ± 0.029 0.771 ± 0.060 0.858 ± 0.009     0.791 ± 0.017 0.536 ± 0.018
+                    lightgbm     subject_median 0.865 ± 0.020 0.817 ± 0.011 0.745 ± 0.041 0.858 ± 0.005     0.781 ± 0.017 0.522 ± 0.026
+     lightgbm [early fusion]       subject_mean 0.870 ± 0.015 0.810 ± 0.050 0.750 ± 0.034 0.854 ± 0.026     0.780 ± 0.015 0.522 ± 0.042
+               random_forest          recording 0.841 ± 0.008 0.798 ± 0.023 0.698 ± 0.024 0.840 ± 0.013     0.748 ± 0.013 0.461 ± 0.027
+               random_forest subject_logit_mean 0.855 ± 0.009 0.798 ± 0.016 0.724 ± 0.045 0.843 ± 0.004     0.761 ± 0.015 0.482 ± 0.020
+               random_forest   subject_majority 0.804 ± 0.017 0.787 ± 0.024 0.714 ± 0.019 0.835 ± 0.015     0.750 ± 0.014 0.461 ± 0.030
+               random_forest       subject_mean 0.856 ± 0.010 0.789 ± 0.009 0.729 ± 0.015 0.839 ± 0.003     0.759 ± 0.003 0.475 ± 0.003
+               random_forest     subject_median 0.852 ± 0.009 0.809 ± 0.038 0.688 ± 0.022 0.844 ± 0.022     0.748 ± 0.018 0.466 ± 0.042
+random_forest [early fusion]       subject_mean 0.846 ± 0.015 0.766 ± 0.030 0.781 ± 0.046 0.832 ± 0.020     0.774 ± 0.026 0.494 ± 0.049
+                     svm_rbf          recording 0.818 ± 0.014 0.755 ± 0.007 0.708 ± 0.030 0.814 ± 0.008     0.732 ± 0.017 0.419 ± 0.031
+                     svm_rbf subject_logit_mean 0.841 ± 0.015 0.778 ± 0.016 0.745 ± 0.039 0.835 ± 0.013     0.762 ± 0.023 0.476 ± 0.042
+                     svm_rbf   subject_majority 0.787 ± 0.021 0.778 ± 0.005 0.729 ± 0.037 0.832 ± 0.008     0.754 ± 0.020 0.463 ± 0.034
+                     svm_rbf       subject_mean 0.841 ± 0.015 0.780 ± 0.014 0.750 ± 0.046 0.837 ± 0.013     0.765 ± 0.027 0.482 ± 0.047
+                     svm_rbf     subject_median 0.838 ± 0.011 0.775 ± 0.015 0.729 ± 0.048 0.830 ± 0.012     0.752 ± 0.025 0.459 ± 0.043
+      svm_rbf [early fusion]       subject_mean 0.834 ± 0.023 0.796 ± 0.044 0.703 ± 0.000 0.839 ± 0.028     0.750 ± 0.022 0.464 ± 0.051
+                     xgboost          recording 0.839 ± 0.014 0.787 ± 0.015 0.731 ± 0.025 0.838 ± 0.006     0.759 ± 0.005 0.474 ± 0.005
+                     xgboost subject_logit_mean 0.858 ± 0.015 0.807 ± 0.024 0.734 ± 0.038 0.850 ± 0.009     0.771 ± 0.010 0.502 ± 0.014
+                     xgboost   subject_majority 0.816 ± 0.009 0.796 ± 0.005 0.729 ± 0.027 0.843 ± 0.003     0.763 ± 0.012 0.484 ± 0.018
+                     xgboost       subject_mean 0.860 ± 0.015 0.775 ± 0.014 0.755 ± 0.027 0.834 ± 0.008     0.765 ± 0.012 0.481 ± 0.021
+                     xgboost     subject_median 0.849 ± 0.016 0.803 ± 0.004 0.724 ± 0.029 0.847 ± 0.007     0.764 ± 0.017 0.488 ± 0.029
+      xgboost [early fusion]       subject_mean 0.838 ± 0.025 0.764 ± 0.038 0.724 ± 0.070 0.822 ± 0.034     0.744 ± 0.053 0.444 ± 0.099
+11:00:56 | Ranking by subject-level AUC (soft voting):
+                       model  roc_auc_mean  roc_auc_sd
+                    lightgbm         0.871       0.021
+     lightgbm [early fusion]         0.870       0.015
+                     xgboost         0.860       0.015
+               random_forest         0.856       0.010
+                 enet_logreg         0.855       0.012
+random_forest [early fusion]         0.846       0.015
+                     svm_rbf         0.841       0.015
+      xgboost [early fusion]         0.838       0.025
+      svm_rbf [early fusion]         0.834       0.023
+  enet_logreg [early fusion]         0.826       0.017
+11:01:06 | Subject-level 95% bootstrap CIs, lightgbm (soft voting, repeat 1, 2000 resamples):
+                   point  ci_low  ci_high
+roc_auc            0.888   0.836    0.933
+pr_auc             0.948   0.907    0.977
+sensitivity        0.787   0.727    0.842
+specificity        0.797   0.692    0.887
+precision          0.919   0.876    0.958
+f1                 0.848   0.806    0.885
+balanced_accuracy  0.792   0.735    0.847
+mcc                0.529   0.423    0.632
+accuracy           0.790   0.738    0.837
+11:01:06 | Leakage audit with lightgbm ...
+11:01:22 | Leakage audit (same model, no tuning):
+                                               scenario  recording_auc  subject_auc_mean
+            CORRECT: grouped CV, selection inside folds          0.859             0.880
+LEAKY: recordings split independently (StratifiedKFold)          0.966             0.987
+LEAKY: feature selection on full data before grouped CV          0.880             0.903
+11:01:22 | Refitting lightgbm on all 252 subjects ...
+11:01:43 | Saved final_model.joblib | params={'clf__num_leaves': 15, 'select__max_features': 150} | 150 features used | thresholds: recording=0.826, subject(mean)=0.737
+11:01:43 | predict_subjects() demo on the first 3 subjects (training data, so optimistic):
+ subject_id  pd_score  n_recordings prediction
+          1     0.995             3         PD
+          2     0.995             3         PD
+          3     0.986             3         PD
+11:01:43 | All outputs written to /home/claude/Parkinson-s/results

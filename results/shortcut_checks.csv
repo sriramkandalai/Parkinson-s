@@ -1,0 +1,9 @@
+,0
+sex_only_auc,0.6048869680851063
+voice_predicts_sex_auc,0.9546027742749054
+voice_predicts_sex_acc,0.8809523809523809
+auc_with_gender_col,0.8870511968085106
+auc_without_gender_col,0.8758311170212766
+auc_one_recording,0.8509591706067771
+auc_first_recording,0.8525044326241136
+auc_three_soft_vote,0.8709275265957448

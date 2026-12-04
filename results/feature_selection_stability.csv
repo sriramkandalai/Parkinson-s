@@ -1,0 +1,2983 @@
+feature,selection_frequency,model
+gender,1.0,enet_logreg
+GQ_prc5_95,1.0,enet_logreg
+IMF_SNR_SEO,1.0,enet_logreg
+mean_MFCC_2nd_coef,1.0,enet_logreg
+mean_MFCC_7th_coef,1.0,enet_logreg
+std_delta_log_energy,1.0,enet_logreg
+std_8th_delta,1.0,enet_logreg
+std_9th_delta,1.0,enet_logreg
+tqwt_energy_dec_25,1.0,enet_logreg
+tqwt_energy_dec_26,1.0,enet_logreg
+tqwt_entropy_shannon_dec_25,1.0,enet_logreg
+tqwt_entropy_log_dec_34,1.0,enet_logreg
+tqwt_TKEO_std_dec_6,1.0,enet_logreg
+tqwt_medianValue_dec_10,1.0,enet_logreg
+tqwt_meanValue_dec_1,1.0,enet_logreg
+tqwt_meanValue_dec_2,1.0,enet_logreg
+tqwt_meanValue_dec_3,1.0,enet_logreg
+tqwt_meanValue_dec_4,1.0,enet_logreg
+tqwt_meanValue_dec_5,1.0,enet_logreg
+tqwt_meanValue_dec_6,1.0,enet_logreg
+tqwt_meanValue_dec_7,1.0,enet_logreg
+tqwt_meanValue_dec_8,1.0,enet_logreg
+tqwt_meanValue_dec_9,1.0,enet_logreg
+tqwt_meanValue_dec_10,1.0,enet_logreg
+tqwt_meanValue_dec_11,1.0,enet_logreg
+tqwt_meanValue_dec_12,1.0,enet_logreg
+tqwt_meanValue_dec_13,1.0,enet_logreg
+tqwt_meanValue_dec_14,1.0,enet_logreg
+tqwt_meanValue_dec_15,1.0,enet_logreg
+tqwt_meanValue_dec_16,1.0,enet_logreg
+tqwt_meanValue_dec_17,1.0,enet_logreg
+tqwt_meanValue_dec_18,1.0,enet_logreg
+tqwt_meanValue_dec_19,1.0,enet_logreg
+tqwt_meanValue_dec_20,1.0,enet_logreg
+tqwt_meanValue_dec_21,1.0,enet_logreg
+tqwt_meanValue_dec_22,1.0,enet_logreg
+tqwt_meanValue_dec_23,1.0,enet_logreg
+tqwt_meanValue_dec_24,1.0,enet_logreg
+tqwt_meanValue_dec_25,1.0,enet_logreg
+tqwt_meanValue_dec_26,1.0,enet_logreg
+tqwt_meanValue_dec_27,1.0,enet_logreg
+tqwt_meanValue_dec_28,1.0,enet_logreg
+tqwt_meanValue_dec_29,1.0,enet_logreg
+tqwt_meanValue_dec_30,1.0,enet_logreg
+tqwt_meanValue_dec_31,1.0,enet_logreg
+tqwt_meanValue_dec_32,1.0,enet_logreg
+tqwt_meanValue_dec_33,1.0,enet_logreg
+tqwt_meanValue_dec_34,1.0,enet_logreg
+tqwt_meanValue_dec_35,1.0,enet_logreg
+tqwt_maxValue_dec_11,1.0,enet_logreg
+tqwt_skewnessValue_dec_9,1.0,enet_logreg
+tqwt_skewnessValue_dec_28,1.0,enet_logreg
+tqwt_kurtosisValue_dec_18,1.0,enet_logreg
+tqwt_kurtosisValue_dec_28,1.0,enet_logreg
+tqwt_kurtosisValue_dec_33,1.0,enet_logreg
+mean_MFCC_6th_coef,0.9333333333333333,enet_logreg
+mean_MFCC_10th_coef,0.9333333333333333,enet_logreg
+mean_delta_log_energy,0.9333333333333333,enet_logreg
+std_7th_delta,0.9333333333333333,enet_logreg
+std_7th_delta_delta,0.9333333333333333,enet_logreg
+det_LT_TKEO_std_1_coef,0.9333333333333333,enet_logreg
+tqwt_energy_dec_33,0.9333333333333333,enet_logreg
+tqwt_entropy_log_dec_27,0.9333333333333333,enet_logreg
+tqwt_medianValue_dec_1,0.9333333333333333,enet_logreg
+tqwt_medianValue_dec_13,0.9333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_20,0.9333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_35,0.9333333333333333,enet_logreg
+IMF_NSR_TKEO,0.8666666666666667,enet_logreg
+mean_MFCC_1st_coef,0.8666666666666667,enet_logreg
+mean_MFCC_3rd_coef,0.8666666666666667,enet_logreg
+mean_2nd_delta,0.8666666666666667,enet_logreg
+std_6th_delta,0.8666666666666667,enet_logreg
+tqwt_energy_dec_6,0.8666666666666667,enet_logreg
+tqwt_energy_dec_34,0.8666666666666667,enet_logreg
+tqwt_entropy_log_dec_1,0.8666666666666667,enet_logreg
+tqwt_TKEO_std_dec_7,0.8666666666666667,enet_logreg
+tqwt_meanValue_dec_36,0.8666666666666667,enet_logreg
+tqwt_skewnessValue_dec_24,0.8666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_26,0.8666666666666667,enet_logreg
+mean_delta_delta_log_energy,0.8666666666666667,enet_logreg
+std_9th_delta_delta,0.8666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_10,0.8666666666666667,enet_logreg
+DFA,0.8,enet_logreg
+GNE_NSR_SEO,0.8,enet_logreg
+mean_3rd_delta,0.8,enet_logreg
+mean_7th_delta_delta,0.8,enet_logreg
+std_MFCC_2nd_coef,0.8,enet_logreg
+std_2nd_delta,0.8,enet_logreg
+tqwt_medianValue_dec_25,0.8,enet_logreg
+tqwt_skewnessValue_dec_8,0.8,enet_logreg
+tqwt_kurtosisValue_dec_1,0.8,enet_logreg
+b4,0.7333333333333333,enet_logreg
+tqwt_energy_dec_7,0.7333333333333333,enet_logreg
+tqwt_TKEO_std_dec_5,0.7333333333333333,enet_logreg
+tqwt_medianValue_dec_30,0.7333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_34,0.7333333333333333,enet_logreg
+mean_MFCC_8th_coef,0.7333333333333333,enet_logreg
+std_8th_delta_delta,0.7333333333333333,enet_logreg
+locPctJitter,0.6666666666666666,enet_logreg
+mean_10th_delta_delta,0.6666666666666666,enet_logreg
+std_10th_delta,0.6666666666666666,enet_logreg
+tqwt_entropy_shannon_dec_26,0.6666666666666666,enet_logreg
+tqwt_entropy_log_dec_28,0.6666666666666666,enet_logreg
+tqwt_minValue_dec_12,0.6666666666666666,enet_logreg
+apq11Shimmer,0.6666666666666666,enet_logreg
+mean_11th_delta_delta,0.6666666666666666,enet_logreg
+std_MFCC_3rd_coef,0.6666666666666666,enet_logreg
+tqwt_medianValue_dec_16,0.6666666666666666,enet_logreg
+f1,0.6,enet_logreg
+GQ_std_cycle_open,0.6,enet_logreg
+tqwt_maxValue_dec_6,0.6,enet_logreg
+tqwt_entropy_log_dec_26,0.6,enet_logreg
+tqwt_skewnessValue_dec_10,0.6,enet_logreg
+tqwt_skewnessValue_dec_12,0.6,enet_logreg
+tqwt_kurtosisValue_dec_32,0.6,enet_logreg
+GNE_NSR_TKEO,0.5333333333333333,enet_logreg
+mean_MFCC_11th_coef,0.5333333333333333,enet_logreg
+tqwt_energy_dec_21,0.5333333333333333,enet_logreg
+tqwt_medianValue_dec_11,0.5333333333333333,enet_logreg
+tqwt_medianValue_dec_17,0.5333333333333333,enet_logreg
+tqwt_medianValue_dec_36,0.5333333333333333,enet_logreg
+tqwt_skewnessValue_dec_25,0.5333333333333333,enet_logreg
+tqwt_skewnessValue_dec_29,0.5333333333333333,enet_logreg
+std_Log_energy,0.5333333333333333,enet_logreg
+std_11th_delta_delta,0.5333333333333333,enet_logreg
+f2,0.4666666666666667,enet_logreg
+VFER_NSR_SEO,0.4666666666666667,enet_logreg
+det_LT_entropy_shannon_8_coef,0.4666666666666667,enet_logreg
+tqwt_medianValue_dec_5,0.4666666666666667,enet_logreg
+tqwt_medianValue_dec_33,0.4666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_2,0.4666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_4,0.4666666666666667,enet_logreg
+GQ_std_cycle_closed,0.4666666666666667,enet_logreg
+mean_0th_delta,0.4666666666666667,enet_logreg
+Ea2,0.4666666666666667,enet_logreg
+tqwt_energy_dec_5,0.4666666666666667,enet_logreg
+tqwt_medianValue_dec_6,0.4666666666666667,enet_logreg
+tqwt_medianValue_dec_22,0.4666666666666667,enet_logreg
+tqwt_maxValue_dec_17,0.4666666666666667,enet_logreg
+tqwt_skewnessValue_dec_17,0.4666666666666667,enet_logreg
+tqwt_skewnessValue_dec_23,0.4666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_27,0.4666666666666667,enet_logreg
+tqwt_medianValue_dec_28,0.4666666666666667,enet_logreg
+mean_12th_delta_delta,0.4,enet_logreg
+std_12th_delta,0.4,enet_logreg
+std_10th_delta_delta,0.4,enet_logreg
+std_12th_delta_delta,0.4,enet_logreg
+det_LT_entropy_log_1_coef,0.4,enet_logreg
+det_LT_entropy_log_7_coef,0.4,enet_logreg
+tqwt_energy_dec_11,0.4,enet_logreg
+tqwt_energy_dec_22,0.4,enet_logreg
+tqwt_TKEO_mean_dec_11,0.4,enet_logreg
+tqwt_medianValue_dec_9,0.4,enet_logreg
+tqwt_maxValue_dec_10,0.4,enet_logreg
+b1,0.4,enet_logreg
+VFER_SNR_SEO,0.4,enet_logreg
+mean_MFCC_5th_coef,0.4,enet_logreg
+mean_MFCC_9th_coef,0.4,enet_logreg
+mean_1st_delta_delta,0.4,enet_logreg
+std_MFCC_12th_coef,0.4,enet_logreg
+tqwt_energy_dec_8,0.4,enet_logreg
+tqwt_energy_dec_15,0.4,enet_logreg
+tqwt_TKEO_mean_dec_21,0.4,enet_logreg
+tqwt_TKEO_mean_dec_25,0.4,enet_logreg
+tqwt_medianValue_dec_8,0.4,enet_logreg
+tqwt_minValue_dec_20,0.4,enet_logreg
+tqwt_maxValue_dec_7,0.4,enet_logreg
+tqwt_skewnessValue_dec_7,0.4,enet_logreg
+tqwt_skewnessValue_dec_13,0.4,enet_logreg
+tqwt_skewnessValue_dec_27,0.4,enet_logreg
+tqwt_energy_dec_18,0.3333333333333333,enet_logreg
+tqwt_medianValue_dec_24,0.3333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_14,0.3333333333333333,enet_logreg
+f3,0.3333333333333333,enet_logreg
+GNE_SNR_SEO,0.3333333333333333,enet_logreg
+std_MFCC_4th_coef,0.3333333333333333,enet_logreg
+std_MFCC_7th_coef,0.3333333333333333,enet_logreg
+std_MFCC_10th_coef,0.3333333333333333,enet_logreg
+det_entropy_log_5_coef,0.3333333333333333,enet_logreg
+tqwt_energy_dec_27,0.3333333333333333,enet_logreg
+tqwt_TKEO_std_dec_22,0.3333333333333333,enet_logreg
+tqwt_medianValue_dec_12,0.3333333333333333,enet_logreg
+tqwt_medianValue_dec_31,0.3333333333333333,enet_logreg
+tqwt_medianValue_dec_32,0.3333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_19,0.3333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_25,0.3333333333333333,enet_logreg
+det_LT_entropy_shannon_4_coef,0.3333333333333333,enet_logreg
+tqwt_energy_dec_12,0.3333333333333333,enet_logreg
+tqwt_medianValue_dec_26,0.3333333333333333,enet_logreg
+det_LT_entropy_log_8_coef,0.26666666666666666,enet_logreg
+tqwt_TKEO_mean_dec_26,0.26666666666666666,enet_logreg
+tqwt_medianValue_dec_7,0.26666666666666666,enet_logreg
+tqwt_medianValue_dec_23,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_23,0.26666666666666666,enet_logreg
+PPE,0.26666666666666666,enet_logreg
+VFER_std,0.26666666666666666,enet_logreg
+mean_1st_delta,0.26666666666666666,enet_logreg
+mean_5th_delta,0.26666666666666666,enet_logreg
+mean_8th_delta,0.26666666666666666,enet_logreg
+mean_8th_delta_delta,0.26666666666666666,enet_logreg
+std_MFCC_0th_coef,0.26666666666666666,enet_logreg
+std_MFCC_5th_coef,0.26666666666666666,enet_logreg
+std_1st_delta_delta,0.26666666666666666,enet_logreg
+std_6th_delta_delta,0.26666666666666666,enet_logreg
+det_TKEO_std_7_coef,0.26666666666666666,enet_logreg
+tqwt_energy_dec_13,0.26666666666666666,enet_logreg
+tqwt_energy_dec_19,0.26666666666666666,enet_logreg
+tqwt_medianValue_dec_2,0.26666666666666666,enet_logreg
+tqwt_medianValue_dec_14,0.26666666666666666,enet_logreg
+tqwt_medianValue_dec_19,0.26666666666666666,enet_logreg
+tqwt_minValue_dec_13,0.26666666666666666,enet_logreg
+tqwt_minValue_dec_18,0.26666666666666666,enet_logreg
+tqwt_skewnessValue_dec_3,0.26666666666666666,enet_logreg
+tqwt_skewnessValue_dec_4,0.26666666666666666,enet_logreg
+tqwt_skewnessValue_dec_14,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_7,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_11,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_12,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_15,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_17,0.26666666666666666,enet_logreg
+tqwt_kurtosisValue_dec_36,0.26666666666666666,enet_logreg
+det_LT_entropy_log_9_coef,0.26666666666666666,enet_logreg
+GNE_mean,0.26666666666666666,enet_logreg
+GNE_SNR_TKEO,0.2,enet_logreg
+mean_6th_delta,0.2,enet_logreg
+mean_7th_delta,0.2,enet_logreg
+mean_4th_delta_delta,0.2,enet_logreg
+det_entropy_log_9_coef,0.2,enet_logreg
+det_TKEO_std_9_coef,0.2,enet_logreg
+det_LT_entropy_shannon_2_coef,0.2,enet_logreg
+tqwt_TKEO_std_dec_1,0.2,enet_logreg
+tqwt_kurtosisValue_dec_8,0.2,enet_logreg
+tqwt_kurtosisValue_dec_16,0.2,enet_logreg
+tqwt_kurtosisValue_dec_30,0.2,enet_logreg
+meanPeriodPulses,0.2,enet_logreg
+b2,0.2,enet_logreg
+b3,0.2,enet_logreg
+GNE_std,0.2,enet_logreg
+IMF_NSR_entropy,0.2,enet_logreg
+mean_MFCC_4th_coef,0.2,enet_logreg
+mean_MFCC_12th_coef,0.2,enet_logreg
+mean_4th_delta,0.2,enet_logreg
+mean_9th_delta,0.2,enet_logreg
+mean_10th_delta,0.2,enet_logreg
+mean_11th_delta,0.2,enet_logreg
+mean_2nd_delta_delta,0.2,enet_logreg
+mean_3rd_delta_delta,0.2,enet_logreg
+mean_6th_delta_delta,0.2,enet_logreg
+mean_9th_delta_delta,0.2,enet_logreg
+std_MFCC_6th_coef,0.2,enet_logreg
+det_entropy_shannon_1_coef,0.2,enet_logreg
+det_entropy_log_1_coef,0.2,enet_logreg
+det_entropy_log_4_coef,0.2,enet_logreg
+det_TKEO_mean_4_coef,0.2,enet_logreg
+det_TKEO_mean_5_coef,0.2,enet_logreg
+det_LT_entropy_shannon_3_coef,0.2,enet_logreg
+det_LT_entropy_shannon_6_coef,0.2,enet_logreg
+det_LT_entropy_shannon_7_coef,0.2,enet_logreg
+det_LT_entropy_log_4_coef,0.2,enet_logreg
+det_LT_TKEO_mean_5_coef,0.2,enet_logreg
+tqwt_energy_dec_2,0.2,enet_logreg
+tqwt_energy_dec_9,0.2,enet_logreg
+tqwt_energy_dec_17,0.2,enet_logreg
+tqwt_entropy_shannon_dec_23,0.2,enet_logreg
+tqwt_entropy_shannon_dec_24,0.2,enet_logreg
+tqwt_TKEO_mean_dec_1,0.2,enet_logreg
+tqwt_TKEO_mean_dec_3,0.2,enet_logreg
+tqwt_TKEO_mean_dec_22,0.2,enet_logreg
+tqwt_TKEO_std_dec_3,0.2,enet_logreg
+tqwt_TKEO_std_dec_8,0.2,enet_logreg
+tqwt_medianValue_dec_3,0.2,enet_logreg
+tqwt_medianValue_dec_4,0.2,enet_logreg
+tqwt_medianValue_dec_18,0.2,enet_logreg
+tqwt_medianValue_dec_29,0.2,enet_logreg
+tqwt_minValue_dec_29,0.2,enet_logreg
+tqwt_skewnessValue_dec_15,0.2,enet_logreg
+tqwt_skewnessValue_dec_19,0.2,enet_logreg
+tqwt_skewnessValue_dec_22,0.2,enet_logreg
+tqwt_skewnessValue_dec_34,0.2,enet_logreg
+tqwt_skewnessValue_dec_36,0.2,enet_logreg
+tqwt_kurtosisValue_dec_6,0.2,enet_logreg
+tqwt_kurtosisValue_dec_21,0.2,enet_logreg
+tqwt_skewnessValue_dec_6,0.2,enet_logreg
+det_LT_entropy_log_10_coef,0.2,enet_logreg
+tqwt_kurtosisValue_dec_5,0.2,enet_logreg
+maxIntensity,0.13333333333333333,enet_logreg
+f4,0.13333333333333333,enet_logreg
+VFER_SNR_TKEO,0.13333333333333333,enet_logreg
+VFER_NSR_TKEO,0.13333333333333333,enet_logreg
+IMF_SNR_TKEO,0.13333333333333333,enet_logreg
+mean_12th_delta,0.13333333333333333,enet_logreg
+mean_5th_delta_delta,0.13333333333333333,enet_logreg
+std_MFCC_1st_coef,0.13333333333333333,enet_logreg
+std_MFCC_8th_coef,0.13333333333333333,enet_logreg
+std_MFCC_9th_coef,0.13333333333333333,enet_logreg
+std_0th_delta,0.13333333333333333,enet_logreg
+std_3rd_delta,0.13333333333333333,enet_logreg
+std_5th_delta,0.13333333333333333,enet_logreg
+std_2nd_delta_delta,0.13333333333333333,enet_logreg
+det_entropy_log_7_coef,0.13333333333333333,enet_logreg
+det_entropy_log_8_coef,0.13333333333333333,enet_logreg
+det_LT_entropy_shannon_5_coef,0.13333333333333333,enet_logreg
+det_LT_entropy_shannon_9_coef,0.13333333333333333,enet_logreg
+det_LT_entropy_log_3_coef,0.13333333333333333,enet_logreg
+det_LT_entropy_log_5_coef,0.13333333333333333,enet_logreg
+det_LT_entropy_log_6_coef,0.13333333333333333,enet_logreg
+det_LT_TKEO_mean_4_coef,0.13333333333333333,enet_logreg
+tqwt_energy_dec_10,0.13333333333333333,enet_logreg
+tqwt_energy_dec_14,0.13333333333333333,enet_logreg
+tqwt_energy_dec_29,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_17,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_27,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_28,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_29,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_30,0.13333333333333333,enet_logreg
+tqwt_entropy_log_dec_29,0.13333333333333333,enet_logreg
+tqwt_entropy_log_dec_36,0.13333333333333333,enet_logreg
+tqwt_TKEO_std_dec_24,0.13333333333333333,enet_logreg
+tqwt_medianValue_dec_15,0.13333333333333333,enet_logreg
+tqwt_medianValue_dec_20,0.13333333333333333,enet_logreg
+tqwt_medianValue_dec_21,0.13333333333333333,enet_logreg
+tqwt_medianValue_dec_27,0.13333333333333333,enet_logreg
+tqwt_medianValue_dec_34,0.13333333333333333,enet_logreg
+tqwt_medianValue_dec_35,0.13333333333333333,enet_logreg
+tqwt_minValue_dec_32,0.13333333333333333,enet_logreg
+tqwt_maxValue_dec_9,0.13333333333333333,enet_logreg
+tqwt_maxValue_dec_29,0.13333333333333333,enet_logreg
+tqwt_maxValue_dec_36,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_2,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_20,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_21,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_26,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_30,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_31,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_32,0.13333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_9,0.13333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_13,0.13333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_22,0.13333333333333333,enet_logreg
+tqwt_TKEO_mean_dec_28,0.13333333333333333,enet_logreg
+tqwt_TKEO_std_dec_2,0.13333333333333333,enet_logreg
+tqwt_minValue_dec_22,0.13333333333333333,enet_logreg
+mean_Log_energy,0.13333333333333333,enet_logreg
+det_LT_TKEO_std_9_coef,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_36,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_1,0.13333333333333333,enet_logreg
+meanHarmToNoiseHarmonicity,0.13333333333333333,enet_logreg
+Ed_4_coef,0.13333333333333333,enet_logreg
+det_TKEO_std_5_coef,0.13333333333333333,enet_logreg
+tqwt_entropy_shannon_dec_18,0.13333333333333333,enet_logreg
+tqwt_kurtosisValue_dec_24,0.13333333333333333,enet_logreg
+tqwt_skewnessValue_dec_35,0.13333333333333333,enet_logreg
+apq3Shimmer,0.06666666666666667,enet_logreg
+mean_MFCC_0th_coef,0.06666666666666667,enet_logreg
+mean_delta_delta_0th,0.06666666666666667,enet_logreg
+std_MFCC_11th_coef,0.06666666666666667,enet_logreg
+std_4th_delta_delta,0.06666666666666667,enet_logreg
+std_5th_delta_delta,0.06666666666666667,enet_logreg
+Ea,0.06666666666666667,enet_logreg
+Ed_7_coef,0.06666666666666667,enet_logreg
+det_entropy_shannon_2_coef,0.06666666666666667,enet_logreg
+det_entropy_log_3_coef,0.06666666666666667,enet_logreg
+det_entropy_log_6_coef,0.06666666666666667,enet_logreg
+det_TKEO_mean_3_coef,0.06666666666666667,enet_logreg
+det_TKEO_mean_8_coef,0.06666666666666667,enet_logreg
+det_TKEO_std_2_coef,0.06666666666666667,enet_logreg
+det_TKEO_std_10_coef,0.06666666666666667,enet_logreg
+det_LT_entropy_shannon_1_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_mean_6_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_std_2_coef,0.06666666666666667,enet_logreg
+tqwt_energy_dec_1,0.06666666666666667,enet_logreg
+tqwt_energy_dec_3,0.06666666666666667,enet_logreg
+tqwt_energy_dec_4,0.06666666666666667,enet_logreg
+tqwt_energy_dec_16,0.06666666666666667,enet_logreg
+tqwt_energy_dec_20,0.06666666666666667,enet_logreg
+tqwt_energy_dec_36,0.06666666666666667,enet_logreg
+tqwt_entropy_log_dec_31,0.06666666666666667,enet_logreg
+tqwt_TKEO_mean_dec_12,0.06666666666666667,enet_logreg
+tqwt_TKEO_mean_dec_20,0.06666666666666667,enet_logreg
+tqwt_TKEO_std_dec_10,0.06666666666666667,enet_logreg
+tqwt_TKEO_std_dec_21,0.06666666666666667,enet_logreg
+tqwt_minValue_dec_15,0.06666666666666667,enet_logreg
+tqwt_minValue_dec_28,0.06666666666666667,enet_logreg
+tqwt_minValue_dec_36,0.06666666666666667,enet_logreg
+tqwt_maxValue_dec_30,0.06666666666666667,enet_logreg
+tqwt_skewnessValue_dec_5,0.06666666666666667,enet_logreg
+tqwt_skewnessValue_dec_18,0.06666666666666667,enet_logreg
+std_11th_delta,0.06666666666666667,enet_logreg
+Ed2_1_coef,0.06666666666666667,enet_logreg
+Ed2_2_coef,0.06666666666666667,enet_logreg
+tqwt_skewnessValue_dec_11,0.06666666666666667,enet_logreg
+RPDE,0.06666666666666667,enet_logreg
+VFER_mean,0.06666666666666667,enet_logreg
+det_entropy_shannon_3_coef,0.06666666666666667,enet_logreg
+det_entropy_log_10_coef,0.06666666666666667,enet_logreg
+det_TKEO_std_6_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_std_6_coef,0.06666666666666667,enet_logreg
+tqwt_energy_dec_23,0.06666666666666667,enet_logreg
+tqwt_energy_dec_24,0.06666666666666667,enet_logreg
+tqwt_entropy_log_dec_15,0.06666666666666667,enet_logreg
+tqwt_entropy_log_dec_16,0.06666666666666667,enet_logreg
+tqwt_TKEO_mean_dec_4,0.06666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_29,0.06666666666666667,enet_logreg
+tqwt_kurtosisValue_dec_31,0.06666666666666667,enet_logreg
+app_det_TKEO_mean_1_coef,0.06666666666666667,enet_logreg
+tqwt_minValue_dec_5,0.06666666666666667,enet_logreg
+tqwt_maxValue_dec_21,0.06666666666666667,enet_logreg
+det_LT_entropy_log_2_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_mean_3_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_mean_8_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_mean_10_coef,0.06666666666666667,enet_logreg
+det_LT_TKEO_std_7_coef,0.06666666666666667,enet_logreg
+tqwt_energy_dec_30,0.06666666666666667,enet_logreg
+tqwt_entropy_log_dec_17,0.06666666666666667,enet_logreg
+tqwt_entropy_log_dec_30,0.06666666666666667,enet_logreg
+tqwt_TKEO_std_dec_9,0.06666666666666667,enet_logreg
+tqwt_minValue_dec_8,0.06666666666666667,enet_logreg
+tqwt_skewnessValue_dec_16,0.06666666666666667,enet_logreg
+mean_MFCC_7th_coef,1.0,svm_rbf
+std_delta_log_energy,1.0,svm_rbf
+tqwt_energy_dec_25,1.0,svm_rbf
+tqwt_skewnessValue_dec_9,1.0,svm_rbf
+tqwt_kurtosisValue_dec_18,1.0,svm_rbf
+tqwt_kurtosisValue_dec_33,1.0,svm_rbf
+std_7th_delta,0.9333333333333333,svm_rbf
+std_8th_delta,0.9333333333333333,svm_rbf
+tqwt_entropy_shannon_dec_25,0.9333333333333333,svm_rbf
+tqwt_entropy_log_dec_1,0.9333333333333333,svm_rbf
+tqwt_entropy_log_dec_34,0.9333333333333333,svm_rbf
+tqwt_TKEO_std_dec_6,0.9333333333333333,svm_rbf
+tqwt_medianValue_dec_10,0.9333333333333333,svm_rbf
+tqwt_energy_dec_33,0.8666666666666667,svm_rbf
+tqwt_medianValue_dec_1,0.8666666666666667,svm_rbf
+GQ_prc5_95,0.8,svm_rbf
+mean_MFCC_3rd_coef,0.8,svm_rbf
+mean_2nd_delta,0.8,svm_rbf
+std_7th_delta_delta,0.8,svm_rbf
+tqwt_skewnessValue_dec_24,0.8,svm_rbf
+tqwt_kurtosisValue_dec_28,0.8,svm_rbf
+mean_delta_log_energy,0.7333333333333333,svm_rbf
+std_9th_delta,0.7333333333333333,svm_rbf
+std_9th_delta_delta,0.7333333333333333,svm_rbf
+IMF_NSR_TKEO,0.6666666666666666,svm_rbf
+mean_MFCC_6th_coef,0.6666666666666666,svm_rbf
+std_2nd_delta,0.6666666666666666,svm_rbf
+tqwt_energy_dec_7,0.6666666666666666,svm_rbf
+tqwt_medianValue_dec_30,0.6666666666666666,svm_rbf
+mean_delta_delta_log_energy,0.6666666666666666,svm_rbf
+tqwt_TKEO_std_dec_7,0.6666666666666666,svm_rbf
+b4,0.6,svm_rbf
+mean_MFCC_1st_coef,0.6,svm_rbf
+tqwt_skewnessValue_dec_28,0.6,svm_rbf
+det_LT_TKEO_std_1_coef,0.6,svm_rbf
+tqwt_kurtosisValue_dec_10,0.6,svm_rbf
+mean_MFCC_10th_coef,0.6,svm_rbf
+tqwt_meanValue_dec_36,0.5333333333333333,svm_rbf
+mean_7th_delta_delta,0.5333333333333333,svm_rbf
+GQ_std_cycle_open,0.4666666666666667,svm_rbf
+std_MFCC_2nd_coef,0.4666666666666667,svm_rbf
+tqwt_energy_dec_34,0.4666666666666667,svm_rbf
+tqwt_medianValue_dec_25,0.4666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_35,0.4666666666666667,svm_rbf
+tqwt_energy_dec_6,0.4666666666666667,svm_rbf
+tqwt_maxValue_dec_17,0.4666666666666667,svm_rbf
+tqwt_entropy_log_dec_27,0.4666666666666667,svm_rbf
+VFER_NSR_SEO,0.4,svm_rbf
+std_MFCC_10th_coef,0.4,svm_rbf
+tqwt_medianValue_dec_11,0.4,svm_rbf
+tqwt_kurtosisValue_dec_20,0.4,svm_rbf
+mean_3rd_delta,0.4,svm_rbf
+GNE_NSR_TKEO,0.3333333333333333,svm_rbf
+mean_MFCC_11th_coef,0.3333333333333333,svm_rbf
+tqwt_entropy_shannon_dec_26,0.3333333333333333,svm_rbf
+tqwt_skewnessValue_dec_8,0.3333333333333333,svm_rbf
+tqwt_kurtosisValue_dec_4,0.3333333333333333,svm_rbf
+apq11Shimmer,0.3333333333333333,svm_rbf
+tqwt_entropy_log_dec_26,0.3333333333333333,svm_rbf
+IMF_SNR_SEO,0.3333333333333333,svm_rbf
+std_MFCC_3rd_coef,0.3333333333333333,svm_rbf
+std_6th_delta,0.3333333333333333,svm_rbf
+gender,0.26666666666666666,svm_rbf
+mean_MFCC_2nd_coef,0.26666666666666666,svm_rbf
+std_MFCC_5th_coef,0.26666666666666666,svm_rbf
+tqwt_medianValue_dec_17,0.26666666666666666,svm_rbf
+tqwt_skewnessValue_dec_25,0.26666666666666666,svm_rbf
+det_LT_TKEO_mean_4_coef,0.26666666666666666,svm_rbf
+tqwt_minValue_dec_12,0.26666666666666666,svm_rbf
+tqwt_skewnessValue_dec_29,0.26666666666666666,svm_rbf
+std_MFCC_0th_coef,0.26666666666666666,svm_rbf
+tqwt_skewnessValue_dec_23,0.26666666666666666,svm_rbf
+det_LT_entropy_log_9_coef,0.26666666666666666,svm_rbf
+mean_10th_delta_delta,0.26666666666666666,svm_rbf
+tqwt_medianValue_dec_5,0.26666666666666666,svm_rbf
+tqwt_maxValue_dec_11,0.26666666666666666,svm_rbf
+GNE_mean,0.26666666666666666,svm_rbf
+mean_12th_delta_delta,0.2,svm_rbf
+tqwt_kurtosisValue_dec_14,0.2,svm_rbf
+tqwt_entropy_shannon_dec_30,0.2,svm_rbf
+tqwt_medianValue_dec_9,0.2,svm_rbf
+tqwt_medianValue_dec_19,0.2,svm_rbf
+tqwt_kurtosisValue_dec_12,0.2,svm_rbf
+tqwt_kurtosisValue_dec_25,0.2,svm_rbf
+std_MFCC_12th_coef,0.2,svm_rbf
+tqwt_TKEO_std_dec_5,0.2,svm_rbf
+tqwt_minValue_dec_20,0.2,svm_rbf
+f1,0.2,svm_rbf
+mean_MFCC_8th_coef,0.2,svm_rbf
+std_MFCC_4th_coef,0.2,svm_rbf
+tqwt_energy_dec_26,0.2,svm_rbf
+tqwt_medianValue_dec_8,0.2,svm_rbf
+tqwt_medianValue_dec_13,0.2,svm_rbf
+tqwt_skewnessValue_dec_4,0.2,svm_rbf
+DFA,0.2,svm_rbf
+tqwt_energy_dec_18,0.13333333333333333,svm_rbf
+tqwt_energy_dec_22,0.13333333333333333,svm_rbf
+mean_1st_delta_delta,0.13333333333333333,svm_rbf
+mean_11th_delta_delta,0.13333333333333333,svm_rbf
+tqwt_energy_dec_21,0.13333333333333333,svm_rbf
+tqwt_skewnessValue_dec_12,0.13333333333333333,svm_rbf
+tqwt_skewnessValue_dec_17,0.13333333333333333,svm_rbf
+tqwt_kurtosisValue_dec_26,0.13333333333333333,svm_rbf
+det_LT_entropy_log_7_coef,0.13333333333333333,svm_rbf
+tqwt_medianValue_dec_14,0.13333333333333333,svm_rbf
+tqwt_medianValue_dec_16,0.13333333333333333,svm_rbf
+tqwt_kurtosisValue_dec_11,0.13333333333333333,svm_rbf
+mean_MFCC_9th_coef,0.13333333333333333,svm_rbf
+tqwt_TKEO_mean_dec_21,0.13333333333333333,svm_rbf
+tqwt_skewnessValue_dec_10,0.13333333333333333,svm_rbf
+tqwt_entropy_shannon_dec_23,0.13333333333333333,svm_rbf
+tqwt_TKEO_std_dec_2,0.13333333333333333,svm_rbf
+b1,0.13333333333333333,svm_rbf
+tqwt_entropy_log_dec_28,0.13333333333333333,svm_rbf
+tqwt_kurtosisValue_dec_34,0.13333333333333333,svm_rbf
+tqwt_energy_dec_9,0.13333333333333333,svm_rbf
+tqwt_kurtosisValue_dec_19,0.13333333333333333,svm_rbf
+mean_MFCC_4th_coef,0.13333333333333333,svm_rbf
+tqwt_TKEO_std_dec_22,0.13333333333333333,svm_rbf
+det_entropy_log_9_coef,0.06666666666666667,svm_rbf
+det_LT_TKEO_mean_3_coef,0.06666666666666667,svm_rbf
+tqwt_TKEO_std_dec_1,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_18,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_8,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_30,0.06666666666666667,svm_rbf
+det_entropy_log_8_coef,0.06666666666666667,svm_rbf
+tqwt_energy_dec_5,0.06666666666666667,svm_rbf
+tqwt_entropy_shannon_dec_27,0.06666666666666667,svm_rbf
+mean_0th_delta,0.06666666666666667,svm_rbf
+mean_8th_delta,0.06666666666666667,svm_rbf
+det_entropy_log_5_coef,0.06666666666666667,svm_rbf
+tqwt_TKEO_mean_dec_1,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_2,0.06666666666666667,svm_rbf
+tqwt_skewnessValue_dec_27,0.06666666666666667,svm_rbf
+PPE,0.06666666666666667,svm_rbf
+f2,0.06666666666666667,svm_rbf
+VFER_std,0.06666666666666667,svm_rbf
+mean_MFCC_5th_coef,0.06666666666666667,svm_rbf
+tqwt_skewnessValue_dec_15,0.06666666666666667,svm_rbf
+IMF_SNR_TKEO,0.06666666666666667,svm_rbf
+std_12th_delta,0.06666666666666667,svm_rbf
+tqwt_minValue_dec_18,0.06666666666666667,svm_rbf
+det_LT_entropy_log_8_coef,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_33,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_7,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_29,0.06666666666666667,svm_rbf
+maxIntensity,0.06666666666666667,svm_rbf
+IMF_NSR_entropy,0.06666666666666667,svm_rbf
+std_10th_delta,0.06666666666666667,svm_rbf
+det_entropy_log_4_coef,0.06666666666666667,svm_rbf
+tqwt_TKEO_mean_dec_26,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_7,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_23,0.06666666666666667,svm_rbf
+tqwt_minValue_dec_22,0.06666666666666667,svm_rbf
+tqwt_maxValue_dec_7,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_13,0.06666666666666667,svm_rbf
+locPctJitter,0.06666666666666667,svm_rbf
+f3,0.06666666666666667,svm_rbf
+std_0th_delta,0.06666666666666667,svm_rbf
+det_LT_entropy_shannon_6_coef,0.06666666666666667,svm_rbf
+tqwt_energy_dec_29,0.06666666666666667,svm_rbf
+tqwt_minValue_dec_17,0.06666666666666667,svm_rbf
+tqwt_skewnessValue_dec_13,0.06666666666666667,svm_rbf
+VFER_SNR_SEO,0.06666666666666667,svm_rbf
+tqwt_energy_dec_15,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_1,0.06666666666666667,svm_rbf
+GNE_NSR_SEO,0.06666666666666667,svm_rbf
+tqwt_TKEO_std_dec_24,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_4,0.06666666666666667,svm_rbf
+tqwt_medianValue_dec_26,0.06666666666666667,svm_rbf
+tqwt_kurtosisValue_dec_32,0.06666666666666667,svm_rbf
+det_TKEO_std_5_coef,0.06666666666666667,svm_rbf
+gender,1.0,random_forest
+DFA,1.0,random_forest
+maxIntensity,1.0,random_forest
+f1,1.0,random_forest
+mean_MFCC_2nd_coef,1.0,random_forest
+std_delta_log_energy,1.0,random_forest
+std_6th_delta,1.0,random_forest
+std_8th_delta,1.0,random_forest
+std_9th_delta,1.0,random_forest
+std_11th_delta,1.0,random_forest
+std_8th_delta_delta,1.0,random_forest
+std_11th_delta_delta,1.0,random_forest
+tqwt_energy_dec_12,1.0,random_forest
+tqwt_energy_dec_26,1.0,random_forest
+tqwt_energy_dec_27,1.0,random_forest
+tqwt_entropy_log_dec_27,1.0,random_forest
+tqwt_entropy_log_dec_34,1.0,random_forest
+tqwt_TKEO_mean_dec_11,1.0,random_forest
+tqwt_TKEO_std_dec_6,1.0,random_forest
+tqwt_TKEO_std_dec_7,1.0,random_forest
+tqwt_maxValue_dec_11,1.0,random_forest
+tqwt_kurtosisValue_dec_18,1.0,random_forest
+tqwt_kurtosisValue_dec_20,1.0,random_forest
+tqwt_kurtosisValue_dec_27,1.0,random_forest
+tqwt_kurtosisValue_dec_36,1.0,random_forest
+locPctJitter,0.9333333333333333,random_forest
+apq11Shimmer,0.9333333333333333,random_forest
+GQ_std_cycle_open,0.9333333333333333,random_forest
+mean_MFCC_6th_coef,0.9333333333333333,random_forest
+std_Log_energy,0.9333333333333333,random_forest
+std_4th_delta,0.9333333333333333,random_forest
+std_7th_delta,0.9333333333333333,random_forest
+std_10th_delta,0.9333333333333333,random_forest
+std_7th_delta_delta,0.9333333333333333,random_forest
+std_12th_delta_delta,0.9333333333333333,random_forest
+tqwt_energy_dec_11,0.9333333333333333,random_forest
+tqwt_energy_dec_13,0.9333333333333333,random_forest
+tqwt_energy_dec_25,0.9333333333333333,random_forest
+tqwt_energy_dec_28,0.9333333333333333,random_forest
+tqwt_entropy_shannon_dec_26,0.9333333333333333,random_forest
+tqwt_entropy_shannon_dec_27,0.9333333333333333,random_forest
+tqwt_entropy_log_dec_28,0.9333333333333333,random_forest
+tqwt_TKEO_mean_dec_12,0.9333333333333333,random_forest
+tqwt_minValue_dec_12,0.9333333333333333,random_forest
+tqwt_maxValue_dec_7,0.9333333333333333,random_forest
+tqwt_kurtosisValue_dec_17,0.9333333333333333,random_forest
+tqwt_kurtosisValue_dec_26,0.9333333333333333,random_forest
+mean_MFCC_3rd_coef,0.8666666666666667,random_forest
+std_MFCC_8th_coef,0.8666666666666667,random_forest
+std_12th_delta,0.8666666666666667,random_forest
+std_10th_delta_delta,0.8666666666666667,random_forest
+tqwt_energy_dec_7,0.8666666666666667,random_forest
+tqwt_energy_dec_15,0.8666666666666667,random_forest
+tqwt_energy_dec_16,0.8666666666666667,random_forest
+tqwt_entropy_shannon_dec_36,0.8666666666666667,random_forest
+tqwt_meanValue_dec_36,0.8666666666666667,random_forest
+tqwt_maxValue_dec_17,0.8666666666666667,random_forest
+tqwt_kurtosisValue_dec_16,0.8666666666666667,random_forest
+tqwt_kurtosisValue_dec_35,0.8666666666666667,random_forest
+std_9th_delta_delta,0.8666666666666667,random_forest
+meanPeriodPulses,0.8,random_forest
+stdDevPeriodPulses,0.8,random_forest
+std_MFCC_6th_coef,0.8,random_forest
+std_5th_delta,0.8,random_forest
+std_5th_delta_delta,0.8,random_forest
+app_det_TKEO_mean_1_coef,0.8,random_forest
+tqwt_energy_dec_6,0.8,random_forest
+tqwt_energy_dec_21,0.8,random_forest
+tqwt_entropy_log_dec_16,0.8,random_forest
+tqwt_entropy_log_dec_17,0.8,random_forest
+tqwt_TKEO_std_dec_5,0.8,random_forest
+tqwt_medianValue_dec_36,0.8,random_forest
+tqwt_maxValue_dec_10,0.8,random_forest
+tqwt_maxValue_dec_36,0.8,random_forest
+tqwt_kurtosisValue_dec_23,0.8,random_forest
+tqwt_kurtosisValue_dec_34,0.8,random_forest
+tqwt_energy_dec_14,0.8,random_forest
+f2,0.7333333333333333,random_forest
+IMF_SNR_SEO,0.7333333333333333,random_forest
+mean_MFCC_5th_coef,0.7333333333333333,random_forest
+std_MFCC_4th_coef,0.7333333333333333,random_forest
+std_MFCC_7th_coef,0.7333333333333333,random_forest
+std_3rd_delta,0.7333333333333333,random_forest
+tqwt_energy_dec_5,0.7333333333333333,random_forest
+tqwt_minValue_dec_18,0.7333333333333333,random_forest
+tqwt_maxValue_dec_6,0.7333333333333333,random_forest
+tqwt_kurtosisValue_dec_12,0.7333333333333333,random_forest
+tqwt_entropy_shannon_dec_17,0.7333333333333333,random_forest
+tqwt_skewnessValue_dec_25,0.7333333333333333,random_forest
+GQ_std_cycle_closed,0.6666666666666666,random_forest
+GNE_NSR_SEO,0.6666666666666666,random_forest
+IMF_NSR_TKEO,0.6666666666666666,random_forest
+std_3rd_delta_delta,0.6666666666666666,random_forest
+tqwt_energy_dec_34,0.6666666666666666,random_forest
+tqwt_entropy_log_dec_14,0.6666666666666666,random_forest
+tqwt_TKEO_mean_dec_23,0.6666666666666666,random_forest
+tqwt_TKEO_mean_dec_25,0.6666666666666666,random_forest
+tqwt_TKEO_std_dec_3,0.6666666666666666,random_forest
+tqwt_kurtosisValue_dec_28,0.6666666666666666,random_forest
+tqwt_TKEO_std_dec_8,0.6666666666666666,random_forest
+tqwt_energy_dec_8,0.6,random_forest
+tqwt_energy_dec_10,0.6,random_forest
+tqwt_entropy_shannon_dec_18,0.6,random_forest
+tqwt_entropy_log_dec_36,0.6,random_forest
+tqwt_TKEO_std_dec_4,0.6,random_forest
+tqwt_medianValue_dec_12,0.6,random_forest
+tqwt_minValue_dec_13,0.6,random_forest
+tqwt_skewnessValue_dec_36,0.6,random_forest
+tqwt_kurtosisValue_dec_24,0.6,random_forest
+meanHarmToNoiseHarmonicity,0.6,random_forest
+det_LT_TKEO_std_1_coef,0.6,random_forest
+tqwt_entropy_log_dec_26,0.6,random_forest
+tqwt_medianValue_dec_16,0.6,random_forest
+tqwt_skewnessValue_dec_26,0.6,random_forest
+tqwt_energy_dec_17,0.6,random_forest
+tqwt_entropy_shannon_dec_19,0.6,random_forest
+GQ_prc5_95,0.5333333333333333,random_forest
+VFER_mean,0.5333333333333333,random_forest
+mean_MFCC_0th_coef,0.5333333333333333,random_forest
+mean_MFCC_1st_coef,0.5333333333333333,random_forest
+tqwt_energy_dec_18,0.5333333333333333,random_forest
+tqwt_energy_dec_33,0.5333333333333333,random_forest
+tqwt_TKEO_mean_dec_10,0.5333333333333333,random_forest
+tqwt_TKEO_mean_dec_21,0.5333333333333333,random_forest
+tqwt_TKEO_mean_dec_28,0.5333333333333333,random_forest
+tqwt_TKEO_std_dec_9,0.5333333333333333,random_forest
+tqwt_kurtosisValue_dec_19,0.5333333333333333,random_forest
+tqwt_kurtosisValue_dec_22,0.5333333333333333,random_forest
+det_LT_entropy_shannon_3_coef,0.5333333333333333,random_forest
+tqwt_maxValue_dec_9,0.5333333333333333,random_forest
+tqwt_maxValue_dec_19,0.5333333333333333,random_forest
+tqwt_kurtosisValue_dec_15,0.5333333333333333,random_forest
+mean_MFCC_7th_coef,0.5333333333333333,random_forest
+GNE_mean,0.4666666666666667,random_forest
+tqwt_entropy_shannon_dec_25,0.4666666666666667,random_forest
+tqwt_entropy_log_dec_1,0.4666666666666667,random_forest
+tqwt_entropy_log_dec_3,0.4666666666666667,random_forest
+tqwt_entropy_log_dec_31,0.4666666666666667,random_forest
+tqwt_TKEO_mean_dec_3,0.4666666666666667,random_forest
+tqwt_minValue_dec_20,0.4666666666666667,random_forest
+tqwt_minValue_dec_36,0.4666666666666667,random_forest
+mean_delta_log_energy,0.4666666666666667,random_forest
+tqwt_energy_dec_1,0.4666666666666667,random_forest
+tqwt_kurtosisValue_dec_25,0.4666666666666667,random_forest
+RPDE,0.4666666666666667,random_forest
+tqwt_energy_dec_19,0.4666666666666667,random_forest
+tqwt_entropy_log_dec_23,0.4666666666666667,random_forest
+tqwt_kurtosisValue_dec_33,0.4666666666666667,random_forest
+tqwt_entropy_shannon_dec_28,0.4,random_forest
+tqwt_entropy_log_dec_30,0.4,random_forest
+tqwt_TKEO_mean_dec_1,0.4,random_forest
+tqwt_TKEO_mean_dec_20,0.4,random_forest
+tqwt_TKEO_mean_dec_26,0.4,random_forest
+tqwt_skewnessValue_dec_24,0.4,random_forest
+std_MFCC_11th_coef,0.4,random_forest
+std_4th_delta_delta,0.4,random_forest
+tqwt_energy_dec_4,0.4,random_forest
+GNE_std,0.3333333333333333,random_forest
+tqwt_medianValue_dec_34,0.3333333333333333,random_forest
+tqwt_minValue_dec_16,0.3333333333333333,random_forest
+tqwt_skewnessValue_dec_35,0.3333333333333333,random_forest
+minIntensity,0.3333333333333333,random_forest
+std_2nd_delta,0.3333333333333333,random_forest
+app_LT_entropy_log_5_coef,0.3333333333333333,random_forest
+tqwt_TKEO_std_dec_10,0.3333333333333333,random_forest
+tqwt_minValue_dec_15,0.3333333333333333,random_forest
+tqwt_skewnessValue_dec_3,0.3333333333333333,random_forest
+mean_MFCC_10th_coef,0.3333333333333333,random_forest
+tqwt_entropy_log_dec_19,0.3333333333333333,random_forest
+tqwt_entropy_log_dec_29,0.3333333333333333,random_forest
+std_2nd_delta_delta,0.3333333333333333,random_forest
+det_LT_entropy_shannon_2_coef,0.3333333333333333,random_forest
+det_LT_entropy_shannon_4_coef,0.3333333333333333,random_forest
+VFER_SNR_TKEO,0.26666666666666666,random_forest
+VFER_NSR_SEO,0.26666666666666666,random_forest
+app_entropy_log_2_coef,0.26666666666666666,random_forest
+tqwt_energy_dec_29,0.26666666666666666,random_forest
+tqwt_kurtosisValue_dec_21,0.26666666666666666,random_forest
+GNE_SNR_SEO,0.26666666666666666,random_forest
+mean_Log_energy,0.26666666666666666,random_forest
+std_MFCC_9th_coef,0.26666666666666666,random_forest
+std_MFCC_10th_coef,0.26666666666666666,random_forest
+std_6th_delta_delta,0.26666666666666666,random_forest
+tqwt_energy_dec_3,0.26666666666666666,random_forest
+tqwt_medianValue_dec_22,0.26666666666666666,random_forest
+det_LT_entropy_log_1_coef,0.26666666666666666,random_forest
+tqwt_entropy_log_dec_32,0.26666666666666666,random_forest
+tqwt_medianValue_dec_5,0.26666666666666666,random_forest
+tqwt_minValue_dec_32,0.26666666666666666,random_forest
+mean_2nd_delta,0.26666666666666666,random_forest
+det_LT_entropy_shannon_1_coef,0.26666666666666666,random_forest
+tqwt_medianValue_dec_13,0.26666666666666666,random_forest
+VFER_SNR_SEO,0.2,random_forest
+mean_MFCC_4th_coef,0.2,random_forest
+mean_MFCC_8th_coef,0.2,random_forest
+std_MFCC_1st_coef,0.2,random_forest
+tqwt_TKEO_std_dec_19,0.2,random_forest
+tqwt_kurtosisValue_dec_1,0.2,random_forest
+tqwt_minValue_dec_8,0.2,random_forest
+tqwt_kurtosisValue_dec_13,0.2,random_forest
+det_LT_entropy_log_3_coef,0.2,random_forest
+tqwt_TKEO_std_dec_1,0.2,random_forest
+tqwt_maxValue_dec_13,0.2,random_forest
+tqwt_maxValue_dec_21,0.2,random_forest
+tqwt_energy_dec_9,0.2,random_forest
+std_MFCC_12th_coef,0.2,random_forest
+tqwt_entropy_log_dec_15,0.2,random_forest
+tqwt_TKEO_std_dec_21,0.2,random_forest
+tqwt_energy_dec_36,0.2,random_forest
+std_1st_delta_delta,0.2,random_forest
+tqwt_skewnessValue_dec_8,0.13333333333333333,random_forest
+tqwt_medianValue_dec_17,0.13333333333333333,random_forest
+tqwt_medianValue_dec_25,0.13333333333333333,random_forest
+tqwt_skewnessValue_dec_28,0.13333333333333333,random_forest
+f3,0.13333333333333333,random_forest
+mean_0th_delta,0.13333333333333333,random_forest
+tqwt_TKEO_mean_dec_4,0.13333333333333333,random_forest
+det_entropy_log_1_coef,0.13333333333333333,random_forest
+tqwt_medianValue_dec_21,0.13333333333333333,random_forest
+tqwt_minValue_dec_5,0.13333333333333333,random_forest
+tqwt_kurtosisValue_dec_32,0.13333333333333333,random_forest
+apq3Shimmer,0.13333333333333333,random_forest
+std_MFCC_3rd_coef,0.13333333333333333,random_forest
+std_delta_delta_0th,0.13333333333333333,random_forest
+Ed_4_coef,0.13333333333333333,random_forest
+Ea2,0.13333333333333333,random_forest
+tqwt_TKEO_mean_dec_18,0.13333333333333333,random_forest
+tqwt_minValue_dec_19,0.13333333333333333,random_forest
+ddaShimmer,0.13333333333333333,random_forest
+b1,0.13333333333333333,random_forest
+det_LT_TKEO_mean_5_coef,0.13333333333333333,random_forest
+std_0th_delta,0.13333333333333333,random_forest
+det_LT_entropy_log_2_coef,0.13333333333333333,random_forest
+mean_delta_delta_log_energy,0.06666666666666667,random_forest
+tqwt_entropy_shannon_dec_30,0.06666666666666667,random_forest
+tqwt_medianValue_dec_10,0.06666666666666667,random_forest
+tqwt_minValue_dec_1,0.06666666666666667,random_forest
+IMF_NSR_entropy,0.06666666666666667,random_forest
+tqwt_medianValue_dec_23,0.06666666666666667,random_forest
+tqwt_medianValue_dec_26,0.06666666666666667,random_forest
+tqwt_maxValue_dec_27,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_30,0.06666666666666667,random_forest
+tqwt_kurtosisValue_dec_6,0.06666666666666667,random_forest
+det_LT_TKEO_mean_4_coef,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_12,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_34,0.06666666666666667,random_forest
+numPulses,0.06666666666666667,random_forest
+app_LT_TKEO_mean_1_coef,0.06666666666666667,random_forest
+tqwt_energy_dec_20,0.06666666666666667,random_forest
+tqwt_entropy_shannon_dec_24,0.06666666666666667,random_forest
+tqwt_entropy_log_dec_5,0.06666666666666667,random_forest
+tqwt_TKEO_mean_dec_2,0.06666666666666667,random_forest
+tqwt_medianValue_dec_8,0.06666666666666667,random_forest
+tqwt_medianValue_dec_27,0.06666666666666667,random_forest
+tqwt_maxValue_dec_15,0.06666666666666667,random_forest
+std_MFCC_5th_coef,0.06666666666666667,random_forest
+det_entropy_shannon_3_coef,0.06666666666666667,random_forest
+app_LT_entropy_log_7_coef,0.06666666666666667,random_forest
+tqwt_entropy_shannon_dec_23,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_19,0.06666666666666667,random_forest
+app_TKEO_std_1_coef,0.06666666666666667,random_forest
+app_LT_entropy_log_2_coef,0.06666666666666667,random_forest
+tqwt_medianValue_dec_20,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_16,0.06666666666666667,random_forest
+det_LT_TKEO_std_3_coef,0.06666666666666667,random_forest
+tqwt_minValue_dec_21,0.06666666666666667,random_forest
+tqwt_minValue_dec_3,0.06666666666666667,random_forest
+tqwt_minValue_dec_27,0.06666666666666667,random_forest
+tqwt_maxValue_dec_12,0.06666666666666667,random_forest
+tqwt_energy_dec_23,0.06666666666666667,random_forest
+tqwt_energy_dec_24,0.06666666666666667,random_forest
+tqwt_minValue_dec_17,0.06666666666666667,random_forest
+tqwt_maxValue_dec_3,0.06666666666666667,random_forest
+mean_MFCC_11th_coef,0.06666666666666667,random_forest
+Ed_3_coef,0.06666666666666667,random_forest
+tqwt_energy_dec_22,0.06666666666666667,random_forest
+tqwt_entropy_shannon_dec_29,0.06666666666666667,random_forest
+tqwt_entropy_log_dec_13,0.06666666666666667,random_forest
+tqwt_TKEO_mean_dec_8,0.06666666666666667,random_forest
+tqwt_TKEO_std_dec_24,0.06666666666666667,random_forest
+tqwt_medianValue_dec_1,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_33,0.06666666666666667,random_forest
+GNE_SNR_TKEO,0.06666666666666667,random_forest
+det_LT_entropy_shannon_5_coef,0.06666666666666667,random_forest
+tqwt_entropy_log_dec_12,0.06666666666666667,random_forest
+tqwt_TKEO_std_dec_22,0.06666666666666667,random_forest
+tqwt_TKEO_std_dec_28,0.06666666666666667,random_forest
+tqwt_skewnessValue_dec_17,0.06666666666666667,random_forest
+tqwt_kurtosisValue_dec_5,0.06666666666666667,random_forest
+tqwt_kurtosisValue_dec_9,0.06666666666666667,random_forest
+gender,1.0,xgboost
+locPctJitter,1.0,xgboost
+mean_MFCC_2nd_coef,1.0,xgboost
+std_delta_log_energy,1.0,xgboost
+std_4th_delta,1.0,xgboost
+std_6th_delta,1.0,xgboost
+std_7th_delta,1.0,xgboost
+std_8th_delta,1.0,xgboost
+std_9th_delta,1.0,xgboost
+std_10th_delta,1.0,xgboost
+std_8th_delta_delta,1.0,xgboost
+std_11th_delta_delta,1.0,xgboost
+tqwt_energy_dec_12,1.0,xgboost
+tqwt_energy_dec_26,1.0,xgboost
+tqwt_energy_dec_27,1.0,xgboost
+tqwt_entropy_log_dec_27,1.0,xgboost
+tqwt_maxValue_dec_11,1.0,xgboost
+tqwt_kurtosisValue_dec_17,1.0,xgboost
+tqwt_kurtosisValue_dec_18,1.0,xgboost
+tqwt_kurtosisValue_dec_20,1.0,xgboost
+tqwt_kurtosisValue_dec_36,1.0,xgboost
+DFA,0.9333333333333333,xgboost
+mean_MFCC_6th_coef,0.9333333333333333,xgboost
+std_Log_energy,0.9333333333333333,xgboost
+std_7th_delta_delta,0.9333333333333333,xgboost
+tqwt_energy_dec_25,0.9333333333333333,xgboost
+tqwt_energy_dec_28,0.9333333333333333,xgboost
+tqwt_entropy_log_dec_34,0.9333333333333333,xgboost
+tqwt_TKEO_mean_dec_11,0.9333333333333333,xgboost
+tqwt_TKEO_mean_dec_12,0.9333333333333333,xgboost
+tqwt_TKEO_std_dec_7,0.9333333333333333,xgboost
+tqwt_minValue_dec_12,0.9333333333333333,xgboost
+apq11Shimmer,0.8666666666666667,xgboost
+mean_MFCC_3rd_coef,0.8666666666666667,xgboost
+std_11th_delta,0.8666666666666667,xgboost
+std_10th_delta_delta,0.8666666666666667,xgboost
+std_12th_delta_delta,0.8666666666666667,xgboost
+tqwt_energy_dec_11,0.8666666666666667,xgboost
+tqwt_energy_dec_13,0.8666666666666667,xgboost
+tqwt_TKEO_std_dec_6,0.8666666666666667,xgboost
+tqwt_kurtosisValue_dec_27,0.8666666666666667,xgboost
+std_9th_delta_delta,0.8666666666666667,xgboost
+meanPeriodPulses,0.8,xgboost
+maxIntensity,0.8,xgboost
+std_5th_delta,0.8,xgboost
+std_12th_delta,0.8,xgboost
+tqwt_entropy_log_dec_28,0.8,xgboost
+tqwt_kurtosisValue_dec_26,0.8,xgboost
+tqwt_entropy_shannon_dec_17,0.8,xgboost
+f1,0.7333333333333333,xgboost
+GQ_std_cycle_open,0.7333333333333333,xgboost
+std_MFCC_8th_coef,0.7333333333333333,xgboost
+std_5th_delta_delta,0.7333333333333333,xgboost
+tqwt_energy_dec_7,0.7333333333333333,xgboost
+tqwt_entropy_shannon_dec_26,0.7333333333333333,xgboost
+tqwt_entropy_shannon_dec_27,0.7333333333333333,xgboost
+tqwt_maxValue_dec_7,0.7333333333333333,xgboost
+tqwt_maxValue_dec_10,0.7333333333333333,xgboost
+tqwt_kurtosisValue_dec_35,0.7333333333333333,xgboost
+IMF_SNR_SEO,0.6666666666666666,xgboost
+app_det_TKEO_mean_1_coef,0.6666666666666666,xgboost
+tqwt_energy_dec_6,0.6666666666666666,xgboost
+tqwt_energy_dec_15,0.6666666666666666,xgboost
+tqwt_energy_dec_16,0.6666666666666666,xgboost
+tqwt_entropy_shannon_dec_36,0.6666666666666666,xgboost
+tqwt_entropy_log_dec_17,0.6666666666666666,xgboost
+tqwt_meanValue_dec_36,0.6666666666666666,xgboost
+tqwt_maxValue_dec_17,0.6666666666666666,xgboost
+tqwt_maxValue_dec_36,0.6666666666666666,xgboost
+tqwt_kurtosisValue_dec_12,0.6666666666666666,xgboost
+tqwt_kurtosisValue_dec_16,0.6666666666666666,xgboost
+stdDevPeriodPulses,0.6,xgboost
+std_MFCC_4th_coef,0.6,xgboost
+std_MFCC_6th_coef,0.6,xgboost
+std_3rd_delta,0.6,xgboost
+tqwt_energy_dec_5,0.6,xgboost
+tqwt_energy_dec_8,0.6,xgboost
+tqwt_energy_dec_21,0.6,xgboost
+tqwt_entropy_log_dec_16,0.6,xgboost
+tqwt_TKEO_mean_dec_25,0.6,xgboost
+tqwt_TKEO_std_dec_5,0.6,xgboost
+tqwt_medianValue_dec_12,0.6,xgboost
+tqwt_medianValue_dec_36,0.6,xgboost
+tqwt_minValue_dec_13,0.6,xgboost
+tqwt_minValue_dec_18,0.6,xgboost
+tqwt_kurtosisValue_dec_23,0.6,xgboost
+tqwt_kurtosisValue_dec_34,0.6,xgboost
+tqwt_energy_dec_14,0.6,xgboost
+tqwt_skewnessValue_dec_26,0.6,xgboost
+GQ_std_cycle_closed,0.5333333333333333,xgboost
+mean_MFCC_5th_coef,0.5333333333333333,xgboost
+std_MFCC_7th_coef,0.5333333333333333,xgboost
+std_3rd_delta_delta,0.5333333333333333,xgboost
+tqwt_energy_dec_34,0.5333333333333333,xgboost
+tqwt_entropy_log_dec_14,0.5333333333333333,xgboost
+tqwt_TKEO_std_dec_3,0.5333333333333333,xgboost
+tqwt_TKEO_std_dec_9,0.5333333333333333,xgboost
+tqwt_maxValue_dec_6,0.5333333333333333,xgboost
+tqwt_kurtosisValue_dec_24,0.5333333333333333,xgboost
+tqwt_entropy_log_dec_26,0.5333333333333333,xgboost
+tqwt_TKEO_std_dec_8,0.5333333333333333,xgboost
+tqwt_skewnessValue_dec_25,0.5333333333333333,xgboost
+f2,0.4666666666666667,xgboost
+GNE_NSR_SEO,0.4666666666666667,xgboost
+VFER_mean,0.4666666666666667,xgboost
+tqwt_energy_dec_10,0.4666666666666667,xgboost
+tqwt_TKEO_mean_dec_23,0.4666666666666667,xgboost
+tqwt_TKEO_std_dec_4,0.4666666666666667,xgboost
+tqwt_skewnessValue_dec_36,0.4666666666666667,xgboost
+tqwt_kurtosisValue_dec_19,0.4666666666666667,xgboost
+tqwt_kurtosisValue_dec_28,0.4666666666666667,xgboost
+meanHarmToNoiseHarmonicity,0.4666666666666667,xgboost
+det_LT_TKEO_std_1_coef,0.4666666666666667,xgboost
+tqwt_medianValue_dec_16,0.4666666666666667,xgboost
+tqwt_kurtosisValue_dec_15,0.4666666666666667,xgboost
+RPDE,0.4666666666666667,xgboost
+tqwt_energy_dec_19,0.4666666666666667,xgboost
+GQ_prc5_95,0.4,xgboost
+IMF_NSR_TKEO,0.4,xgboost
+mean_MFCC_0th_coef,0.4,xgboost
+mean_MFCC_1st_coef,0.4,xgboost
+tqwt_energy_dec_18,0.4,xgboost
+tqwt_energy_dec_33,0.4,xgboost
+tqwt_entropy_shannon_dec_18,0.4,xgboost
+tqwt_entropy_shannon_dec_25,0.4,xgboost
+tqwt_entropy_log_dec_31,0.4,xgboost
+tqwt_entropy_log_dec_36,0.4,xgboost
+tqwt_TKEO_mean_dec_10,0.4,xgboost
+tqwt_TKEO_mean_dec_21,0.4,xgboost
+tqwt_TKEO_mean_dec_28,0.4,xgboost
+tqwt_minValue_dec_20,0.4,xgboost
+tqwt_minValue_dec_36,0.4,xgboost
+tqwt_kurtosisValue_dec_22,0.4,xgboost
+std_4th_delta_delta,0.4,xgboost
+det_LT_entropy_shannon_3_coef,0.4,xgboost
+tqwt_maxValue_dec_19,0.4,xgboost
+tqwt_energy_dec_17,0.4,xgboost
+tqwt_entropy_shannon_dec_19,0.4,xgboost
+GNE_mean,0.3333333333333333,xgboost
+tqwt_entropy_shannon_dec_28,0.3333333333333333,xgboost
+tqwt_entropy_log_dec_1,0.3333333333333333,xgboost
+tqwt_TKEO_mean_dec_20,0.3333333333333333,xgboost
+tqwt_TKEO_mean_dec_26,0.3333333333333333,xgboost
+tqwt_medianValue_dec_34,0.3333333333333333,xgboost
+minIntensity,0.3333333333333333,xgboost
+tqwt_energy_dec_1,0.3333333333333333,xgboost
+tqwt_energy_dec_4,0.3333333333333333,xgboost
+tqwt_maxValue_dec_9,0.3333333333333333,xgboost
+tqwt_kurtosisValue_dec_25,0.3333333333333333,xgboost
+mean_MFCC_7th_coef,0.3333333333333333,xgboost
+det_LT_entropy_shannon_1_coef,0.3333333333333333,xgboost
+det_LT_entropy_shannon_4_coef,0.3333333333333333,xgboost
+tqwt_entropy_log_dec_23,0.3333333333333333,xgboost
+GNE_std,0.26666666666666666,xgboost
+VFER_SNR_TKEO,0.26666666666666666,xgboost
+mean_MFCC_8th_coef,0.26666666666666666,xgboost
+app_entropy_log_2_coef,0.26666666666666666,xgboost
+tqwt_energy_dec_29,0.26666666666666666,xgboost
+tqwt_TKEO_mean_dec_1,0.26666666666666666,xgboost
+tqwt_TKEO_mean_dec_3,0.26666666666666666,xgboost
+tqwt_minValue_dec_16,0.26666666666666666,xgboost
+tqwt_skewnessValue_dec_24,0.26666666666666666,xgboost
+tqwt_skewnessValue_dec_35,0.26666666666666666,xgboost
+tqwt_kurtosisValue_dec_1,0.26666666666666666,xgboost
+GNE_SNR_SEO,0.26666666666666666,xgboost
+mean_delta_log_energy,0.26666666666666666,xgboost
+std_MFCC_11th_coef,0.26666666666666666,xgboost
+std_2nd_delta,0.26666666666666666,xgboost
+std_6th_delta_delta,0.26666666666666666,xgboost
+app_LT_entropy_log_5_coef,0.26666666666666666,xgboost
+tqwt_TKEO_std_dec_10,0.26666666666666666,xgboost
+tqwt_minValue_dec_15,0.26666666666666666,xgboost
+tqwt_skewnessValue_dec_3,0.26666666666666666,xgboost
+tqwt_kurtosisValue_dec_13,0.26666666666666666,xgboost
+mean_2nd_delta,0.26666666666666666,xgboost
+tqwt_TKEO_std_dec_21,0.26666666666666666,xgboost
+tqwt_medianValue_dec_13,0.26666666666666666,xgboost
+tqwt_entropy_log_dec_29,0.26666666666666666,xgboost
+tqwt_kurtosisValue_dec_33,0.26666666666666666,xgboost
+VFER_NSR_SEO,0.2,xgboost
+mean_MFCC_4th_coef,0.2,xgboost
+std_MFCC_1st_coef,0.2,xgboost
+tqwt_entropy_log_dec_3,0.2,xgboost
+tqwt_entropy_log_dec_30,0.2,xgboost
+mean_Log_energy,0.2,xgboost
+std_MFCC_9th_coef,0.2,xgboost
+std_MFCC_10th_coef,0.2,xgboost
+tqwt_energy_dec_3,0.2,xgboost
+tqwt_maxValue_dec_13,0.2,xgboost
+b1,0.2,xgboost
+det_LT_entropy_log_3_coef,0.2,xgboost
+tqwt_medianValue_dec_5,0.2,xgboost
+tqwt_entropy_log_dec_15,0.2,xgboost
+mean_MFCC_10th_coef,0.2,xgboost
+std_2nd_delta_delta,0.2,xgboost
+tqwt_minValue_dec_32,0.2,xgboost
+tqwt_energy_dec_36,0.2,xgboost
+std_1st_delta_delta,0.2,xgboost
+VFER_SNR_SEO,0.13333333333333333,xgboost
+tqwt_TKEO_std_dec_19,0.13333333333333333,xgboost
+tqwt_skewnessValue_dec_8,0.13333333333333333,xgboost
+tqwt_kurtosisValue_dec_21,0.13333333333333333,xgboost
+tqwt_medianValue_dec_17,0.13333333333333333,xgboost
+tqwt_medianValue_dec_22,0.13333333333333333,xgboost
+tqwt_medianValue_dec_25,0.13333333333333333,xgboost
+tqwt_minValue_dec_8,0.13333333333333333,xgboost
+tqwt_skewnessValue_dec_28,0.13333333333333333,xgboost
+std_delta_delta_0th,0.13333333333333333,xgboost
+app_LT_entropy_log_2_coef,0.13333333333333333,xgboost
+tqwt_energy_dec_22,0.13333333333333333,xgboost
+tqwt_energy_dec_23,0.13333333333333333,xgboost
+tqwt_TKEO_std_dec_22,0.13333333333333333,xgboost
+tqwt_minValue_dec_3,0.13333333333333333,xgboost
+tqwt_minValue_dec_27,0.13333333333333333,xgboost
+std_MFCC_12th_coef,0.13333333333333333,xgboost
+tqwt_energy_dec_9,0.13333333333333333,xgboost
+tqwt_minValue_dec_19,0.13333333333333333,xgboost
+ddaShimmer,0.13333333333333333,xgboost
+det_LT_entropy_shannon_2_coef,0.13333333333333333,xgboost
+det_LT_TKEO_mean_5_coef,0.13333333333333333,xgboost
+tqwt_entropy_log_dec_32,0.13333333333333333,xgboost
+tqwt_TKEO_std_dec_1,0.13333333333333333,xgboost
+std_0th_delta,0.13333333333333333,xgboost
+det_LT_entropy_log_1_coef,0.13333333333333333,xgboost
+det_LT_entropy_log_2_coef,0.13333333333333333,xgboost
+mean_delta_delta_log_energy,0.06666666666666667,xgboost
+tqwt_entropy_shannon_dec_30,0.06666666666666667,xgboost
+tqwt_medianValue_dec_10,0.06666666666666667,xgboost
+tqwt_minValue_dec_1,0.06666666666666667,xgboost
+IMF_NSR_entropy,0.06666666666666667,xgboost
+tqwt_medianValue_dec_23,0.06666666666666667,xgboost
+tqwt_medianValue_dec_26,0.06666666666666667,xgboost
+tqwt_maxValue_dec_27,0.06666666666666667,xgboost
+tqwt_skewnessValue_dec_30,0.06666666666666667,xgboost
+tqwt_kurtosisValue_dec_6,0.06666666666666667,xgboost
+numPulses,0.06666666666666667,xgboost
+app_LT_TKEO_mean_1_coef,0.06666666666666667,xgboost
+tqwt_entropy_log_dec_5,0.06666666666666667,xgboost
+det_entropy_log_1_coef,0.06666666666666667,xgboost
+det_LT_TKEO_mean_3_coef,0.06666666666666667,xgboost
+tqwt_TKEO_std_dec_23,0.06666666666666667,xgboost
+tqwt_medianValue_dec_24,0.06666666666666667,xgboost
+tqwt_skewnessValue_dec_27,0.06666666666666667,xgboost
+app_LT_entropy_log_7_coef,0.06666666666666667,xgboost
+app_TKEO_std_1_coef,0.06666666666666667,xgboost
+tqwt_medianValue_dec_20,0.06666666666666667,xgboost
+f3,0.06666666666666667,xgboost
+tqwt_medianValue_dec_21,0.06666666666666667,xgboost
+tqwt_skewnessValue_dec_16,0.06666666666666667,xgboost
+apq3Shimmer,0.06666666666666667,xgboost
+Ed_4_coef,0.06666666666666667,xgboost
+Ea2,0.06666666666666667,xgboost
+det_LT_TKEO_std_3_coef,0.06666666666666667,xgboost
+tqwt_minValue_dec_21,0.06666666666666667,xgboost
+std_MFCC_3rd_coef,0.06666666666666667,xgboost
+tqwt_TKEO_mean_dec_4,0.06666666666666667,xgboost
+tqwt_maxValue_dec_12,0.06666666666666667,xgboost
+tqwt_energy_dec_24,0.06666666666666667,xgboost
+tqwt_entropy_log_dec_19,0.06666666666666667,xgboost
+tqwt_minValue_dec_5,0.06666666666666667,xgboost
+tqwt_minValue_dec_17,0.06666666666666667,xgboost
+tqwt_maxValue_dec_3,0.06666666666666667,xgboost
+tqwt_maxValue_dec_21,0.06666666666666667,xgboost
+mean_MFCC_11th_coef,0.06666666666666667,xgboost
+mean_0th_delta,0.06666666666666667,xgboost
+Ed_3_coef,0.06666666666666667,xgboost
+tqwt_entropy_shannon_dec_29,0.06666666666666667,xgboost
+tqwt_entropy_log_dec_13,0.06666666666666667,xgboost
+GNE_SNR_TKEO,0.06666666666666667,xgboost
+det_LT_entropy_shannon_5_coef,0.06666666666666667,xgboost
+tqwt_entropy_log_dec_12,0.06666666666666667,xgboost
+tqwt_TKEO_std_dec_28,0.06666666666666667,xgboost
+tqwt_skewnessValue_dec_17,0.06666666666666667,xgboost
+tqwt_kurtosisValue_dec_5,0.06666666666666667,xgboost
+tqwt_kurtosisValue_dec_9,0.06666666666666667,xgboost
+locPctJitter,1.0,lightgbm
+mean_MFCC_2nd_coef,1.0,lightgbm
+mean_MFCC_3rd_coef,1.0,lightgbm
+std_delta_log_energy,1.0,lightgbm
+std_6th_delta,1.0,lightgbm
+std_7th_delta,1.0,lightgbm
+std_8th_delta,1.0,lightgbm
+std_9th_delta,1.0,lightgbm
+std_10th_delta,1.0,lightgbm
+std_8th_delta_delta,1.0,lightgbm
+std_11th_delta_delta,1.0,lightgbm
+tqwt_energy_dec_12,1.0,lightgbm
+tqwt_energy_dec_25,1.0,lightgbm
+tqwt_energy_dec_26,1.0,lightgbm
+tqwt_energy_dec_27,1.0,lightgbm
+tqwt_entropy_log_dec_27,1.0,lightgbm
+tqwt_maxValue_dec_11,1.0,lightgbm
+tqwt_kurtosisValue_dec_20,1.0,lightgbm
+tqwt_kurtosisValue_dec_36,1.0,lightgbm
+gender,0.9333333333333333,lightgbm
+DFA,0.9333333333333333,lightgbm
+meanPeriodPulses,0.9333333333333333,lightgbm
+apq11Shimmer,0.9333333333333333,lightgbm
+mean_MFCC_6th_coef,0.9333333333333333,lightgbm
+std_Log_energy,0.9333333333333333,lightgbm
+std_4th_delta,0.9333333333333333,lightgbm
+std_7th_delta_delta,0.9333333333333333,lightgbm
+tqwt_energy_dec_13,0.9333333333333333,lightgbm
+tqwt_energy_dec_28,0.9333333333333333,lightgbm
+tqwt_entropy_log_dec_34,0.9333333333333333,lightgbm
+tqwt_TKEO_mean_dec_11,0.9333333333333333,lightgbm
+tqwt_TKEO_mean_dec_12,0.9333333333333333,lightgbm
+tqwt_TKEO_std_dec_6,0.9333333333333333,lightgbm
+tqwt_TKEO_std_dec_7,0.9333333333333333,lightgbm
+tqwt_minValue_dec_12,0.9333333333333333,lightgbm
+tqwt_kurtosisValue_dec_17,0.9333333333333333,lightgbm
+tqwt_kurtosisValue_dec_18,0.9333333333333333,lightgbm
+std_5th_delta,0.8666666666666667,lightgbm
+std_11th_delta,0.8666666666666667,lightgbm
+std_12th_delta,0.8666666666666667,lightgbm
+std_10th_delta_delta,0.8666666666666667,lightgbm
+std_12th_delta_delta,0.8666666666666667,lightgbm
+tqwt_energy_dec_11,0.8666666666666667,lightgbm
+tqwt_kurtosisValue_dec_26,0.8666666666666667,lightgbm
+tqwt_kurtosisValue_dec_27,0.8666666666666667,lightgbm
+std_9th_delta_delta,0.8666666666666667,lightgbm
+f1,0.8,lightgbm
+GQ_std_cycle_open,0.8,lightgbm
+std_MFCC_8th_coef,0.8,lightgbm
+tqwt_energy_dec_6,0.8,lightgbm
+tqwt_energy_dec_7,0.8,lightgbm
+tqwt_entropy_log_dec_28,0.8,lightgbm
+tqwt_meanValue_dec_36,0.8,lightgbm
+tqwt_maxValue_dec_7,0.8,lightgbm
+tqwt_maxValue_dec_10,0.8,lightgbm
+tqwt_kurtosisValue_dec_35,0.8,lightgbm
+maxIntensity,0.7333333333333333,lightgbm
+IMF_SNR_SEO,0.7333333333333333,lightgbm
+std_5th_delta_delta,0.7333333333333333,lightgbm
+app_det_TKEO_mean_1_coef,0.7333333333333333,lightgbm
+tqwt_energy_dec_16,0.7333333333333333,lightgbm
+tqwt_entropy_shannon_dec_26,0.7333333333333333,lightgbm
+tqwt_entropy_shannon_dec_27,0.7333333333333333,lightgbm
+tqwt_entropy_shannon_dec_36,0.7333333333333333,lightgbm
+tqwt_medianValue_dec_36,0.7333333333333333,lightgbm
+tqwt_maxValue_dec_36,0.7333333333333333,lightgbm
+tqwt_kurtosisValue_dec_16,0.7333333333333333,lightgbm
+tqwt_entropy_shannon_dec_17,0.7333333333333333,lightgbm
+GQ_std_cycle_closed,0.6666666666666666,lightgbm
+mean_MFCC_5th_coef,0.6666666666666666,lightgbm
+std_MFCC_6th_coef,0.6666666666666666,lightgbm
+std_MFCC_7th_coef,0.6666666666666666,lightgbm
+tqwt_energy_dec_15,0.6666666666666666,lightgbm
+tqwt_energy_dec_21,0.6666666666666666,lightgbm
+tqwt_TKEO_std_dec_5,0.6666666666666666,lightgbm
+tqwt_minValue_dec_18,0.6666666666666666,lightgbm
+tqwt_maxValue_dec_17,0.6666666666666666,lightgbm
+tqwt_kurtosisValue_dec_12,0.6666666666666666,lightgbm
+tqwt_kurtosisValue_dec_23,0.6666666666666666,lightgbm
+tqwt_kurtosisValue_dec_34,0.6666666666666666,lightgbm
+tqwt_energy_dec_14,0.6666666666666666,lightgbm
+tqwt_skewnessValue_dec_25,0.6666666666666666,lightgbm
+stdDevPeriodPulses,0.6,lightgbm
+std_MFCC_4th_coef,0.6,lightgbm
+std_3rd_delta,0.6,lightgbm
+std_3rd_delta_delta,0.6,lightgbm
+tqwt_energy_dec_5,0.6,lightgbm
+tqwt_energy_dec_34,0.6,lightgbm
+tqwt_entropy_log_dec_14,0.6,lightgbm
+tqwt_entropy_log_dec_16,0.6,lightgbm
+tqwt_entropy_log_dec_17,0.6,lightgbm
+tqwt_TKEO_mean_dec_25,0.6,lightgbm
+tqwt_TKEO_std_dec_4,0.6,lightgbm
+tqwt_TKEO_std_dec_9,0.6,lightgbm
+tqwt_medianValue_dec_12,0.6,lightgbm
+tqwt_minValue_dec_13,0.6,lightgbm
+tqwt_maxValue_dec_6,0.6,lightgbm
+tqwt_kurtosisValue_dec_28,0.6,lightgbm
+tqwt_medianValue_dec_16,0.6,lightgbm
+tqwt_skewnessValue_dec_26,0.6,lightgbm
+tqwt_kurtosisValue_dec_15,0.6,lightgbm
+f2,0.5333333333333333,lightgbm
+GQ_prc5_95,0.5333333333333333,lightgbm
+IMF_NSR_TKEO,0.5333333333333333,lightgbm
+mean_MFCC_1st_coef,0.5333333333333333,lightgbm
+tqwt_energy_dec_8,0.5333333333333333,lightgbm
+tqwt_energy_dec_18,0.5333333333333333,lightgbm
+tqwt_TKEO_mean_dec_10,0.5333333333333333,lightgbm
+tqwt_TKEO_mean_dec_23,0.5333333333333333,lightgbm
+tqwt_TKEO_std_dec_3,0.5333333333333333,lightgbm
+tqwt_skewnessValue_dec_36,0.5333333333333333,lightgbm
+tqwt_kurtosisValue_dec_22,0.5333333333333333,lightgbm
+tqwt_kurtosisValue_dec_24,0.5333333333333333,lightgbm
+meanHarmToNoiseHarmonicity,0.5333333333333333,lightgbm
+tqwt_entropy_log_dec_26,0.5333333333333333,lightgbm
+tqwt_TKEO_std_dec_8,0.5333333333333333,lightgbm
+RPDE,0.5333333333333333,lightgbm
+GNE_NSR_SEO,0.4666666666666667,lightgbm
+VFER_mean,0.4666666666666667,lightgbm
+mean_MFCC_0th_coef,0.4666666666666667,lightgbm
+tqwt_energy_dec_10,0.4666666666666667,lightgbm
+tqwt_energy_dec_33,0.4666666666666667,lightgbm
+tqwt_entropy_log_dec_1,0.4666666666666667,lightgbm
+tqwt_entropy_log_dec_31,0.4666666666666667,lightgbm
+tqwt_entropy_log_dec_36,0.4666666666666667,lightgbm
+tqwt_TKEO_mean_dec_28,0.4666666666666667,lightgbm
+tqwt_minValue_dec_36,0.4666666666666667,lightgbm
+tqwt_kurtosisValue_dec_19,0.4666666666666667,lightgbm
+det_LT_TKEO_std_1_coef,0.4666666666666667,lightgbm
+tqwt_energy_dec_19,0.4666666666666667,lightgbm
+tqwt_energy_dec_17,0.4666666666666667,lightgbm
+tqwt_entropy_shannon_dec_19,0.4666666666666667,lightgbm
+tqwt_entropy_shannon_dec_18,0.4,lightgbm
+tqwt_entropy_shannon_dec_25,0.4,lightgbm
+tqwt_TKEO_mean_dec_3,0.4,lightgbm
+tqwt_TKEO_mean_dec_20,0.4,lightgbm
+tqwt_TKEO_mean_dec_21,0.4,lightgbm
+tqwt_minValue_dec_20,0.4,lightgbm
+tqwt_skewnessValue_dec_24,0.4,lightgbm
+mean_delta_log_energy,0.4,lightgbm
+tqwt_energy_dec_1,0.4,lightgbm
+mean_MFCC_7th_coef,0.4,lightgbm
+VFER_SNR_TKEO,0.3333333333333333,lightgbm
+tqwt_energy_dec_29,0.3333333333333333,lightgbm
+tqwt_entropy_shannon_dec_28,0.3333333333333333,lightgbm
+tqwt_TKEO_mean_dec_1,0.3333333333333333,lightgbm
+tqwt_TKEO_mean_dec_26,0.3333333333333333,lightgbm
+minIntensity,0.3333333333333333,lightgbm
+std_MFCC_11th_coef,0.3333333333333333,lightgbm
+std_4th_delta_delta,0.3333333333333333,lightgbm
+det_LT_entropy_shannon_3_coef,0.3333333333333333,lightgbm
+tqwt_energy_dec_4,0.3333333333333333,lightgbm
+tqwt_minValue_dec_15,0.3333333333333333,lightgbm
+tqwt_maxValue_dec_9,0.3333333333333333,lightgbm
+tqwt_maxValue_dec_19,0.3333333333333333,lightgbm
+tqwt_kurtosisValue_dec_25,0.3333333333333333,lightgbm
+det_LT_entropy_shannon_1_coef,0.3333333333333333,lightgbm
+tqwt_medianValue_dec_13,0.3333333333333333,lightgbm
+tqwt_entropy_log_dec_23,0.3333333333333333,lightgbm
+GNE_mean,0.26666666666666666,lightgbm
+GNE_std,0.26666666666666666,lightgbm
+mean_MFCC_8th_coef,0.26666666666666666,lightgbm
+app_entropy_log_2_coef,0.26666666666666666,lightgbm
+tqwt_entropy_log_dec_3,0.26666666666666666,lightgbm
+tqwt_entropy_log_dec_30,0.26666666666666666,lightgbm
+tqwt_TKEO_std_dec_19,0.26666666666666666,lightgbm
+tqwt_medianValue_dec_34,0.26666666666666666,lightgbm
+tqwt_minValue_dec_16,0.26666666666666666,lightgbm
+tqwt_skewnessValue_dec_35,0.26666666666666666,lightgbm
+tqwt_kurtosisValue_dec_1,0.26666666666666666,lightgbm
+tqwt_kurtosisValue_dec_21,0.26666666666666666,lightgbm
+GNE_SNR_SEO,0.26666666666666666,lightgbm
+std_6th_delta_delta,0.26666666666666666,lightgbm
+app_LT_entropy_log_5_coef,0.26666666666666666,lightgbm
+tqwt_energy_dec_3,0.26666666666666666,lightgbm
+tqwt_skewnessValue_dec_3,0.26666666666666666,lightgbm
+tqwt_kurtosisValue_dec_13,0.26666666666666666,lightgbm
+mean_2nd_delta,0.26666666666666666,lightgbm
+det_LT_entropy_shannon_4_coef,0.26666666666666666,lightgbm
+tqwt_TKEO_std_dec_21,0.26666666666666666,lightgbm
+mean_MFCC_10th_coef,0.26666666666666666,lightgbm
+std_2nd_delta_delta,0.26666666666666666,lightgbm
+tqwt_minValue_dec_32,0.26666666666666666,lightgbm
+tqwt_kurtosisValue_dec_33,0.26666666666666666,lightgbm
+std_1st_delta_delta,0.26666666666666666,lightgbm
+VFER_NSR_SEO,0.2,lightgbm
+std_MFCC_1st_coef,0.2,lightgbm
+mean_Log_energy,0.2,lightgbm
+std_MFCC_9th_coef,0.2,lightgbm
+std_MFCC_10th_coef,0.2,lightgbm
+std_2nd_delta,0.2,lightgbm
+tqwt_TKEO_std_dec_10,0.2,lightgbm
+tqwt_skewnessValue_dec_28,0.2,lightgbm
+tqwt_maxValue_dec_13,0.2,lightgbm
+b1,0.2,lightgbm
+tqwt_medianValue_dec_5,0.2,lightgbm
+tqwt_entropy_log_dec_15,0.2,lightgbm
+tqwt_entropy_log_dec_29,0.2,lightgbm
+tqwt_energy_dec_36,0.2,lightgbm
+det_LT_entropy_log_1_coef,0.2,lightgbm
+VFER_SNR_SEO,0.13333333333333333,lightgbm
+mean_MFCC_4th_coef,0.13333333333333333,lightgbm
+tqwt_skewnessValue_dec_8,0.13333333333333333,lightgbm
+tqwt_medianValue_dec_17,0.13333333333333333,lightgbm
+tqwt_medianValue_dec_22,0.13333333333333333,lightgbm
+tqwt_medianValue_dec_25,0.13333333333333333,lightgbm
+tqwt_minValue_dec_8,0.13333333333333333,lightgbm
+std_delta_delta_0th,0.13333333333333333,lightgbm
+det_entropy_log_1_coef,0.13333333333333333,lightgbm
+det_LT_entropy_log_3_coef,0.13333333333333333,lightgbm
+app_LT_entropy_log_2_coef,0.13333333333333333,lightgbm
+tqwt_energy_dec_22,0.13333333333333333,lightgbm
+tqwt_energy_dec_23,0.13333333333333333,lightgbm
+tqwt_TKEO_std_dec_22,0.13333333333333333,lightgbm
+tqwt_minValue_dec_3,0.13333333333333333,lightgbm
+tqwt_minValue_dec_27,0.13333333333333333,lightgbm
+std_MFCC_12th_coef,0.13333333333333333,lightgbm
+tqwt_energy_dec_9,0.13333333333333333,lightgbm
+tqwt_minValue_dec_19,0.13333333333333333,lightgbm
+ddaShimmer,0.13333333333333333,lightgbm
+f3,0.13333333333333333,lightgbm
+tqwt_medianValue_dec_21,0.13333333333333333,lightgbm
+tqwt_kurtosisValue_dec_5,0.13333333333333333,lightgbm
+std_0th_delta,0.13333333333333333,lightgbm
+det_LT_entropy_log_2_coef,0.13333333333333333,lightgbm
+tqwt_entropy_log_dec_19,0.13333333333333333,lightgbm
+det_LT_entropy_shannon_2_coef,0.13333333333333333,lightgbm
+mean_delta_delta_log_energy,0.06666666666666667,lightgbm
+tqwt_entropy_shannon_dec_30,0.06666666666666667,lightgbm
+tqwt_medianValue_dec_10,0.06666666666666667,lightgbm
+tqwt_minValue_dec_1,0.06666666666666667,lightgbm
+IMF_NSR_entropy,0.06666666666666667,lightgbm
+tqwt_medianValue_dec_23,0.06666666666666667,lightgbm
+tqwt_medianValue_dec_26,0.06666666666666667,lightgbm
+tqwt_maxValue_dec_27,0.06666666666666667,lightgbm
+tqwt_skewnessValue_dec_30,0.06666666666666667,lightgbm
+tqwt_kurtosisValue_dec_6,0.06666666666666667,lightgbm
+numPulses,0.06666666666666667,lightgbm
+app_LT_TKEO_mean_1_coef,0.06666666666666667,lightgbm
+tqwt_entropy_log_dec_5,0.06666666666666667,lightgbm
+det_LT_TKEO_mean_3_coef,0.06666666666666667,lightgbm
+tqwt_TKEO_std_dec_23,0.06666666666666667,lightgbm
+tqwt_medianValue_dec_24,0.06666666666666667,lightgbm
+tqwt_skewnessValue_dec_27,0.06666666666666667,lightgbm
+app_LT_entropy_log_7_coef,0.06666666666666667,lightgbm
+app_TKEO_std_1_coef,0.06666666666666667,lightgbm
+tqwt_medianValue_dec_20,0.06666666666666667,lightgbm
+tqwt_skewnessValue_dec_16,0.06666666666666667,lightgbm
+std_MFCC_5th_coef,0.06666666666666667,lightgbm
+Ed2_2_coef,0.06666666666666667,lightgbm
+det_LT_entropy_log_9_coef,0.06666666666666667,lightgbm
+std_MFCC_3rd_coef,0.06666666666666667,lightgbm
+tqwt_TKEO_mean_dec_4,0.06666666666666667,lightgbm
+tqwt_maxValue_dec_12,0.06666666666666667,lightgbm
+tqwt_energy_dec_24,0.06666666666666667,lightgbm
+tqwt_TKEO_std_dec_1,0.06666666666666667,lightgbm
+tqwt_minValue_dec_5,0.06666666666666667,lightgbm
+tqwt_minValue_dec_17,0.06666666666666667,lightgbm
+tqwt_maxValue_dec_3,0.06666666666666667,lightgbm
+tqwt_maxValue_dec_21,0.06666666666666667,lightgbm
+mean_MFCC_11th_coef,0.06666666666666667,lightgbm
+mean_0th_delta,0.06666666666666667,lightgbm
+Ed_3_coef,0.06666666666666667,lightgbm
+det_LT_TKEO_mean_5_coef,0.06666666666666667,lightgbm
+tqwt_entropy_shannon_dec_29,0.06666666666666667,lightgbm
+tqwt_entropy_log_dec_13,0.06666666666666667,lightgbm
+tqwt_entropy_log_dec_32,0.06666666666666667,lightgbm
+tqwt_TKEO_mean_dec_8,0.06666666666666667,lightgbm
+tqwt_TKEO_mean_dec_18,0.06666666666666667,lightgbm
+tqwt_TKEO_std_dec_24,0.06666666666666667,lightgbm
+tqwt_medianValue_dec_1,0.06666666666666667,lightgbm
+tqwt_skewnessValue_dec_33,0.06666666666666667,lightgbm
+tqwt_kurtosisValue_dec_32,0.06666666666666667,lightgbm
+GNE_SNR_TKEO,0.06666666666666667,lightgbm
+det_LT_entropy_shannon_5_coef,0.06666666666666667,lightgbm
+tqwt_entropy_log_dec_12,0.06666666666666667,lightgbm
+tqwt_TKEO_std_dec_28,0.06666666666666667,lightgbm
+tqwt_skewnessValue_dec_17,0.06666666666666667,lightgbm
+tqwt_kurtosisValue_dec_9,0.06666666666666667,lightgbm
+mean_MFCC_2nd_coef,1.0,enet_logreg [early fusion]
+std_7th_delta,1.0,enet_logreg [early fusion]
+std_8th_delta,1.0,enet_logreg [early fusion]
+std_9th_delta,1.0,enet_logreg [early fusion]
+tqwt_energy_dec_25,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_1,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_2,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_3,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_4,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_5,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_6,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_7,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_8,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_9,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_10,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_11,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_12,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_13,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_14,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_15,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_16,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_17,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_18,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_19,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_20,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_21,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_22,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_23,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_24,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_25,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_26,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_27,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_28,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_29,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_30,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_31,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_32,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_33,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_34,1.0,enet_logreg [early fusion]
+tqwt_meanValue_dec_35,1.0,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_18,1.0,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_33,1.0,enet_logreg [early fusion]
+gender,0.9333333333333333,enet_logreg [early fusion]
+IMF_SNR_SEO,0.9333333333333333,enet_logreg [early fusion]
+mean_MFCC_7th_coef,0.9333333333333333,enet_logreg [early fusion]
+mean_delta_log_energy,0.9333333333333333,enet_logreg [early fusion]
+mean_2nd_delta,0.9333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_6,0.9333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_10,0.9333333333333333,enet_logreg [early fusion]
+tqwt_entropy_log_dec_26,0.9333333333333333,enet_logreg [early fusion]
+std_delta_log_energy,0.8666666666666667,enet_logreg [early fusion]
+tqwt_energy_dec_7,0.8666666666666667,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_9,0.8666666666666667,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_24,0.8666666666666667,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_36,0.8666666666666667,enet_logreg [early fusion]
+GQ_std_cycle_closed,0.8666666666666667,enet_logreg [early fusion]
+b4,0.8,enet_logreg [early fusion]
+mean_MFCC_6th_coef,0.8,enet_logreg [early fusion]
+std_10th_delta,0.8,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_11,0.8,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_28,0.8,enet_logreg [early fusion]
+std_6th_delta,0.8,enet_logreg [early fusion]
+det_LT_entropy_shannon_4_coef,0.8,enet_logreg [early fusion]
+tqwt_entropy_log_dec_27,0.8,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_26,0.8,enet_logreg [early fusion]
+GQ_prc5_95,0.7333333333333333,enet_logreg [early fusion]
+tqwt_entropy_log_dec_34,0.7333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_17,0.7333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_30,0.7333333333333333,enet_logreg [early fusion]
+det_LT_entropy_log_1_coef,0.7333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_5,0.7333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_33,0.7333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_12,0.7333333333333333,enet_logreg [early fusion]
+IMF_NSR_TKEO,0.6666666666666666,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_25,0.6666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_12,0.6666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_1,0.6666666666666666,enet_logreg [early fusion]
+GNE_NSR_SEO,0.6666666666666666,enet_logreg [early fusion]
+mean_7th_delta_delta,0.6666666666666666,enet_logreg [early fusion]
+std_11th_delta,0.6666666666666666,enet_logreg [early fusion]
+tqwt_energy_dec_34,0.6666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_1,0.6666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_13,0.6666666666666666,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_11,0.6666666666666666,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_28,0.6666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_20,0.6666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_27,0.6666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_32,0.6666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_34,0.6666666666666666,enet_logreg [early fusion]
+GQ_std_cycle_open,0.6,enet_logreg [early fusion]
+tqwt_energy_dec_11,0.6,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_8,0.6,enet_logreg [early fusion]
+DFA,0.6,enet_logreg [early fusion]
+locPctJitter,0.6,enet_logreg [early fusion]
+mean_MFCC_3rd_coef,0.6,enet_logreg [early fusion]
+mean_11th_delta_delta,0.6,enet_logreg [early fusion]
+std_MFCC_2nd_coef,0.6,enet_logreg [early fusion]
+std_1st_delta_delta,0.6,enet_logreg [early fusion]
+std_11th_delta_delta,0.6,enet_logreg [early fusion]
+tqwt_energy_dec_26,0.6,enet_logreg [early fusion]
+tqwt_medianValue_dec_16,0.6,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_10,0.6,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_2,0.6,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_10,0.6,enet_logreg [early fusion]
+mean_12th_delta_delta,0.5333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_5,0.5333333333333333,enet_logreg [early fusion]
+tqwt_maxValue_dec_7,0.5333333333333333,enet_logreg [early fusion]
+PPE,0.5333333333333333,enet_logreg [early fusion]
+mean_MFCC_1st_coef,0.5333333333333333,enet_logreg [early fusion]
+std_MFCC_7th_coef,0.5333333333333333,enet_logreg [early fusion]
+det_entropy_log_1_coef,0.5333333333333333,enet_logreg [early fusion]
+det_LT_entropy_shannon_7_coef,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_8,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_12,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_21,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_22,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_33,0.5333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_21,0.5333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_25,0.5333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_36,0.5333333333333333,enet_logreg [early fusion]
+tqwt_meanValue_dec_36,0.5333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_6,0.5333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_3,0.5333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_25,0.5333333333333333,enet_logreg [early fusion]
+apq11Shimmer,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_15,0.5333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_16,0.5333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_11,0.4666666666666667,enet_logreg [early fusion]
+VFER_NSR_SEO,0.4666666666666667,enet_logreg [early fusion]
+mean_5th_delta,0.4666666666666667,enet_logreg [early fusion]
+mean_3rd_delta_delta,0.4666666666666667,enet_logreg [early fusion]
+mean_8th_delta_delta,0.4666666666666667,enet_logreg [early fusion]
+mean_10th_delta_delta,0.4666666666666667,enet_logreg [early fusion]
+std_Log_energy,0.4666666666666667,enet_logreg [early fusion]
+std_MFCC_8th_coef,0.4666666666666667,enet_logreg [early fusion]
+det_LT_entropy_log_8_coef,0.4666666666666667,enet_logreg [early fusion]
+tqwt_energy_dec_5,0.4666666666666667,enet_logreg [early fusion]
+tqwt_entropy_log_dec_28,0.4666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_6,0.4666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_22,0.4666666666666667,enet_logreg [early fusion]
+tqwt_medianValue_dec_9,0.4666666666666667,enet_logreg [early fusion]
+tqwt_medianValue_dec_19,0.4666666666666667,enet_logreg [early fusion]
+tqwt_medianValue_dec_34,0.4666666666666667,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_14,0.4666666666666667,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_18,0.4666666666666667,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_20,0.4666666666666667,enet_logreg [early fusion]
+tqwt_medianValue_dec_8,0.4666666666666667,enet_logreg [early fusion]
+mean_MFCC_10th_coef,0.4666666666666667,enet_logreg [early fusion]
+Ea2,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_26,0.4,enet_logreg [early fusion]
+f1,0.4,enet_logreg [early fusion]
+f2,0.4,enet_logreg [early fusion]
+f3,0.4,enet_logreg [early fusion]
+VFER_std,0.4,enet_logreg [early fusion]
+VFER_SNR_SEO,0.4,enet_logreg [early fusion]
+mean_MFCC_8th_coef,0.4,enet_logreg [early fusion]
+mean_1st_delta,0.4,enet_logreg [early fusion]
+mean_8th_delta,0.4,enet_logreg [early fusion]
+mean_4th_delta_delta,0.4,enet_logreg [early fusion]
+std_MFCC_0th_coef,0.4,enet_logreg [early fusion]
+det_entropy_log_2_coef,0.4,enet_logreg [early fusion]
+det_entropy_log_3_coef,0.4,enet_logreg [early fusion]
+det_entropy_log_8_coef,0.4,enet_logreg [early fusion]
+tqwt_energy_dec_13,0.4,enet_logreg [early fusion]
+tqwt_energy_dec_27,0.4,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_23,0.4,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_26,0.4,enet_logreg [early fusion]
+tqwt_entropy_log_dec_1,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_2,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_7,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_21,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_22,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_24,0.4,enet_logreg [early fusion]
+tqwt_medianValue_dec_28,0.4,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_3,0.4,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_5,0.4,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_7,0.4,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_15,0.4,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_30,0.4,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_15,0.4,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_30,0.4,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_11,0.4,enet_logreg [early fusion]
+GNE_std,0.4,enet_logreg [early fusion]
+ddaShimmer,0.3333333333333333,enet_logreg [early fusion]
+f4,0.3333333333333333,enet_logreg [early fusion]
+b2,0.3333333333333333,enet_logreg [early fusion]
+GNE_mean,0.3333333333333333,enet_logreg [early fusion]
+IMF_SNR_TKEO,0.3333333333333333,enet_logreg [early fusion]
+mean_MFCC_4th_coef,0.3333333333333333,enet_logreg [early fusion]
+mean_MFCC_9th_coef,0.3333333333333333,enet_logreg [early fusion]
+mean_delta_delta_log_energy,0.3333333333333333,enet_logreg [early fusion]
+std_MFCC_6th_coef,0.3333333333333333,enet_logreg [early fusion]
+std_MFCC_12th_coef,0.3333333333333333,enet_logreg [early fusion]
+std_2nd_delta,0.3333333333333333,enet_logreg [early fusion]
+std_12th_delta,0.3333333333333333,enet_logreg [early fusion]
+det_entropy_log_10_coef,0.3333333333333333,enet_logreg [early fusion]
+det_TKEO_mean_5_coef,0.3333333333333333,enet_logreg [early fusion]
+det_LT_entropy_shannon_10_coef,0.3333333333333333,enet_logreg [early fusion]
+det_LT_entropy_log_2_coef,0.3333333333333333,enet_logreg [early fusion]
+det_LT_entropy_log_10_coef,0.3333333333333333,enet_logreg [early fusion]
+det_LT_TKEO_std_3_coef,0.3333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_29,0.3333333333333333,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_30,0.3333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_1,0.3333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_21,0.3333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_6,0.3333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_18,0.3333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_29,0.3333333333333333,enet_logreg [early fusion]
+tqwt_maxValue_dec_17,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_1,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_17,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_19,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_21,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_23,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_29,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_33,0.3333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_7,0.3333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_13,0.3333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_16,0.3333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_7,0.3333333333333333,enet_logreg [early fusion]
+mean_MFCC_5th_coef,0.3333333333333333,enet_logreg [early fusion]
+mean_MFCC_11th_coef,0.3333333333333333,enet_logreg [early fusion]
+det_LT_entropy_shannon_8_coef,0.3333333333333333,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_28,0.3333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_1,0.3333333333333333,enet_logreg [early fusion]
+tqwt_medianValue_dec_14,0.3333333333333333,enet_logreg [early fusion]
+tqwt_minValue_dec_1,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_26,0.3333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_35,0.3333333333333333,enet_logreg [early fusion]
+mean_0th_delta,0.3333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_18,0.3333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_6,0.3333333333333333,enet_logreg [early fusion]
+b1,0.26666666666666666,enet_logreg [early fusion]
+IMF_NSR_entropy,0.26666666666666666,enet_logreg [early fusion]
+mean_3rd_delta,0.26666666666666666,enet_logreg [early fusion]
+mean_7th_delta,0.26666666666666666,enet_logreg [early fusion]
+mean_10th_delta,0.26666666666666666,enet_logreg [early fusion]
+mean_12th_delta,0.26666666666666666,enet_logreg [early fusion]
+std_MFCC_5th_coef,0.26666666666666666,enet_logreg [early fusion]
+std_MFCC_9th_coef,0.26666666666666666,enet_logreg [early fusion]
+std_MFCC_11th_coef,0.26666666666666666,enet_logreg [early fusion]
+det_entropy_shannon_1_coef,0.26666666666666666,enet_logreg [early fusion]
+det_entropy_log_7_coef,0.26666666666666666,enet_logreg [early fusion]
+tqwt_energy_dec_3,0.26666666666666666,enet_logreg [early fusion]
+tqwt_energy_dec_4,0.26666666666666666,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_24,0.26666666666666666,enet_logreg [early fusion]
+tqwt_entropy_log_dec_31,0.26666666666666666,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_25,0.26666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_15,0.26666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_27,0.26666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_35,0.26666666666666666,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_16,0.26666666666666666,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_22,0.26666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_4,0.26666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_14,0.26666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_17,0.26666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_19,0.26666666666666666,enet_logreg [early fusion]
+Ed2_2_coef,0.26666666666666666,enet_logreg [early fusion]
+mean_delta_delta_0th,0.26666666666666666,enet_logreg [early fusion]
+det_LT_entropy_shannon_1_coef,0.26666666666666666,enet_logreg [early fusion]
+tqwt_energy_dec_36,0.26666666666666666,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_36,0.26666666666666666,enet_logreg [early fusion]
+VFER_NSR_TKEO,0.26666666666666666,enet_logreg [early fusion]
+mean_11th_delta,0.26666666666666666,enet_logreg [early fusion]
+app_LT_entropy_log_2_coef,0.26666666666666666,enet_logreg [early fusion]
+tqwt_energy_dec_24,0.26666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_3,0.26666666666666666,enet_logreg [early fusion]
+tqwt_medianValue_dec_23,0.26666666666666666,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_25,0.26666666666666666,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_31,0.26666666666666666,enet_logreg [early fusion]
+meanHarmToNoiseHarmonicity,0.2,enet_logreg [early fusion]
+mean_Log_energy,0.2,enet_logreg [early fusion]
+mean_4th_delta,0.2,enet_logreg [early fusion]
+mean_1st_delta_delta,0.2,enet_logreg [early fusion]
+mean_9th_delta_delta,0.2,enet_logreg [early fusion]
+std_MFCC_4th_coef,0.2,enet_logreg [early fusion]
+det_entropy_shannon_9_coef,0.2,enet_logreg [early fusion]
+det_entropy_log_6_coef,0.2,enet_logreg [early fusion]
+det_TKEO_mean_8_coef,0.2,enet_logreg [early fusion]
+det_LT_entropy_shannon_5_coef,0.2,enet_logreg [early fusion]
+det_LT_entropy_log_5_coef,0.2,enet_logreg [early fusion]
+det_LT_TKEO_mean_5_coef,0.2,enet_logreg [early fusion]
+det_LT_TKEO_std_4_coef,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_9,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_10,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_14,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_17,0.2,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_19,0.2,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_3,0.2,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_22,0.2,enet_logreg [early fusion]
+tqwt_medianValue_dec_20,0.2,enet_logreg [early fusion]
+tqwt_medianValue_dec_31,0.2,enet_logreg [early fusion]
+tqwt_minValue_dec_18,0.2,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_32,0.2,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_36,0.2,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_12,0.2,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_21,0.2,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_22,0.2,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_23,0.2,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_24,0.2,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_29,0.2,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_27,0.2,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_6,0.2,enet_logreg [early fusion]
+GNE_SNR_SEO,0.2,enet_logreg [early fusion]
+det_TKEO_std_1_coef,0.2,enet_logreg [early fusion]
+det_LT_entropy_shannon_9_coef,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_28,0.2,enet_logreg [early fusion]
+tqwt_medianValue_dec_32,0.2,enet_logreg [early fusion]
+mean_6th_delta_delta,0.2,enet_logreg [early fusion]
+det_entropy_log_5_coef,0.2,enet_logreg [early fusion]
+det_LT_entropy_log_7_coef,0.2,enet_logreg [early fusion]
+det_LT_TKEO_mean_6_coef,0.2,enet_logreg [early fusion]
+det_LT_TKEO_std_1_coef,0.2,enet_logreg [early fusion]
+det_LT_TKEO_std_8_coef,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_30,0.2,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_28,0.2,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_31,0.2,enet_logreg [early fusion]
+GNE_NSR_TKEO,0.2,enet_logreg [early fusion]
+VFER_mean,0.2,enet_logreg [early fusion]
+det_LT_entropy_shannon_6_coef,0.2,enet_logreg [early fusion]
+tqwt_energy_dec_19,0.2,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_29,0.2,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_28,0.2,enet_logreg [early fusion]
+tqwt_minValue_dec_20,0.2,enet_logreg [early fusion]
+maxIntensity,0.13333333333333333,enet_logreg [early fusion]
+VFER_SNR_TKEO,0.13333333333333333,enet_logreg [early fusion]
+mean_MFCC_0th_coef,0.13333333333333333,enet_logreg [early fusion]
+std_MFCC_3rd_coef,0.13333333333333333,enet_logreg [early fusion]
+det_TKEO_mean_4_coef,0.13333333333333333,enet_logreg [early fusion]
+det_TKEO_std_10_coef,0.13333333333333333,enet_logreg [early fusion]
+det_LT_entropy_shannon_2_coef,0.13333333333333333,enet_logreg [early fusion]
+det_LT_entropy_log_6_coef,0.13333333333333333,enet_logreg [early fusion]
+det_LT_TKEO_mean_8_coef,0.13333333333333333,enet_logreg [early fusion]
+tqwt_energy_dec_20,0.13333333333333333,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_32,0.13333333333333333,enet_logreg [early fusion]
+tqwt_entropy_log_dec_36,0.13333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_12,0.13333333333333333,enet_logreg [early fusion]
+tqwt_minValue_dec_3,0.13333333333333333,enet_logreg [early fusion]
+tqwt_minValue_dec_15,0.13333333333333333,enet_logreg [early fusion]
+tqwt_minValue_dec_36,0.13333333333333333,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_9,0.13333333333333333,enet_logreg [early fusion]
+std_delta_delta_log_energy,0.13333333333333333,enet_logreg [early fusion]
+tqwt_maxValue_dec_6,0.13333333333333333,enet_logreg [early fusion]
+tqwt_maxValue_dec_9,0.13333333333333333,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_17,0.13333333333333333,enet_logreg [early fusion]
+mean_9th_delta,0.13333333333333333,enet_logreg [early fusion]
+mean_5th_delta_delta,0.13333333333333333,enet_logreg [early fusion]
+std_MFCC_10th_coef,0.13333333333333333,enet_logreg [early fusion]
+std_3rd_delta,0.13333333333333333,enet_logreg [early fusion]
+det_entropy_shannon_2_coef,0.13333333333333333,enet_logreg [early fusion]
+det_TKEO_mean_7_coef,0.13333333333333333,enet_logreg [early fusion]
+det_LT_TKEO_std_10_coef,0.13333333333333333,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_18,0.13333333333333333,enet_logreg [early fusion]
+tqwt_entropy_log_dec_17,0.13333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_20,0.13333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_24,0.13333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_3,0.13333333333333333,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_24,0.13333333333333333,enet_logreg [early fusion]
+tqwt_maxValue_dec_1,0.13333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_4,0.13333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_13,0.13333333333333333,enet_logreg [early fusion]
+det_LT_entropy_shannon_3_coef,0.13333333333333333,enet_logreg [early fusion]
+Ed_9_coef,0.13333333333333333,enet_logreg [early fusion]
+RPDE,0.13333333333333333,enet_logreg [early fusion]
+mean_2nd_delta_delta,0.13333333333333333,enet_logreg [early fusion]
+std_5th_delta,0.13333333333333333,enet_logreg [early fusion]
+std_delta_delta_0th,0.13333333333333333,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_34,0.13333333333333333,enet_logreg [early fusion]
+minIntensity,0.06666666666666667,enet_logreg [early fusion]
+b3,0.06666666666666667,enet_logreg [early fusion]
+mean_6th_delta,0.06666666666666667,enet_logreg [early fusion]
+std_4th_delta,0.06666666666666667,enet_logreg [early fusion]
+Ed_1_coef,0.06666666666666667,enet_logreg [early fusion]
+Ed_6_coef,0.06666666666666667,enet_logreg [early fusion]
+Ed_7_coef,0.06666666666666667,enet_logreg [early fusion]
+det_entropy_log_4_coef,0.06666666666666667,enet_logreg [early fusion]
+app_TKEO_std_1_coef,0.06666666666666667,enet_logreg [early fusion]
+tqwt_entropy_shannon_dec_27,0.06666666666666667,enet_logreg [early fusion]
+tqwt_maxValue_dec_11,0.06666666666666667,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_5,0.06666666666666667,enet_logreg [early fusion]
+std_6th_delta_delta,0.06666666666666667,enet_logreg [early fusion]
+std_7th_delta_delta,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_23,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_7,0.06666666666666667,enet_logreg [early fusion]
+meanNoiseToHarmHarmonicity,0.06666666666666667,enet_logreg [early fusion]
+std_MFCC_1st_coef,0.06666666666666667,enet_logreg [early fusion]
+det_LT_TKEO_mean_7_coef,0.06666666666666667,enet_logreg [early fusion]
+det_LT_TKEO_std_9_coef,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_19,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_2,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_20,0.06666666666666667,enet_logreg [early fusion]
+tqwt_minValue_dec_7,0.06666666666666667,enet_logreg [early fusion]
+tqwt_maxValue_dec_30,0.06666666666666667,enet_logreg [early fusion]
+rapJitter,0.06666666666666667,enet_logreg [early fusion]
+mean_MFCC_12th_coef,0.06666666666666667,enet_logreg [early fusion]
+det_LT_entropy_log_4_coef,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_8,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_mean_dec_10,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_9,0.06666666666666667,enet_logreg [early fusion]
+tqwt_minValue_dec_29,0.06666666666666667,enet_logreg [early fusion]
+tqwt_skewnessValue_dec_2,0.06666666666666667,enet_logreg [early fusion]
+tqwt_kurtosisValue_dec_8,0.06666666666666667,enet_logreg [early fusion]
+ddpJitter,0.06666666666666667,enet_logreg [early fusion]
+det_TKEO_mean_9_coef,0.06666666666666667,enet_logreg [early fusion]
+det_LT_TKEO_mean_4_coef,0.06666666666666667,enet_logreg [early fusion]
+tqwt_minValue_dec_12,0.06666666666666667,enet_logreg [early fusion]
+meanPeriodPulses,0.06666666666666667,enet_logreg [early fusion]
+std_8th_delta_delta,0.06666666666666667,enet_logreg [early fusion]
+Ed_3_coef,0.06666666666666667,enet_logreg [early fusion]
+det_TKEO_std_6_coef,0.06666666666666667,enet_logreg [early fusion]
+det_TKEO_std_9_coef,0.06666666666666667,enet_logreg [early fusion]
+det_LT_TKEO_std_6_coef,0.06666666666666667,enet_logreg [early fusion]
+tqwt_medianValue_dec_4,0.06666666666666667,enet_logreg [early fusion]
+tqwt_minValue_dec_19,0.06666666666666667,enet_logreg [early fusion]
+Ed_10_coef,0.06666666666666667,enet_logreg [early fusion]
+det_TKEO_mean_6_coef,0.06666666666666667,enet_logreg [early fusion]
+det_LT_entropy_log_3_coef,0.06666666666666667,enet_logreg [early fusion]
+tqwt_entropy_log_dec_30,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_30,0.06666666666666667,enet_logreg [early fusion]
+tqwt_TKEO_std_dec_32,0.06666666666666667,enet_logreg [early fusion]
+tqwt_maxValue_dec_4,0.06666666666666667,enet_logreg [early fusion]
+mean_MFCC_2nd_coef,1.0,svm_rbf [early fusion]
+tqwt_medianValue_dec_10,1.0,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_9,1.0,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_18,1.0,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_33,1.0,svm_rbf [early fusion]
+mean_MFCC_7th_coef,0.9333333333333333,svm_rbf [early fusion]
+std_7th_delta,0.9333333333333333,svm_rbf [early fusion]
+std_8th_delta,0.9333333333333333,svm_rbf [early fusion]
+std_9th_delta,0.9333333333333333,svm_rbf [early fusion]
+mean_delta_log_energy,0.9333333333333333,svm_rbf [early fusion]
+mean_2nd_delta,0.8666666666666667,svm_rbf [early fusion]
+std_delta_log_energy,0.8666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_24,0.8666666666666667,svm_rbf [early fusion]
+IMF_SNR_SEO,0.8666666666666667,svm_rbf [early fusion]
+tqwt_entropy_log_dec_26,0.8666666666666667,svm_rbf [early fusion]
+b4,0.8,svm_rbf [early fusion]
+tqwt_medianValue_dec_30,0.8,svm_rbf [early fusion]
+GQ_std_cycle_closed,0.8,svm_rbf [early fusion]
+tqwt_energy_dec_6,0.8,svm_rbf [early fusion]
+gender,0.7333333333333333,svm_rbf [early fusion]
+GQ_prc5_95,0.7333333333333333,svm_rbf [early fusion]
+std_10th_delta,0.7333333333333333,svm_rbf [early fusion]
+tqwt_energy_dec_25,0.7333333333333333,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_2,0.7333333333333333,svm_rbf [early fusion]
+tqwt_entropy_log_dec_27,0.7333333333333333,svm_rbf [early fusion]
+GQ_std_cycle_open,0.6666666666666666,svm_rbf [early fusion]
+mean_MFCC_6th_coef,0.6666666666666666,svm_rbf [early fusion]
+tqwt_energy_dec_7,0.6666666666666666,svm_rbf [early fusion]
+tqwt_entropy_shannon_dec_25,0.6666666666666666,svm_rbf [early fusion]
+tqwt_medianValue_dec_17,0.6666666666666666,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_28,0.6666666666666666,svm_rbf [early fusion]
+tqwt_medianValue_dec_13,0.6666666666666666,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_12,0.6666666666666666,svm_rbf [early fusion]
+tqwt_medianValue_dec_12,0.6,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_36,0.6,svm_rbf [early fusion]
+std_6th_delta,0.6,svm_rbf [early fusion]
+std_11th_delta_delta,0.6,svm_rbf [early fusion]
+det_LT_entropy_shannon_4_coef,0.6,svm_rbf [early fusion]
+tqwt_medianValue_dec_1,0.6,svm_rbf [early fusion]
+tqwt_medianValue_dec_25,0.5333333333333333,svm_rbf [early fusion]
+mean_11th_delta_delta,0.5333333333333333,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_28,0.5333333333333333,svm_rbf [early fusion]
+tqwt_energy_dec_15,0.5333333333333333,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_1,0.4666666666666667,svm_rbf [early fusion]
+mean_MFCC_3rd_coef,0.4666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_11,0.4666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_14,0.4,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_32,0.4,svm_rbf [early fusion]
+det_LT_entropy_log_1_coef,0.4,svm_rbf [early fusion]
+tqwt_TKEO_std_dec_5,0.4,svm_rbf [early fusion]
+tqwt_energy_dec_11,0.4,svm_rbf [early fusion]
+tqwt_maxValue_dec_7,0.4,svm_rbf [early fusion]
+mean_10th_delta_delta,0.4,svm_rbf [early fusion]
+std_MFCC_2nd_coef,0.4,svm_rbf [early fusion]
+tqwt_energy_dec_21,0.4,svm_rbf [early fusion]
+tqwt_medianValue_dec_5,0.4,svm_rbf [early fusion]
+f3,0.3333333333333333,svm_rbf [early fusion]
+tqwt_energy_dec_12,0.3333333333333333,svm_rbf [early fusion]
+tqwt_energy_dec_26,0.3333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_9,0.3333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_33,0.3333333333333333,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_20,0.3333333333333333,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_26,0.3333333333333333,svm_rbf [early fusion]
+GNE_NSR_SEO,0.3333333333333333,svm_rbf [early fusion]
+tqwt_TKEO_std_dec_6,0.3333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_16,0.3333333333333333,svm_rbf [early fusion]
+DFA,0.3333333333333333,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_10,0.3333333333333333,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_27,0.3333333333333333,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_34,0.3333333333333333,svm_rbf [early fusion]
+mean_7th_delta_delta,0.3333333333333333,svm_rbf [early fusion]
+tqwt_TKEO_mean_dec_11,0.3333333333333333,svm_rbf [early fusion]
+Ea2,0.26666666666666666,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_8,0.26666666666666666,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_25,0.26666666666666666,svm_rbf [early fusion]
+tqwt_energy_dec_34,0.26666666666666666,svm_rbf [early fusion]
+tqwt_medianValue_dec_8,0.26666666666666666,svm_rbf [early fusion]
+tqwt_medianValue_dec_36,0.26666666666666666,svm_rbf [early fusion]
+tqwt_meanValue_dec_36,0.26666666666666666,svm_rbf [early fusion]
+tqwt_kurtosisValue_dec_10,0.26666666666666666,svm_rbf [early fusion]
+tqwt_entropy_log_dec_34,0.2,svm_rbf [early fusion]
+locPctJitter,0.2,svm_rbf [early fusion]
+apq11Shimmer,0.2,svm_rbf [early fusion]
+std_11th_delta,0.2,svm_rbf [early fusion]
+tqwt_energy_dec_8,0.2,svm_rbf [early fusion]
+tqwt_medianValue_dec_2,0.2,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_6,0.2,svm_rbf [early fusion]
+PPE,0.2,svm_rbf [early fusion]
+det_entropy_log_1_coef,0.2,svm_rbf [early fusion]
+tqwt_energy_dec_16,0.2,svm_rbf [early fusion]
+tqwt_TKEO_mean_dec_6,0.2,svm_rbf [early fusion]
+mean_12th_delta_delta,0.2,svm_rbf [early fusion]
+tqwt_energy_dec_22,0.2,svm_rbf [early fusion]
+tqwt_energy_dec_33,0.2,svm_rbf [early fusion]
+tqwt_entropy_shannon_dec_26,0.2,svm_rbf [early fusion]
+tqwt_TKEO_mean_dec_7,0.2,svm_rbf [early fusion]
+IMF_NSR_TKEO,0.13333333333333333,svm_rbf [early fusion]
+mean_1st_delta,0.13333333333333333,svm_rbf [early fusion]
+mean_3rd_delta_delta,0.13333333333333333,svm_rbf [early fusion]
+det_LT_entropy_log_8_coef,0.13333333333333333,svm_rbf [early fusion]
+tqwt_energy_dec_13,0.13333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_19,0.13333333333333333,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_17,0.13333333333333333,svm_rbf [early fusion]
+std_delta_delta_log_energy,0.13333333333333333,svm_rbf [early fusion]
+mean_MFCC_10th_coef,0.13333333333333333,svm_rbf [early fusion]
+std_12th_delta,0.13333333333333333,svm_rbf [early fusion]
+det_LT_entropy_log_10_coef,0.13333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_26,0.13333333333333333,svm_rbf [early fusion]
+f1,0.13333333333333333,svm_rbf [early fusion]
+mean_MFCC_8th_coef,0.13333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_32,0.13333333333333333,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_7,0.13333333333333333,svm_rbf [early fusion]
+det_LT_entropy_shannon_7_coef,0.13333333333333333,svm_rbf [early fusion]
+tqwt_TKEO_mean_dec_21,0.13333333333333333,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_36,0.13333333333333333,svm_rbf [early fusion]
+tqwt_medianValue_dec_11,0.06666666666666667,svm_rbf [early fusion]
+mean_5th_delta,0.06666666666666667,svm_rbf [early fusion]
+det_entropy_log_8_coef,0.06666666666666667,svm_rbf [early fusion]
+tqwt_energy_dec_5,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_35,0.06666666666666667,svm_rbf [early fusion]
+tqwt_maxValue_dec_11,0.06666666666666667,svm_rbf [early fusion]
+det_entropy_log_2_coef,0.06666666666666667,svm_rbf [early fusion]
+det_LT_entropy_log_2_coef,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_22,0.06666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_29,0.06666666666666667,svm_rbf [early fusion]
+f4,0.06666666666666667,svm_rbf [early fusion]
+std_1st_delta_delta,0.06666666666666667,svm_rbf [early fusion]
+std_6th_delta_delta,0.06666666666666667,svm_rbf [early fusion]
+std_7th_delta_delta,0.06666666666666667,svm_rbf [early fusion]
+tqwt_TKEO_std_dec_7,0.06666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_35,0.06666666666666667,svm_rbf [early fusion]
+det_TKEO_mean_5_coef,0.06666666666666667,svm_rbf [early fusion]
+det_TKEO_std_1_coef,0.06666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_30,0.06666666666666667,svm_rbf [early fusion]
+mean_MFCC_1st_coef,0.06666666666666667,svm_rbf [early fusion]
+mean_10th_delta,0.06666666666666667,svm_rbf [early fusion]
+det_entropy_shannon_9_coef,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_6,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_29,0.06666666666666667,svm_rbf [early fusion]
+rapJitter,0.06666666666666667,svm_rbf [early fusion]
+mean_MFCC_5th_coef,0.06666666666666667,svm_rbf [early fusion]
+det_entropy_log_10_coef,0.06666666666666667,svm_rbf [early fusion]
+tqwt_minValue_dec_12,0.06666666666666667,svm_rbf [early fusion]
+mean_1st_delta_delta,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_34,0.06666666666666667,svm_rbf [early fusion]
+VFER_SNR_TKEO,0.06666666666666667,svm_rbf [early fusion]
+std_8th_delta_delta,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_24,0.06666666666666667,svm_rbf [early fusion]
+tqwt_skewnessValue_dec_20,0.06666666666666667,svm_rbf [early fusion]
+b1,0.06666666666666667,svm_rbf [early fusion]
+VFER_SNR_SEO,0.06666666666666667,svm_rbf [early fusion]
+VFER_NSR_SEO,0.06666666666666667,svm_rbf [early fusion]
+mean_MFCC_11th_coef,0.06666666666666667,svm_rbf [early fusion]
+tqwt_energy_dec_18,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_27,0.06666666666666667,svm_rbf [early fusion]
+tqwt_medianValue_dec_28,0.06666666666666667,svm_rbf [early fusion]
+mean_MFCC_2nd_coef,1.0,random_forest [early fusion]
+std_7th_delta,1.0,random_forest [early fusion]
+std_8th_delta,1.0,random_forest [early fusion]
+std_9th_delta,1.0,random_forest [early fusion]
+std_10th_delta,1.0,random_forest [early fusion]
+std_11th_delta,1.0,random_forest [early fusion]
+std_12th_delta,1.0,random_forest [early fusion]
+tqwt_energy_dec_12,1.0,random_forest [early fusion]
+tqwt_TKEO_mean_dec_12,1.0,random_forest [early fusion]
+tqwt_kurtosisValue_dec_18,1.0,random_forest [early fusion]
+tqwt_kurtosisValue_dec_34,1.0,random_forest [early fusion]
+tqwt_kurtosisValue_dec_36,1.0,random_forest [early fusion]
+DFA,0.9333333333333333,random_forest [early fusion]
+locPctJitter,0.9333333333333333,random_forest [early fusion]
+mean_delta_log_energy,0.9333333333333333,random_forest [early fusion]
+tqwt_energy_dec_11,0.9333333333333333,random_forest [early fusion]
+tqwt_TKEO_mean_dec_11,0.9333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_17,0.9333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_26,0.9333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_27,0.9333333333333333,random_forest [early fusion]
+std_Log_energy,0.8666666666666667,random_forest [early fusion]
+std_delta_log_energy,0.8666666666666667,random_forest [early fusion]
+std_4th_delta,0.8666666666666667,random_forest [early fusion]
+std_6th_delta,0.8666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_16,0.8666666666666667,random_forest [early fusion]
+tqwt_energy_dec_26,0.8666666666666667,random_forest [early fusion]
+tqwt_energy_dec_27,0.8666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_26,0.8666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_27,0.8666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_20,0.8666666666666667,random_forest [early fusion]
+GQ_std_cycle_open,0.8,random_forest [early fusion]
+std_MFCC_6th_coef,0.8,random_forest [early fusion]
+std_MFCC_8th_coef,0.8,random_forest [early fusion]
+std_3rd_delta,0.8,random_forest [early fusion]
+std_5th_delta,0.8,random_forest [early fusion]
+tqwt_entropy_shannon_dec_36,0.8,random_forest [early fusion]
+tqwt_entropy_log_dec_34,0.8,random_forest [early fusion]
+f1,0.7333333333333333,random_forest [early fusion]
+IMF_NSR_TKEO,0.7333333333333333,random_forest [early fusion]
+mean_MFCC_3rd_coef,0.7333333333333333,random_forest [early fusion]
+tqwt_energy_dec_13,0.7333333333333333,random_forest [early fusion]
+tqwt_energy_dec_28,0.7333333333333333,random_forest [early fusion]
+gender,0.6666666666666666,random_forest [early fusion]
+std_MFCC_4th_coef,0.6666666666666666,random_forest [early fusion]
+tqwt_energy_dec_6,0.6666666666666666,random_forest [early fusion]
+tqwt_medianValue_dec_36,0.6666666666666666,random_forest [early fusion]
+meanPeriodPulses,0.6666666666666666,random_forest [early fusion]
+tqwt_energy_dec_7,0.6666666666666666,random_forest [early fusion]
+tqwt_energy_dec_25,0.6666666666666666,random_forest [early fusion]
+tqwt_kurtosisValue_dec_23,0.6666666666666666,random_forest [early fusion]
+tqwt_kurtosisValue_dec_33,0.6,random_forest [early fusion]
+maxIntensity,0.6,random_forest [early fusion]
+IMF_SNR_SEO,0.6,random_forest [early fusion]
+std_MFCC_7th_coef,0.6,random_forest [early fusion]
+std_11th_delta_delta,0.6,random_forest [early fusion]
+tqwt_skewnessValue_dec_26,0.6,random_forest [early fusion]
+tqwt_kurtosisValue_dec_28,0.6,random_forest [early fusion]
+apq11Shimmer,0.6,random_forest [early fusion]
+tqwt_TKEO_mean_dec_10,0.5333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_10,0.5333333333333333,random_forest [early fusion]
+app_LT_entropy_log_2_coef,0.5333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_8,0.5333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_12,0.5333333333333333,random_forest [early fusion]
+tqwt_maxValue_dec_17,0.5333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_25,0.5333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_15,0.5333333333333333,random_forest [early fusion]
+mean_MFCC_6th_coef,0.5333333333333333,random_forest [early fusion]
+tqwt_entropy_log_dec_17,0.5333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_16,0.4666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_34,0.4666666666666667,random_forest [early fusion]
+tqwt_meanValue_dec_36,0.4666666666666667,random_forest [early fusion]
+RPDE,0.4666666666666667,random_forest [early fusion]
+tqwt_energy_dec_14,0.4666666666666667,random_forest [early fusion]
+tqwt_energy_dec_21,0.4666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_28,0.4666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_12,0.4666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_19,0.4666666666666667,random_forest [early fusion]
+mean_2nd_delta,0.4666666666666667,random_forest [early fusion]
+tqwt_entropy_shannon_dec_17,0.4666666666666667,random_forest [early fusion]
+tqwt_maxValue_dec_7,0.4,random_forest [early fusion]
+VFER_mean,0.4,random_forest [early fusion]
+std_MFCC_11th_coef,0.4,random_forest [early fusion]
+tqwt_entropy_log_dec_28,0.4,random_forest [early fusion]
+tqwt_medianValue_dec_33,0.4,random_forest [early fusion]
+tqwt_medianValue_dec_35,0.4,random_forest [early fusion]
+tqwt_skewnessValue_dec_3,0.4,random_forest [early fusion]
+tqwt_skewnessValue_dec_33,0.4,random_forest [early fusion]
+GNE_NSR_SEO,0.4,random_forest [early fusion]
+tqwt_entropy_shannon_dec_18,0.4,random_forest [early fusion]
+tqwt_kurtosisValue_dec_32,0.4,random_forest [early fusion]
+app_TKEO_std_1_coef,0.3333333333333333,random_forest [early fusion]
+tqwt_minValue_dec_12,0.3333333333333333,random_forest [early fusion]
+GQ_prc5_95,0.3333333333333333,random_forest [early fusion]
+std_2nd_delta,0.3333333333333333,random_forest [early fusion]
+tqwt_energy_dec_8,0.3333333333333333,random_forest [early fusion]
+tqwt_energy_dec_15,0.3333333333333333,random_forest [early fusion]
+tqwt_entropy_shannon_dec_27,0.3333333333333333,random_forest [early fusion]
+tqwt_entropy_shannon_dec_32,0.3333333333333333,random_forest [early fusion]
+tqwt_TKEO_std_dec_6,0.3333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_5,0.3333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_17,0.3333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_34,0.3333333333333333,random_forest [early fusion]
+mean_0th_delta,0.3333333333333333,random_forest [early fusion]
+tqwt_energy_dec_1,0.3333333333333333,random_forest [early fusion]
+tqwt_energy_dec_17,0.3333333333333333,random_forest [early fusion]
+tqwt_energy_dec_33,0.3333333333333333,random_forest [early fusion]
+tqwt_entropy_shannon_dec_26,0.3333333333333333,random_forest [early fusion]
+tqwt_TKEO_mean_dec_7,0.3333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_30,0.3333333333333333,random_forest [early fusion]
+tqwt_maxValue_dec_1,0.3333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_35,0.3333333333333333,random_forest [early fusion]
+f2,0.3333333333333333,random_forest [early fusion]
+tqwt_energy_dec_16,0.3333333333333333,random_forest [early fusion]
+std_MFCC_10th_coef,0.26666666666666666,random_forest [early fusion]
+tqwt_TKEO_std_dec_5,0.26666666666666666,random_forest [early fusion]
+b1,0.26666666666666666,random_forest [early fusion]
+VFER_SNR_TKEO,0.26666666666666666,random_forest [early fusion]
+mean_5th_delta,0.26666666666666666,random_forest [early fusion]
+mean_delta_delta_log_energy,0.26666666666666666,random_forest [early fusion]
+mean_10th_delta_delta,0.26666666666666666,random_forest [early fusion]
+std_MFCC_3rd_coef,0.26666666666666666,random_forest [early fusion]
+std_MFCC_5th_coef,0.26666666666666666,random_forest [early fusion]
+std_MFCC_12th_coef,0.26666666666666666,random_forest [early fusion]
+tqwt_energy_dec_5,0.26666666666666666,random_forest [early fusion]
+tqwt_energy_dec_10,0.26666666666666666,random_forest [early fusion]
+tqwt_entropy_shannon_dec_19,0.26666666666666666,random_forest [early fusion]
+tqwt_TKEO_mean_dec_23,0.26666666666666666,random_forest [early fusion]
+tqwt_medianValue_dec_28,0.26666666666666666,random_forest [early fusion]
+tqwt_minValue_dec_18,0.26666666666666666,random_forest [early fusion]
+tqwt_skewnessValue_dec_10,0.26666666666666666,random_forest [early fusion]
+tqwt_skewnessValue_dec_19,0.26666666666666666,random_forest [early fusion]
+tqwt_skewnessValue_dec_27,0.26666666666666666,random_forest [early fusion]
+tqwt_kurtosisValue_dec_6,0.26666666666666666,random_forest [early fusion]
+tqwt_kurtosisValue_dec_13,0.26666666666666666,random_forest [early fusion]
+tqwt_kurtosisValue_dec_25,0.26666666666666666,random_forest [early fusion]
+std_MFCC_9th_coef,0.26666666666666666,random_forest [early fusion]
+det_LT_entropy_log_5_coef,0.26666666666666666,random_forest [early fusion]
+tqwt_entropy_log_dec_15,0.26666666666666666,random_forest [early fusion]
+tqwt_minValue_dec_36,0.26666666666666666,random_forest [early fusion]
+tqwt_kurtosisValue_dec_24,0.26666666666666666,random_forest [early fusion]
+det_LT_entropy_shannon_7_coef,0.26666666666666666,random_forest [early fusion]
+tqwt_medianValue_dec_7,0.26666666666666666,random_forest [early fusion]
+tqwt_entropy_log_dec_16,0.26666666666666666,random_forest [early fusion]
+tqwt_entropy_log_dec_23,0.2,random_forest [early fusion]
+meanHarmToNoiseHarmonicity,0.2,random_forest [early fusion]
+GQ_std_cycle_closed,0.2,random_forest [early fusion]
+mean_MFCC_0th_coef,0.2,random_forest [early fusion]
+tqwt_energy_dec_29,0.2,random_forest [early fusion]
+tqwt_TKEO_mean_dec_3,0.2,random_forest [early fusion]
+tqwt_TKEO_mean_dec_21,0.2,random_forest [early fusion]
+tqwt_TKEO_std_dec_21,0.2,random_forest [early fusion]
+tqwt_medianValue_dec_22,0.2,random_forest [early fusion]
+tqwt_minValue_dec_15,0.2,random_forest [early fusion]
+tqwt_skewnessValue_dec_8,0.2,random_forest [early fusion]
+tqwt_skewnessValue_dec_24,0.2,random_forest [early fusion]
+tqwt_skewnessValue_dec_36,0.2,random_forest [early fusion]
+tqwt_kurtosisValue_dec_1,0.2,random_forest [early fusion]
+tqwt_kurtosisValue_dec_4,0.2,random_forest [early fusion]
+ddaShimmer,0.2,random_forest [early fusion]
+GNE_std,0.2,random_forest [early fusion]
+std_MFCC_0th_coef,0.2,random_forest [early fusion]
+det_LT_entropy_log_3_coef,0.2,random_forest [early fusion]
+tqwt_energy_dec_19,0.2,random_forest [early fusion]
+tqwt_energy_dec_34,0.2,random_forest [early fusion]
+tqwt_entropy_shannon_dec_28,0.2,random_forest [early fusion]
+tqwt_entropy_log_dec_32,0.2,random_forest [early fusion]
+tqwt_TKEO_mean_dec_8,0.2,random_forest [early fusion]
+tqwt_TKEO_mean_dec_25,0.2,random_forest [early fusion]
+tqwt_TKEO_std_dec_9,0.2,random_forest [early fusion]
+tqwt_medianValue_dec_9,0.2,random_forest [early fusion]
+tqwt_skewnessValue_dec_9,0.2,random_forest [early fusion]
+tqwt_kurtosisValue_dec_21,0.2,random_forest [early fusion]
+tqwt_TKEO_mean_dec_6,0.2,random_forest [early fusion]
+GNE_SNR_SEO,0.2,random_forest [early fusion]
+mean_11th_delta_delta,0.2,random_forest [early fusion]
+std_0th_delta,0.2,random_forest [early fusion]
+std_delta_delta_0th,0.2,random_forest [early fusion]
+tqwt_entropy_log_dec_14,0.2,random_forest [early fusion]
+tqwt_medianValue_dec_21,0.2,random_forest [early fusion]
+mean_MFCC_1st_coef,0.2,random_forest [early fusion]
+tqwt_medianValue_dec_1,0.2,random_forest [early fusion]
+VFER_NSR_SEO,0.13333333333333333,random_forest [early fusion]
+IMF_NSR_entropy,0.13333333333333333,random_forest [early fusion]
+mean_Log_energy,0.13333333333333333,random_forest [early fusion]
+det_LT_entropy_shannon_3_coef,0.13333333333333333,random_forest [early fusion]
+tqwt_energy_dec_9,0.13333333333333333,random_forest [early fusion]
+tqwt_entropy_shannon_dec_25,0.13333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_15,0.13333333333333333,random_forest [early fusion]
+tqwt_minValue_dec_3,0.13333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_5,0.13333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_22,0.13333333333333333,random_forest [early fusion]
+std_MFCC_1st_coef,0.13333333333333333,random_forest [early fusion]
+std_delta_delta_log_energy,0.13333333333333333,random_forest [early fusion]
+det_LT_entropy_log_2_coef,0.13333333333333333,random_forest [early fusion]
+det_LT_entropy_log_4_coef,0.13333333333333333,random_forest [early fusion]
+det_LT_TKEO_std_4_coef,0.13333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_11,0.13333333333333333,random_forest [early fusion]
+tqwt_minValue_dec_29,0.13333333333333333,random_forest [early fusion]
+tqwt_maxValue_dec_3,0.13333333333333333,random_forest [early fusion]
+tqwt_maxValue_dec_15,0.13333333333333333,random_forest [early fusion]
+tqwt_maxValue_dec_36,0.13333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_21,0.13333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_32,0.13333333333333333,random_forest [early fusion]
+rapJitter,0.13333333333333333,random_forest [early fusion]
+Ed2_2_coef,0.13333333333333333,random_forest [early fusion]
+mean_MFCC_5th_coef,0.13333333333333333,random_forest [early fusion]
+mean_7th_delta_delta,0.13333333333333333,random_forest [early fusion]
+std_6th_delta_delta,0.13333333333333333,random_forest [early fusion]
+det_LT_entropy_shannon_9_coef,0.13333333333333333,random_forest [early fusion]
+det_LT_entropy_log_1_coef,0.13333333333333333,random_forest [early fusion]
+tqwt_energy_dec_18,0.13333333333333333,random_forest [early fusion]
+mean_9th_delta_delta,0.13333333333333333,random_forest [early fusion]
+det_LT_entropy_shannon_2_coef,0.13333333333333333,random_forest [early fusion]
+det_LT_TKEO_mean_5_coef,0.13333333333333333,random_forest [early fusion]
+tqwt_energy_dec_3,0.13333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_6,0.13333333333333333,random_forest [early fusion]
+tqwt_minValue_dec_1,0.13333333333333333,random_forest [early fusion]
+tqwt_kurtosisValue_dec_31,0.13333333333333333,random_forest [early fusion]
+mean_4th_delta_delta,0.13333333333333333,random_forest [early fusion]
+std_1st_delta_delta,0.13333333333333333,random_forest [early fusion]
+tqwt_entropy_log_dec_1,0.13333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_1,0.13333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_30,0.13333333333333333,random_forest [early fusion]
+tqwt_entropy_log_dec_3,0.13333333333333333,random_forest [early fusion]
+tqwt_medianValue_dec_27,0.13333333333333333,random_forest [early fusion]
+tqwt_skewnessValue_dec_22,0.13333333333333333,random_forest [early fusion]
+minIntensity,0.06666666666666667,random_forest [early fusion]
+mean_1st_delta,0.06666666666666667,random_forest [early fusion]
+mean_3rd_delta_delta,0.06666666666666667,random_forest [early fusion]
+det_LT_entropy_shannon_5_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_energy_dec_4,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_3,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_26,0.06666666666666667,random_forest [early fusion]
+tqwt_maxValue_dec_11,0.06666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_13,0.06666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_3,0.06666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_11,0.06666666666666667,random_forest [early fusion]
+GNE_SNR_TKEO,0.06666666666666667,random_forest [early fusion]
+det_LT_TKEO_std_1_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_mean_dec_20,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_3,0.06666666666666667,random_forest [early fusion]
+tqwt_minValue_dec_20,0.06666666666666667,random_forest [early fusion]
+tqwt_maxValue_dec_21,0.06666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_6,0.06666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_14,0.06666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_29,0.06666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_2,0.06666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_14,0.06666666666666667,random_forest [early fusion]
+mean_MFCC_7th_coef,0.06666666666666667,random_forest [early fusion]
+mean_MFCC_8th_coef,0.06666666666666667,random_forest [early fusion]
+mean_10th_delta,0.06666666666666667,random_forest [early fusion]
+std_7th_delta_delta,0.06666666666666667,random_forest [early fusion]
+det_TKEO_std_1_coef,0.06666666666666667,random_forest [early fusion]
+det_LT_TKEO_mean_4_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_entropy_shannon_dec_29,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_7,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_28,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_13,0.06666666666666667,random_forest [early fusion]
+tqwt_stdValue_dec_29,0.06666666666666667,random_forest [early fusion]
+tqwt_maxValue_dec_9,0.06666666666666667,random_forest [early fusion]
+mean_MFCC_9th_coef,0.06666666666666667,random_forest [early fusion]
+mean_MFCC_12th_coef,0.06666666666666667,random_forest [early fusion]
+det_TKEO_std_10_coef,0.06666666666666667,random_forest [early fusion]
+det_LT_entropy_log_6_coef,0.06666666666666667,random_forest [early fusion]
+det_LT_entropy_log_7_coef,0.06666666666666667,random_forest [early fusion]
+det_LT_entropy_log_8_coef,0.06666666666666667,random_forest [early fusion]
+det_LT_TKEO_mean_6_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_19,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_mean_dec_18,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_19,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_23,0.06666666666666667,random_forest [early fusion]
+tqwt_kurtosisValue_dec_7,0.06666666666666667,random_forest [early fusion]
+std_5th_delta_delta,0.06666666666666667,random_forest [early fusion]
+det_entropy_log_1_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_energy_dec_22,0.06666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_29,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_mean_dec_19,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_20,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_std_dec_22,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_4,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_18,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_19,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_29,0.06666666666666667,random_forest [early fusion]
+tqwt_minValue_dec_7,0.06666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_11,0.06666666666666667,random_forest [early fusion]
+tqwt_skewnessValue_dec_31,0.06666666666666667,random_forest [early fusion]
+det_LT_entropy_shannon_4_coef,0.06666666666666667,random_forest [early fusion]
+det_LT_TKEO_std_3_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_TKEO_mean_dec_28,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_14,0.06666666666666667,random_forest [early fusion]
+tqwt_maxValue_dec_30,0.06666666666666667,random_forest [early fusion]
+mean_5th_delta_delta,0.06666666666666667,random_forest [early fusion]
+Ea2,0.06666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_31,0.06666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_36,0.06666666666666667,random_forest [early fusion]
+tqwt_medianValue_dec_31,0.06666666666666667,random_forest [early fusion]
+std_8th_delta_delta,0.06666666666666667,random_forest [early fusion]
+app_det_TKEO_mean_1_coef,0.06666666666666667,random_forest [early fusion]
+tqwt_entropy_log_dec_4,0.06666666666666667,random_forest [early fusion]
+tqwt_minValue_dec_16,0.06666666666666667,random_forest [early fusion]
+std_4th_delta_delta,0.06666666666666667,random_forest [early fusion]
+mean_MFCC_2nd_coef,1.0,xgboost [early fusion]
+mean_delta_log_energy,1.0,xgboost [early fusion]
+std_Log_energy,1.0,xgboost [early fusion]
+std_7th_delta,1.0,xgboost [early fusion]
+std_8th_delta,1.0,xgboost [early fusion]
+std_9th_delta,1.0,xgboost [early fusion]
+std_10th_delta,1.0,xgboost [early fusion]
+std_11th_delta,1.0,xgboost [early fusion]
+tqwt_energy_dec_12,1.0,xgboost [early fusion]
+tqwt_energy_dec_26,1.0,xgboost [early fusion]
+tqwt_energy_dec_27,1.0,xgboost [early fusion]
+tqwt_TKEO_mean_dec_11,1.0,xgboost [early fusion]
+tqwt_TKEO_mean_dec_12,1.0,xgboost [early fusion]
+tqwt_kurtosisValue_dec_18,1.0,xgboost [early fusion]
+tqwt_kurtosisValue_dec_20,1.0,xgboost [early fusion]
+tqwt_kurtosisValue_dec_26,1.0,xgboost [early fusion]
+tqwt_kurtosisValue_dec_27,1.0,xgboost [early fusion]
+tqwt_kurtosisValue_dec_34,1.0,xgboost [early fusion]
+tqwt_kurtosisValue_dec_36,1.0,xgboost [early fusion]
+DFA,0.9333333333333333,xgboost [early fusion]
+locPctJitter,0.9333333333333333,xgboost [early fusion]
+std_12th_delta,0.9333333333333333,xgboost [early fusion]
+tqwt_energy_dec_11,0.9333333333333333,xgboost [early fusion]
+tqwt_energy_dec_25,0.9333333333333333,xgboost [early fusion]
+tqwt_entropy_shannon_dec_36,0.9333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_17,0.9333333333333333,xgboost [early fusion]
+tqwt_entropy_log_dec_27,0.9333333333333333,xgboost [early fusion]
+gender,0.8666666666666667,xgboost [early fusion]
+maxIntensity,0.8666666666666667,xgboost [early fusion]
+IMF_SNR_SEO,0.8666666666666667,xgboost [early fusion]
+IMF_NSR_TKEO,0.8666666666666667,xgboost [early fusion]
+std_MFCC_7th_coef,0.8666666666666667,xgboost [early fusion]
+std_MFCC_8th_coef,0.8666666666666667,xgboost [early fusion]
+std_delta_log_energy,0.8666666666666667,xgboost [early fusion]
+std_4th_delta,0.8666666666666667,xgboost [early fusion]
+std_5th_delta,0.8666666666666667,xgboost [early fusion]
+std_6th_delta,0.8666666666666667,xgboost [early fusion]
+tqwt_energy_dec_13,0.8666666666666667,xgboost [early fusion]
+tqwt_energy_dec_28,0.8666666666666667,xgboost [early fusion]
+tqwt_entropy_log_dec_26,0.8666666666666667,xgboost [early fusion]
+tqwt_entropy_log_dec_34,0.8666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_26,0.8666666666666667,xgboost [early fusion]
+meanPeriodPulses,0.8,xgboost [early fusion]
+GQ_std_cycle_open,0.8,xgboost [early fusion]
+mean_MFCC_3rd_coef,0.8,xgboost [early fusion]
+std_MFCC_6th_coef,0.8,xgboost [early fusion]
+std_3rd_delta,0.8,xgboost [early fusion]
+tqwt_medianValue_dec_8,0.8,xgboost [early fusion]
+tqwt_kurtosisValue_dec_16,0.8,xgboost [early fusion]
+tqwt_kurtosisValue_dec_23,0.8,xgboost [early fusion]
+tqwt_kurtosisValue_dec_28,0.8,xgboost [early fusion]
+f1,0.7333333333333333,xgboost [early fusion]
+mean_MFCC_6th_coef,0.7333333333333333,xgboost [early fusion]
+std_MFCC_4th_coef,0.7333333333333333,xgboost [early fusion]
+tqwt_energy_dec_6,0.7333333333333333,xgboost [early fusion]
+tqwt_energy_dec_14,0.7333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_10,0.7333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_34,0.7333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_36,0.7333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_33,0.7333333333333333,xgboost [early fusion]
+RPDE,0.7333333333333333,xgboost [early fusion]
+GNE_NSR_SEO,0.6666666666666666,xgboost [early fusion]
+mean_2nd_delta,0.6666666666666666,xgboost [early fusion]
+tqwt_energy_dec_7,0.6666666666666666,xgboost [early fusion]
+tqwt_energy_dec_16,0.6666666666666666,xgboost [early fusion]
+tqwt_energy_dec_21,0.6666666666666666,xgboost [early fusion]
+tqwt_entropy_log_dec_17,0.6666666666666666,xgboost [early fusion]
+tqwt_TKEO_mean_dec_10,0.6666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_12,0.6666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_16,0.6666666666666666,xgboost [early fusion]
+tqwt_meanValue_dec_36,0.6666666666666666,xgboost [early fusion]
+tqwt_maxValue_dec_17,0.6666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_3,0.6666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_25,0.6666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_28,0.6666666666666666,xgboost [early fusion]
+tqwt_kurtosisValue_dec_15,0.6666666666666666,xgboost [early fusion]
+tqwt_kurtosisValue_dec_19,0.6666666666666666,xgboost [early fusion]
+apq11Shimmer,0.6666666666666666,xgboost [early fusion]
+VFER_mean,0.6,xgboost [early fusion]
+app_LT_entropy_log_2_coef,0.6,xgboost [early fusion]
+tqwt_kurtosisValue_dec_12,0.6,xgboost [early fusion]
+std_11th_delta_delta,0.6,xgboost [early fusion]
+mean_delta_delta_log_energy,0.5333333333333333,xgboost [early fusion]
+std_MFCC_3rd_coef,0.5333333333333333,xgboost [early fusion]
+std_MFCC_11th_coef,0.5333333333333333,xgboost [early fusion]
+tqwt_TKEO_mean_dec_23,0.5333333333333333,xgboost [early fusion]
+tqwt_maxValue_dec_1,0.5333333333333333,xgboost [early fusion]
+tqwt_maxValue_dec_7,0.5333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_35,0.5333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_1,0.5333333333333333,xgboost [early fusion]
+std_2nd_delta,0.5333333333333333,xgboost [early fusion]
+tqwt_energy_dec_5,0.5333333333333333,xgboost [early fusion]
+tqwt_energy_dec_15,0.5333333333333333,xgboost [early fusion]
+tqwt_entropy_shannon_dec_27,0.5333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_17,0.5333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_24,0.5333333333333333,xgboost [early fusion]
+meanHarmToNoiseHarmonicity,0.4666666666666667,xgboost [early fusion]
+f2,0.4666666666666667,xgboost [early fusion]
+GQ_prc5_95,0.4666666666666667,xgboost [early fusion]
+VFER_SNR_TKEO,0.4666666666666667,xgboost [early fusion]
+std_MFCC_10th_coef,0.4666666666666667,xgboost [early fusion]
+app_TKEO_std_1_coef,0.4666666666666667,xgboost [early fusion]
+tqwt_energy_dec_33,0.4666666666666667,xgboost [early fusion]
+tqwt_entropy_shannon_dec_26,0.4666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_5,0.4666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_33,0.4666666666666667,xgboost [early fusion]
+tqwt_kurtosisValue_dec_6,0.4666666666666667,xgboost [early fusion]
+std_MFCC_12th_coef,0.4666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_35,0.4666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_34,0.4666666666666667,xgboost [early fusion]
+tqwt_kurtosisValue_dec_13,0.4666666666666667,xgboost [early fusion]
+tqwt_entropy_shannon_dec_17,0.4666666666666667,xgboost [early fusion]
+tqwt_entropy_shannon_dec_18,0.4666666666666667,xgboost [early fusion]
+tqwt_kurtosisValue_dec_32,0.4666666666666667,xgboost [early fusion]
+mean_5th_delta,0.4,xgboost [early fusion]
+std_0th_delta,0.4,xgboost [early fusion]
+std_delta_delta_0th,0.4,xgboost [early fusion]
+std_1st_delta_delta,0.4,xgboost [early fusion]
+tqwt_energy_dec_1,0.4,xgboost [early fusion]
+tqwt_energy_dec_8,0.4,xgboost [early fusion]
+tqwt_energy_dec_17,0.4,xgboost [early fusion]
+tqwt_energy_dec_34,0.4,xgboost [early fusion]
+tqwt_entropy_shannon_dec_19,0.4,xgboost [early fusion]
+tqwt_entropy_shannon_dec_32,0.4,xgboost [early fusion]
+tqwt_medianValue_dec_30,0.4,xgboost [early fusion]
+tqwt_skewnessValue_dec_19,0.4,xgboost [early fusion]
+tqwt_skewnessValue_dec_27,0.4,xgboost [early fusion]
+tqwt_kurtosisValue_dec_25,0.4,xgboost [early fusion]
+mean_MFCC_0th_coef,0.4,xgboost [early fusion]
+tqwt_entropy_log_dec_28,0.4,xgboost [early fusion]
+tqwt_TKEO_std_dec_6,0.4,xgboost [early fusion]
+tqwt_minValue_dec_15,0.4,xgboost [early fusion]
+mean_MFCC_5th_coef,0.4,xgboost [early fusion]
+tqwt_medianValue_dec_7,0.4,xgboost [early fusion]
+tqwt_kurtosisValue_dec_24,0.4,xgboost [early fusion]
+GQ_std_cycle_closed,0.3333333333333333,xgboost [early fusion]
+GNE_SNR_SEO,0.3333333333333333,xgboost [early fusion]
+std_MFCC_9th_coef,0.3333333333333333,xgboost [early fusion]
+det_LT_entropy_log_1_coef,0.3333333333333333,xgboost [early fusion]
+tqwt_energy_dec_29,0.3333333333333333,xgboost [early fusion]
+tqwt_TKEO_std_dec_5,0.3333333333333333,xgboost [early fusion]
+tqwt_minValue_dec_1,0.3333333333333333,xgboost [early fusion]
+tqwt_minValue_dec_12,0.3333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_1,0.3333333333333333,xgboost [early fusion]
+b1,0.3333333333333333,xgboost [early fusion]
+mean_Log_energy,0.3333333333333333,xgboost [early fusion]
+mean_10th_delta_delta,0.3333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_22,0.3333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_10,0.3333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_33,0.3333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_4,0.3333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_5,0.3333333333333333,xgboost [early fusion]
+mean_MFCC_7th_coef,0.3333333333333333,xgboost [early fusion]
+mean_0th_delta,0.3333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_21,0.3333333333333333,xgboost [early fusion]
+mean_9th_delta_delta,0.3333333333333333,xgboost [early fusion]
+mean_MFCC_1st_coef,0.26666666666666666,xgboost [early fusion]
+std_MFCC_0th_coef,0.26666666666666666,xgboost [early fusion]
+tqwt_entropy_shannon_dec_28,0.26666666666666666,xgboost [early fusion]
+tqwt_entropy_log_dec_23,0.26666666666666666,xgboost [early fusion]
+tqwt_TKEO_mean_dec_21,0.26666666666666666,xgboost [early fusion]
+tqwt_TKEO_mean_dec_28,0.26666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_6,0.26666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_13,0.26666666666666666,xgboost [early fusion]
+tqwt_minValue_dec_3,0.26666666666666666,xgboost [early fusion]
+tqwt_minValue_dec_18,0.26666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_8,0.26666666666666666,xgboost [early fusion]
+VFER_NSR_SEO,0.26666666666666666,xgboost [early fusion]
+IMF_NSR_entropy,0.26666666666666666,xgboost [early fusion]
+std_MFCC_5th_coef,0.26666666666666666,xgboost [early fusion]
+det_LT_entropy_shannon_3_coef,0.26666666666666666,xgboost [early fusion]
+tqwt_energy_dec_10,0.26666666666666666,xgboost [early fusion]
+tqwt_TKEO_std_dec_21,0.26666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_15,0.26666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_28,0.26666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_36,0.26666666666666666,xgboost [early fusion]
+det_LT_entropy_shannon_9_coef,0.26666666666666666,xgboost [early fusion]
+det_LT_TKEO_mean_5_coef,0.26666666666666666,xgboost [early fusion]
+tqwt_energy_dec_18,0.26666666666666666,xgboost [early fusion]
+tqwt_TKEO_mean_dec_7,0.26666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_25,0.26666666666666666,xgboost [early fusion]
+mean_MFCC_8th_coef,0.26666666666666666,xgboost [early fusion]
+mean_7th_delta_delta,0.26666666666666666,xgboost [early fusion]
+det_LT_entropy_shannon_7_coef,0.26666666666666666,xgboost [early fusion]
+tqwt_minValue_dec_36,0.26666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_9,0.26666666666666666,xgboost [early fusion]
+tqwt_energy_dec_3,0.26666666666666666,xgboost [early fusion]
+tqwt_TKEO_std_dec_19,0.26666666666666666,xgboost [early fusion]
+tqwt_medianValue_dec_1,0.26666666666666666,xgboost [early fusion]
+det_entropy_log_1_coef,0.26666666666666666,xgboost [early fusion]
+tqwt_entropy_log_dec_16,0.26666666666666666,xgboost [early fusion]
+tqwt_skewnessValue_dec_22,0.26666666666666666,xgboost [early fusion]
+b4,0.2,xgboost [early fusion]
+mean_delta_delta_0th,0.2,xgboost [early fusion]
+mean_11th_delta_delta,0.2,xgboost [early fusion]
+det_LT_entropy_log_2_coef,0.2,xgboost [early fusion]
+tqwt_entropy_shannon_dec_25,0.2,xgboost [early fusion]
+tqwt_entropy_log_dec_31,0.2,xgboost [early fusion]
+tqwt_skewnessValue_dec_12,0.2,xgboost [early fusion]
+tqwt_skewnessValue_dec_13,0.2,xgboost [early fusion]
+tqwt_skewnessValue_dec_30,0.2,xgboost [early fusion]
+tqwt_energy_dec_9,0.2,xgboost [early fusion]
+Ed2_2_coef,0.2,xgboost [early fusion]
+det_LT_entropy_log_5_coef,0.2,xgboost [early fusion]
+tqwt_entropy_log_dec_15,0.2,xgboost [early fusion]
+tqwt_entropy_log_dec_32,0.2,xgboost [early fusion]
+tqwt_TKEO_std_dec_3,0.2,xgboost [early fusion]
+tqwt_TKEO_std_dec_4,0.2,xgboost [early fusion]
+tqwt_maxValue_dec_9,0.2,xgboost [early fusion]
+tqwt_entropy_log_dec_14,0.2,xgboost [early fusion]
+tqwt_TKEO_mean_dec_8,0.2,xgboost [early fusion]
+tqwt_kurtosisValue_dec_21,0.2,xgboost [early fusion]
+ddaShimmer,0.2,xgboost [early fusion]
+tqwt_kurtosisValue_dec_31,0.2,xgboost [early fusion]
+tqwt_entropy_log_dec_1,0.2,xgboost [early fusion]
+GNE_mean,0.13333333333333333,xgboost [early fusion]
+std_MFCC_1st_coef,0.13333333333333333,xgboost [early fusion]
+tqwt_TKEO_mean_dec_1,0.13333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_11,0.13333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_6,0.13333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_16,0.13333333333333333,xgboost [early fusion]
+det_LT_entropy_shannon_5_coef,0.13333333333333333,xgboost [early fusion]
+tqwt_energy_dec_4,0.13333333333333333,xgboost [early fusion]
+tqwt_TKEO_mean_dec_3,0.13333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_3,0.13333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_11,0.13333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_22,0.13333333333333333,xgboost [early fusion]
+std_delta_delta_log_energy,0.13333333333333333,xgboost [early fusion]
+PPE,0.13333333333333333,xgboost [early fusion]
+rapJitter,0.13333333333333333,xgboost [early fusion]
+std_5th_delta_delta,0.13333333333333333,xgboost [early fusion]
+det_LT_entropy_log_8_coef,0.13333333333333333,xgboost [early fusion]
+det_LT_TKEO_mean_4_coef,0.13333333333333333,xgboost [early fusion]
+tqwt_entropy_log_dec_19,0.13333333333333333,xgboost [early fusion]
+tqwt_entropy_log_dec_30,0.13333333333333333,xgboost [early fusion]
+tqwt_TKEO_mean_dec_6,0.13333333333333333,xgboost [early fusion]
+tqwt_TKEO_mean_dec_25,0.13333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_14,0.13333333333333333,xgboost [early fusion]
+tqwt_kurtosisValue_dec_8,0.13333333333333333,xgboost [early fusion]
+GNE_std,0.13333333333333333,xgboost [early fusion]
+mean_10th_delta,0.13333333333333333,xgboost [early fusion]
+std_6th_delta_delta,0.13333333333333333,xgboost [early fusion]
+tqwt_TKEO_std_dec_28,0.13333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_9,0.13333333333333333,xgboost [early fusion]
+tqwt_maxValue_dec_36,0.13333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_4,0.13333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_29,0.13333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_21,0.13333333333333333,xgboost [early fusion]
+f3,0.13333333333333333,xgboost [early fusion]
+tqwt_entropy_log_dec_36,0.13333333333333333,xgboost [early fusion]
+tqwt_skewnessValue_dec_17,0.13333333333333333,xgboost [early fusion]
+det_LT_entropy_log_4_coef,0.13333333333333333,xgboost [early fusion]
+tqwt_entropy_log_dec_3,0.13333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_27,0.13333333333333333,xgboost [early fusion]
+mean_MFCC_4th_coef,0.13333333333333333,xgboost [early fusion]
+tqwt_medianValue_dec_14,0.13333333333333333,xgboost [early fusion]
+tqwt_maxValue_dec_4,0.13333333333333333,xgboost [early fusion]
+tqwt_energy_dec_24,0.06666666666666667,xgboost [early fusion]
+tqwt_entropy_shannon_dec_23,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_32,0.06666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_15,0.06666666666666667,xgboost [early fusion]
+minIntensity,0.06666666666666667,xgboost [early fusion]
+mean_1st_delta,0.06666666666666667,xgboost [early fusion]
+mean_3rd_delta_delta,0.06666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_3,0.06666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_26,0.06666666666666667,xgboost [early fusion]
+tqwt_maxValue_dec_11,0.06666666666666667,xgboost [early fusion]
+std_3rd_delta_delta,0.06666666666666667,xgboost [early fusion]
+det_entropy_log_2_coef,0.06666666666666667,xgboost [early fusion]
+det_LT_entropy_shannon_4_coef,0.06666666666666667,xgboost [early fusion]
+app_LT_TKEO_mean_1_coef,0.06666666666666667,xgboost [early fusion]
+tqwt_maxValue_dec_6,0.06666666666666667,xgboost [early fusion]
+tqwt_kurtosisValue_dec_14,0.06666666666666667,xgboost [early fusion]
+std_7th_delta_delta,0.06666666666666667,xgboost [early fusion]
+det_TKEO_std_1_coef,0.06666666666666667,xgboost [early fusion]
+tqwt_entropy_shannon_dec_29,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_7,0.06666666666666667,xgboost [early fusion]
+tqwt_stdValue_dec_29,0.06666666666666667,xgboost [early fusion]
+mean_MFCC_9th_coef,0.06666666666666667,xgboost [early fusion]
+mean_MFCC_12th_coef,0.06666666666666667,xgboost [early fusion]
+det_TKEO_std_10_coef,0.06666666666666667,xgboost [early fusion]
+det_LT_entropy_shannon_2_coef,0.06666666666666667,xgboost [early fusion]
+det_LT_entropy_log_3_coef,0.06666666666666667,xgboost [early fusion]
+det_LT_entropy_log_6_coef,0.06666666666666667,xgboost [early fusion]
+det_LT_entropy_log_7_coef,0.06666666666666667,xgboost [early fusion]
+det_LT_TKEO_mean_6_coef,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_mean_dec_18,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_23,0.06666666666666667,xgboost [early fusion]
+tqwt_maxValue_dec_3,0.06666666666666667,xgboost [early fusion]
+tqwt_maxValue_dec_15,0.06666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_32,0.06666666666666667,xgboost [early fusion]
+tqwt_kurtosisValue_dec_7,0.06666666666666667,xgboost [early fusion]
+mean_4th_delta_delta,0.06666666666666667,xgboost [early fusion]
+tqwt_energy_dec_22,0.06666666666666667,xgboost [early fusion]
+tqwt_entropy_log_dec_29,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_mean_dec_19,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_9,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_20,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_22,0.06666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_18,0.06666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_19,0.06666666666666667,xgboost [early fusion]
+tqwt_minValue_dec_7,0.06666666666666667,xgboost [early fusion]
+tqwt_minValue_dec_29,0.06666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_11,0.06666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_31,0.06666666666666667,xgboost [early fusion]
+ddpJitter,0.06666666666666667,xgboost [early fusion]
+mean_7th_delta,0.06666666666666667,xgboost [early fusion]
+mean_11th_delta,0.06666666666666667,xgboost [early fusion]
+mean_5th_delta_delta,0.06666666666666667,xgboost [early fusion]
+Ea2,0.06666666666666667,xgboost [early fusion]
+tqwt_energy_dec_19,0.06666666666666667,xgboost [early fusion]
+tqwt_medianValue_dec_31,0.06666666666666667,xgboost [early fusion]
+b3,0.06666666666666667,xgboost [early fusion]
+std_8th_delta_delta,0.06666666666666667,xgboost [early fusion]
+app_det_TKEO_mean_1_coef,0.06666666666666667,xgboost [early fusion]
+tqwt_energy_dec_36,0.06666666666666667,xgboost [early fusion]
+tqwt_entropy_log_dec_4,0.06666666666666667,xgboost [early fusion]
+tqwt_minValue_dec_20,0.06666666666666667,xgboost [early fusion]
+tqwt_skewnessValue_dec_5,0.06666666666666667,xgboost [early fusion]
+f4,0.06666666666666667,xgboost [early fusion]
+tqwt_minValue_dec_16,0.06666666666666667,xgboost [early fusion]
+std_MFCC_2nd_coef,0.06666666666666667,xgboost [early fusion]
+std_2nd_delta_delta,0.06666666666666667,xgboost [early fusion]
+std_4th_delta_delta,0.06666666666666667,xgboost [early fusion]
+tqwt_TKEO_std_dec_30,0.06666666666666667,xgboost [early fusion]
+DFA,1.0,lightgbm [early fusion]
+meanPeriodPulses,1.0,lightgbm [early fusion]
+locPctJitter,1.0,lightgbm [early fusion]
+GQ_std_cycle_open,1.0,lightgbm [early fusion]
+IMF_SNR_SEO,1.0,lightgbm [early fusion]
+mean_MFCC_2nd_coef,1.0,lightgbm [early fusion]
+mean_MFCC_3rd_coef,1.0,lightgbm [early fusion]
+mean_delta_log_energy,1.0,lightgbm [early fusion]
+std_Log_energy,1.0,lightgbm [early fusion]
+std_MFCC_6th_coef,1.0,lightgbm [early fusion]
+std_MFCC_7th_coef,1.0,lightgbm [early fusion]
+std_7th_delta,1.0,lightgbm [early fusion]
+std_8th_delta,1.0,lightgbm [early fusion]
+std_9th_delta,1.0,lightgbm [early fusion]
+std_10th_delta,1.0,lightgbm [early fusion]
+std_11th_delta,1.0,lightgbm [early fusion]
+std_12th_delta,1.0,lightgbm [early fusion]
+tqwt_energy_dec_6,1.0,lightgbm [early fusion]
+tqwt_energy_dec_11,1.0,lightgbm [early fusion]
+tqwt_energy_dec_12,1.0,lightgbm [early fusion]
+tqwt_energy_dec_13,1.0,lightgbm [early fusion]
+tqwt_energy_dec_26,1.0,lightgbm [early fusion]
+tqwt_energy_dec_27,1.0,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_36,1.0,lightgbm [early fusion]
+tqwt_entropy_log_dec_26,1.0,lightgbm [early fusion]
+tqwt_entropy_log_dec_34,1.0,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_11,1.0,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_12,1.0,lightgbm [early fusion]
+tqwt_medianValue_dec_8,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_16,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_17,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_18,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_20,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_23,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_26,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_27,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_28,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_34,1.0,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_36,1.0,lightgbm [early fusion]
+gender,0.9333333333333333,lightgbm [early fusion]
+maxIntensity,0.9333333333333333,lightgbm [early fusion]
+f1,0.9333333333333333,lightgbm [early fusion]
+IMF_NSR_TKEO,0.9333333333333333,lightgbm [early fusion]
+std_MFCC_8th_coef,0.9333333333333333,lightgbm [early fusion]
+std_3rd_delta,0.9333333333333333,lightgbm [early fusion]
+std_4th_delta,0.9333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_14,0.9333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_25,0.9333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_28,0.9333333333333333,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_10,0.9333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_10,0.9333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_36,0.9333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_26,0.9333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_28,0.9333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_33,0.9333333333333333,lightgbm [early fusion]
+tqwt_entropy_log_dec_27,0.9333333333333333,lightgbm [early fusion]
+mean_MFCC_6th_coef,0.8666666666666667,lightgbm [early fusion]
+mean_2nd_delta,0.8666666666666667,lightgbm [early fusion]
+std_MFCC_4th_coef,0.8666666666666667,lightgbm [early fusion]
+std_delta_log_energy,0.8666666666666667,lightgbm [early fusion]
+std_5th_delta,0.8666666666666667,lightgbm [early fusion]
+std_6th_delta,0.8666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_12,0.8666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_16,0.8666666666666667,lightgbm [early fusion]
+tqwt_meanValue_dec_36,0.8666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_25,0.8666666666666667,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_15,0.8666666666666667,lightgbm [early fusion]
+RPDE,0.8666666666666667,lightgbm [early fusion]
+GNE_NSR_SEO,0.8,lightgbm [early fusion]
+tqwt_energy_dec_7,0.8,lightgbm [early fusion]
+tqwt_energy_dec_16,0.8,lightgbm [early fusion]
+tqwt_energy_dec_21,0.8,lightgbm [early fusion]
+tqwt_medianValue_dec_34,0.8,lightgbm [early fusion]
+tqwt_maxValue_dec_17,0.8,lightgbm [early fusion]
+tqwt_skewnessValue_dec_3,0.8,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_12,0.8,lightgbm [early fusion]
+GQ_prc5_95,0.7333333333333333,lightgbm [early fusion]
+VFER_mean,0.7333333333333333,lightgbm [early fusion]
+app_LT_entropy_log_2_coef,0.7333333333333333,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_26,0.7333333333333333,lightgbm [early fusion]
+tqwt_entropy_log_dec_17,0.7333333333333333,lightgbm [early fusion]
+tqwt_maxValue_dec_1,0.7333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_35,0.7333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_1,0.7333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_19,0.7333333333333333,lightgbm [early fusion]
+std_2nd_delta,0.7333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_15,0.7333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_35,0.7333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_34,0.7333333333333333,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_18,0.7333333333333333,lightgbm [early fusion]
+mean_delta_delta_log_energy,0.6666666666666666,lightgbm [early fusion]
+tqwt_energy_dec_17,0.6666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_33,0.6666666666666666,lightgbm [early fusion]
+tqwt_maxValue_dec_7,0.6666666666666666,lightgbm [early fusion]
+tqwt_entropy_log_dec_28,0.6666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_17,0.6666666666666666,lightgbm [early fusion]
+apq11Shimmer,0.6666666666666666,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_24,0.6666666666666666,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_32,0.6666666666666666,lightgbm [early fusion]
+meanHarmToNoiseHarmonicity,0.6,lightgbm [early fusion]
+f2,0.6,lightgbm [early fusion]
+std_MFCC_3rd_coef,0.6,lightgbm [early fusion]
+std_MFCC_11th_coef,0.6,lightgbm [early fusion]
+app_TKEO_std_1_coef,0.6,lightgbm [early fusion]
+tqwt_energy_dec_1,0.6,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_23,0.6,lightgbm [early fusion]
+tqwt_skewnessValue_dec_27,0.6,lightgbm [early fusion]
+std_11th_delta_delta,0.6,lightgbm [early fusion]
+tqwt_energy_dec_5,0.6,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_27,0.6,lightgbm [early fusion]
+tqwt_skewnessValue_dec_10,0.6,lightgbm [early fusion]
+tqwt_skewnessValue_dec_24,0.6,lightgbm [early fusion]
+mean_0th_delta,0.6,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_17,0.6,lightgbm [early fusion]
+VFER_SNR_TKEO,0.5333333333333333,lightgbm [early fusion]
+mean_5th_delta,0.5333333333333333,lightgbm [early fusion]
+std_MFCC_9th_coef,0.5333333333333333,lightgbm [early fusion]
+std_MFCC_10th_coef,0.5333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_33,0.5333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_34,0.5333333333333333,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_32,0.5333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_6,0.5333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_25,0.5333333333333333,lightgbm [early fusion]
+std_MFCC_12th_coef,0.5333333333333333,lightgbm [early fusion]
+tqwt_minValue_dec_15,0.5333333333333333,lightgbm [early fusion]
+mean_MFCC_5th_coef,0.5333333333333333,lightgbm [early fusion]
+GQ_std_cycle_closed,0.4666666666666667,lightgbm [early fusion]
+GNE_SNR_SEO,0.4666666666666667,lightgbm [early fusion]
+std_0th_delta,0.4666666666666667,lightgbm [early fusion]
+std_1st_delta_delta,0.4666666666666667,lightgbm [early fusion]
+tqwt_energy_dec_8,0.4666666666666667,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_19,0.4666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_5,0.4666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_5,0.4666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_30,0.4666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_19,0.4666666666666667,lightgbm [early fusion]
+b1,0.4666666666666667,lightgbm [early fusion]
+mean_MFCC_0th_coef,0.4666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_6,0.4666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_33,0.4666666666666667,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_13,0.4666666666666667,lightgbm [early fusion]
+det_LT_entropy_log_5_coef,0.4666666666666667,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_7,0.4666666666666667,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_8,0.4666666666666667,lightgbm [early fusion]
+tqwt_minValue_dec_36,0.4666666666666667,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_21,0.4666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_7,0.4666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_21,0.4666666666666667,lightgbm [early fusion]
+std_MFCC_0th_coef,0.4,lightgbm [early fusion]
+std_delta_delta_0th,0.4,lightgbm [early fusion]
+det_LT_entropy_log_1_coef,0.4,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_28,0.4,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_28,0.4,lightgbm [early fusion]
+tqwt_minValue_dec_1,0.4,lightgbm [early fusion]
+tqwt_minValue_dec_18,0.4,lightgbm [early fusion]
+tqwt_skewnessValue_dec_8,0.4,lightgbm [early fusion]
+mean_Log_energy,0.4,lightgbm [early fusion]
+mean_10th_delta_delta,0.4,lightgbm [early fusion]
+std_MFCC_5th_coef,0.4,lightgbm [early fusion]
+tqwt_energy_dec_10,0.4,lightgbm [early fusion]
+tqwt_medianValue_dec_22,0.4,lightgbm [early fusion]
+tqwt_skewnessValue_dec_36,0.4,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_5,0.4,lightgbm [early fusion]
+tqwt_skewnessValue_dec_9,0.4,lightgbm [early fusion]
+mean_MFCC_8th_coef,0.4,lightgbm [early fusion]
+det_LT_entropy_log_2_coef,0.3333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_29,0.3333333333333333,lightgbm [early fusion]
+tqwt_minValue_dec_3,0.3333333333333333,lightgbm [early fusion]
+tqwt_minValue_dec_12,0.3333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_1,0.3333333333333333,lightgbm [early fusion]
+VFER_NSR_SEO,0.3333333333333333,lightgbm [early fusion]
+det_LT_entropy_shannon_3_coef,0.3333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_28,0.3333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_4,0.3333333333333333,lightgbm [early fusion]
+ddaShimmer,0.3333333333333333,lightgbm [early fusion]
+tqwt_entropy_log_dec_32,0.3333333333333333,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_25,0.3333333333333333,lightgbm [early fusion]
+tqwt_TKEO_std_dec_3,0.3333333333333333,lightgbm [early fusion]
+mean_MFCC_7th_coef,0.3333333333333333,lightgbm [early fusion]
+det_LT_TKEO_mean_5_coef,0.3333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_25,0.3333333333333333,lightgbm [early fusion]
+mean_7th_delta_delta,0.3333333333333333,lightgbm [early fusion]
+mean_9th_delta_delta,0.3333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_22,0.3333333333333333,lightgbm [early fusion]
+mean_MFCC_1st_coef,0.26666666666666666,lightgbm [early fusion]
+mean_11th_delta_delta,0.26666666666666666,lightgbm [early fusion]
+tqwt_entropy_log_dec_23,0.26666666666666666,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_21,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_6,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_11,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_13,0.26666666666666666,lightgbm [early fusion]
+tqwt_skewnessValue_dec_12,0.26666666666666666,lightgbm [early fusion]
+tqwt_skewnessValue_dec_30,0.26666666666666666,lightgbm [early fusion]
+IMF_NSR_entropy,0.26666666666666666,lightgbm [early fusion]
+tqwt_energy_dec_9,0.26666666666666666,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_3,0.26666666666666666,lightgbm [early fusion]
+tqwt_TKEO_std_dec_21,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_15,0.26666666666666666,lightgbm [early fusion]
+GNE_std,0.26666666666666666,lightgbm [early fusion]
+det_LT_entropy_log_3_coef,0.26666666666666666,lightgbm [early fusion]
+tqwt_entropy_log_dec_15,0.26666666666666666,lightgbm [early fusion]
+tqwt_maxValue_dec_36,0.26666666666666666,lightgbm [early fusion]
+det_LT_entropy_shannon_9_coef,0.26666666666666666,lightgbm [early fusion]
+tqwt_energy_dec_18,0.26666666666666666,lightgbm [early fusion]
+tqwt_maxValue_dec_9,0.26666666666666666,lightgbm [early fusion]
+det_LT_entropy_shannon_7_coef,0.26666666666666666,lightgbm [early fusion]
+tqwt_energy_dec_3,0.26666666666666666,lightgbm [early fusion]
+tqwt_TKEO_std_dec_19,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_1,0.26666666666666666,lightgbm [early fusion]
+det_entropy_log_1_coef,0.26666666666666666,lightgbm [early fusion]
+tqwt_entropy_log_dec_1,0.26666666666666666,lightgbm [early fusion]
+tqwt_entropy_log_dec_16,0.26666666666666666,lightgbm [early fusion]
+tqwt_entropy_log_dec_3,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_14,0.26666666666666666,lightgbm [early fusion]
+tqwt_medianValue_dec_27,0.26666666666666666,lightgbm [early fusion]
+b4,0.2,lightgbm [early fusion]
+mean_delta_delta_0th,0.2,lightgbm [early fusion]
+std_MFCC_1st_coef,0.2,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_25,0.2,lightgbm [early fusion]
+tqwt_entropy_log_dec_31,0.2,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_1,0.2,lightgbm [early fusion]
+tqwt_skewnessValue_dec_6,0.2,lightgbm [early fusion]
+tqwt_skewnessValue_dec_13,0.2,lightgbm [early fusion]
+tqwt_energy_dec_4,0.2,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_3,0.2,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_22,0.2,lightgbm [early fusion]
+det_LT_entropy_log_4_coef,0.2,lightgbm [early fusion]
+tqwt_energy_dec_19,0.2,lightgbm [early fusion]
+tqwt_TKEO_std_dec_9,0.2,lightgbm [early fusion]
+tqwt_medianValue_dec_9,0.2,lightgbm [early fusion]
+tqwt_skewnessValue_dec_14,0.2,lightgbm [early fusion]
+tqwt_skewnessValue_dec_21,0.2,lightgbm [early fusion]
+PPE,0.2,lightgbm [early fusion]
+Ed2_2_coef,0.2,lightgbm [early fusion]
+tqwt_entropy_log_dec_19,0.2,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_6,0.2,lightgbm [early fusion]
+tqwt_TKEO_std_dec_4,0.2,lightgbm [early fusion]
+tqwt_entropy_log_dec_14,0.2,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_31,0.2,lightgbm [early fusion]
+tqwt_entropy_log_dec_29,0.2,lightgbm [early fusion]
+tqwt_maxValue_dec_4,0.2,lightgbm [early fusion]
+GNE_mean,0.13333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_16,0.13333333333333333,lightgbm [early fusion]
+mean_1st_delta,0.13333333333333333,lightgbm [early fusion]
+det_LT_entropy_shannon_5_coef,0.13333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_11,0.13333333333333333,lightgbm [early fusion]
+GNE_SNR_TKEO,0.13333333333333333,lightgbm [early fusion]
+std_delta_delta_log_energy,0.13333333333333333,lightgbm [early fusion]
+det_LT_TKEO_std_4_coef,0.13333333333333333,lightgbm [early fusion]
+tqwt_minValue_dec_20,0.13333333333333333,lightgbm [early fusion]
+tqwt_minValue_dec_29,0.13333333333333333,lightgbm [early fusion]
+tqwt_maxValue_dec_3,0.13333333333333333,lightgbm [early fusion]
+tqwt_maxValue_dec_15,0.13333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_32,0.13333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_2,0.13333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_14,0.13333333333333333,lightgbm [early fusion]
+rapJitter,0.13333333333333333,lightgbm [early fusion]
+std_5th_delta_delta,0.13333333333333333,lightgbm [early fusion]
+det_entropy_log_2_coef,0.13333333333333333,lightgbm [early fusion]
+det_LT_entropy_shannon_4_coef,0.13333333333333333,lightgbm [early fusion]
+det_LT_entropy_log_8_coef,0.13333333333333333,lightgbm [early fusion]
+det_LT_TKEO_mean_4_coef,0.13333333333333333,lightgbm [early fusion]
+tqwt_entropy_log_dec_30,0.13333333333333333,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_8,0.13333333333333333,lightgbm [early fusion]
+mean_10th_delta,0.13333333333333333,lightgbm [early fusion]
+std_6th_delta_delta,0.13333333333333333,lightgbm [early fusion]
+tqwt_TKEO_std_dec_28,0.13333333333333333,lightgbm [early fusion]
+mean_MFCC_12th_coef,0.13333333333333333,lightgbm [early fusion]
+det_LT_entropy_shannon_2_coef,0.13333333333333333,lightgbm [early fusion]
+mean_4th_delta_delta,0.13333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_22,0.13333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_4,0.13333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_29,0.13333333333333333,lightgbm [early fusion]
+det_LT_TKEO_std_3_coef,0.13333333333333333,lightgbm [early fusion]
+ddpJitter,0.13333333333333333,lightgbm [early fusion]
+f3,0.13333333333333333,lightgbm [early fusion]
+tqwt_entropy_log_dec_36,0.13333333333333333,lightgbm [early fusion]
+tqwt_skewnessValue_dec_17,0.13333333333333333,lightgbm [early fusion]
+f4,0.13333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_36,0.13333333333333333,lightgbm [early fusion]
+tqwt_minValue_dec_16,0.13333333333333333,lightgbm [early fusion]
+tqwt_medianValue_dec_31,0.13333333333333333,lightgbm [early fusion]
+mean_MFCC_4th_coef,0.13333333333333333,lightgbm [early fusion]
+tqwt_energy_dec_24,0.06666666666666667,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_23,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_32,0.06666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_15,0.06666666666666667,lightgbm [early fusion]
+minIntensity,0.06666666666666667,lightgbm [early fusion]
+mean_3rd_delta_delta,0.06666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_3,0.06666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_26,0.06666666666666667,lightgbm [early fusion]
+tqwt_maxValue_dec_11,0.06666666666666667,lightgbm [early fusion]
+det_LT_TKEO_std_1_coef,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_20,0.06666666666666667,lightgbm [early fusion]
+tqwt_maxValue_dec_21,0.06666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_29,0.06666666666666667,lightgbm [early fusion]
+std_3rd_delta_delta,0.06666666666666667,lightgbm [early fusion]
+app_LT_TKEO_mean_1_coef,0.06666666666666667,lightgbm [early fusion]
+tqwt_maxValue_dec_6,0.06666666666666667,lightgbm [early fusion]
+std_7th_delta_delta,0.06666666666666667,lightgbm [early fusion]
+det_TKEO_std_1_coef,0.06666666666666667,lightgbm [early fusion]
+tqwt_entropy_shannon_dec_29,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_7,0.06666666666666667,lightgbm [early fusion]
+tqwt_stdValue_dec_29,0.06666666666666667,lightgbm [early fusion]
+mean_MFCC_9th_coef,0.06666666666666667,lightgbm [early fusion]
+det_TKEO_std_10_coef,0.06666666666666667,lightgbm [early fusion]
+det_LT_entropy_log_6_coef,0.06666666666666667,lightgbm [early fusion]
+det_LT_entropy_log_7_coef,0.06666666666666667,lightgbm [early fusion]
+det_LT_TKEO_mean_6_coef,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_18,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_23,0.06666666666666667,lightgbm [early fusion]
+tqwt_kurtosisValue_dec_7,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_mean_dec_19,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_20,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_22,0.06666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_18,0.06666666666666667,lightgbm [early fusion]
+tqwt_medianValue_dec_19,0.06666666666666667,lightgbm [early fusion]
+tqwt_minValue_dec_7,0.06666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_11,0.06666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_31,0.06666666666666667,lightgbm [early fusion]
+tqwt_maxValue_dec_30,0.06666666666666667,lightgbm [early fusion]
+mean_7th_delta,0.06666666666666667,lightgbm [early fusion]
+mean_11th_delta,0.06666666666666667,lightgbm [early fusion]
+stdDevPeriodPulses,0.06666666666666667,lightgbm [early fusion]
+Ed_4_coef,0.06666666666666667,lightgbm [early fusion]
+det_entropy_log_3_coef,0.06666666666666667,lightgbm [early fusion]
+det_TKEO_mean_9_coef,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_1,0.06666666666666667,lightgbm [early fusion]
+mean_5th_delta_delta,0.06666666666666667,lightgbm [early fusion]
+Ea2,0.06666666666666667,lightgbm [early fusion]
+b3,0.06666666666666667,lightgbm [early fusion]
+std_8th_delta_delta,0.06666666666666667,lightgbm [early fusion]
+app_det_TKEO_mean_1_coef,0.06666666666666667,lightgbm [early fusion]
+tqwt_entropy_log_dec_4,0.06666666666666667,lightgbm [early fusion]
+tqwt_skewnessValue_dec_5,0.06666666666666667,lightgbm [early fusion]
+meanNoiseToHarmHarmonicity,0.06666666666666667,lightgbm [early fusion]
+GNE_NSR_TKEO,0.06666666666666667,lightgbm [early fusion]
+mean_MFCC_10th_coef,0.06666666666666667,lightgbm [early fusion]
+mean_3rd_delta,0.06666666666666667,lightgbm [early fusion]
+mean_8th_delta_delta,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_2,0.06666666666666667,lightgbm [early fusion]
+tqwt_maxValue_dec_19,0.06666666666666667,lightgbm [early fusion]
+std_MFCC_2nd_coef,0.06666666666666667,lightgbm [early fusion]
+std_2nd_delta_delta,0.06666666666666667,lightgbm [early fusion]
+std_4th_delta_delta,0.06666666666666667,lightgbm [early fusion]
+tqwt_TKEO_std_dec_30,0.06666666666666667,lightgbm [early fusion]
