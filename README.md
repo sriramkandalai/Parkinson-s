@@ -94,11 +94,11 @@ Use the saved model on new recordings (same 753 feature columns plus an `id` col
 ```python
 import joblib
 import pandas as pd
-from pd_voice_pipeline import predict_subjects
+from pd_voice_pipeline import predictSubjects
 
 bundle = joblib.load("results/final_model.joblib")
 new = pd.read_excel("data/parkinsons_speech.xlsx").drop(columns="class").head(9)
-print(predict_subjects(bundle, new))   # one row per person: pd_score, prediction
+print(predictSubjects(bundle, new))   # one row per person: pd_score, prediction
 ```
 
 ## Data
