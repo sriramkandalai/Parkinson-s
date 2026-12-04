@@ -1,51 +1,42 @@
 #!/usr/bin/env python3
 """
-pd_voice_pipeline.py
-====================
+Parkinson's detection from voice recordings, done carefully.
 
-Subject-aware machine-learning pipeline for Parkinson's disease (PD) detection
-from sustained-phonation voice features (Sakar et al. layout: 756 recordings =
-252 subjects x 3 repetitions, ~753 acoustic predictors).
+The dataset (Sakar et al.) has 756 recordings from 252 people, three recordings
+each, with ~750 acoustic features. That shape causes three problems, and most
+of this file exists to deal with them:
 
-Design rules, and the problem each one fixes
---------------------------------------------
-1. LEAKAGE ACROSS RECORDINGS. The 3 recordings of one person are near-duplicates.
-   If one sits in training and another in validation, the model can "recognise
-   the speaker" rather than the disease, and every metric is inflated.
-   -> Every split is made by SUBJECT (StratifiedGroupKFold / GroupKFold /
-      Leave-One-Subject-Out). Disjointness is asserted on every fold, including
-      the inner folds used for tuning and threshold selection.
+1. The three recordings of one person are almost identical. If one lands in
+   training and another in testing, the model learns to recognise the speaker
+   instead of the disease and the scores look far better than they are.
+   So every split here is made by person, and I check that no person ever
+   ends up on both sides of a split (inner tuning folds included).
 
-2. p >> n (753 features vs 252 independent subjects).
-   -> All data-driven steps live inside an sklearn Pipeline that is re-fitted on
-      each training fold only: imputation -> near-zero-variance filter ->
-      correlation filter -> quantile scaling -> embedded selection
-      (ElasticNet coefficients or tree importances) -> classifier.
-   -> Hyper-parameters are chosen by NESTED group-aware CV.
-   -> The decision threshold is also chosen inside the training fold (Youden's J
-      on inner out-of-fold predictions), never on the test fold.
+2. There are far more features than people (~750 vs 252). Everything that
+   learns from the data (imputation, filtering, scaling, feature selection,
+   the classifier itself) sits in one sklearn Pipeline that is refitted on
+   each training fold. Hyperparameters are tuned with nested CV, and the
+   decision threshold is picked on the training fold too, never on test data.
 
-3. THE PATIENT IS THE CLINICAL UNIT, NOT THE RECORDING.
-   -> Recording scores are aggregated per subject (soft voting = mean
-      probability, median, mean-logit, majority vote) and metrics are reported
-      at subject level, with subject-level (cluster) bootstrap 95% CIs.
-   -> An "early fusion" alternative (average the 3 recordings' features first,
-      then model 252 rows) is included for comparison.
+3. A diagnosis is made for a person, not for a recording. Recording scores
+   are combined per person (mean, median, mean of log-odds, majority vote) and
+   the main metrics are reported per person, with bootstrap CIs that resample
+   people. I also try "early fusion": average each person's three recordings
+   first, then model 252 rows.
 
-Usage
------
+Usage:
     python pd_voice_pipeline.py --data parkinsons_speech.xlsx --out results
     python pd_voice_pipeline.py --data pd.csv --models enet_logreg xgboost --repeats 5
-    python pd_voice_pipeline.py --data pd.xlsx --cv logo --no-tune   # leave-one-subject-out
+    python pd_voice_pipeline.py --data pd.xlsx --cv logo --no-tune
 
-Load the saved model later (keep this file importable, e.g. same folder):
+Using the saved model later (keep this file importable, e.g. in the same folder):
     import joblib, pandas as pd
-    from pd_voice_pipeline import predict_subjects
+    from pd_voice_pipeline import predictSubjects
     bundle = joblib.load("results/final_model.joblib")
-    print(predict_subjects(bundle, pd.read_csv("new_recordings.csv")))
+    print(predictSubjects(bundle, pd.read_csv("new_recordings.csv")))
 
-Requirements: python>=3.9, numpy, pandas, scipy, scikit-learn>=1.3, joblib,
-matplotlib, openpyxl (for .xlsx); optional: xgboost, lightgbm.
+Needs python>=3.9, numpy, pandas, scipy, scikit-learn>=1.3, joblib, matplotlib,
+openpyxl for .xlsx files, and optionally xgboost and lightgbm.
 """
 
 from __future__ import annotations
@@ -95,128 +86,126 @@ from sklearn.utils.validation import check_is_fitted
 try:
     from xgboost import XGBClassifier
 
-    HAS_XGB = True
+    hasXgb = True
 except ImportError:  # pragma: no cover
-    HAS_XGB = False
+    hasXgb = False
 
 try:
     from lightgbm import LGBMClassifier
 
-    HAS_LGBM = True
+    hasLgbm = True
 except ImportError:  # pragma: no cover
-    HAS_LGBM = False
+    hasLgbm = False
 
-LOG = logging.getLogger("pd_pipeline")
-SKLEARN_VERSION = tuple(int(p) for p in sklearn.__version__.split(".")[:2])
-POSITIVE_LABEL_NAME = "PD"
-NEGATIVE_LABEL_NAME = "Healthy"
+logger = logging.getLogger("pd_pipeline")
+sklearnVersion = tuple(int(part) for part in sklearn.__version__.split(".")[:2])
+positiveLabel = "PD"
+negativeLabel = "Healthy"
 
 
-# =============================================================================
-# Configuration
-# =============================================================================
+# ---------------------------------------------------------------------------
+# Settings
+# ---------------------------------------------------------------------------
 @dataclass
 class Config:
     data: str
     out: str = "results"
-    id_col: str = "id"
-    target_col: str = "class"
-    recordings_per_subject: int = 3
+    idCol: str = "id"
+    targetCol: str = "class"
+    recordingsPerSubject: int = 3
     models: Tuple[str, ...] = ("enet_logreg", "svm_rbf", "random_forest", "xgboost", "lightgbm")
-    cv: str = "sgkf"  # sgkf | gkf | logo
-    n_splits: int = 5
+    cv: str = "sgkf"  # sgkf, gkf or logo
+    nSplits: int = 5
     repeats: int = 3
-    inner_splits: int = 3
+    innerSplits: int = 3
     tune: bool = True
-    threshold: str = "youden_inner"  # youden_inner | fixed
-    corr_threshold: float = 0.95
-    corr_method: str = "spearman"
-    early_fusion: bool = True
-    leakage_audit: bool = True
-    final_model: bool = True
-    final_aggregator: str = "mean"
+    threshold: str = "youden_inner"  # youden_inner or fixed
+    corrThreshold: float = 0.95
+    corrMethod: str = "spearman"
+    earlyFusion: bool = True
+    leakageAudit: bool = True
+    finalModel: bool = True
+    finalAggregator: str = "mean"
     bootstrap: int = 2000
     seed: int = 42
-    n_jobs: int = -1
+    nJobs: int = -1
 
 
-AGGREGATORS = ("mean", "median", "logit_mean", "majority")
+aggregators = ("mean", "median", "logit_mean", "majority")
 
 
-# =============================================================================
-# 1. Data loading and the subject-ID mapping
-# =============================================================================
-def load_dataset(cfg: Config) -> Tuple[pd.DataFrame, np.ndarray, np.ndarray, pd.DataFrame]:
-    """Load data and build the row -> subject mapping.
+# ---------------------------------------------------------------------------
+# Loading the data and working out who is who
+# ---------------------------------------------------------------------------
+def loadDataset(cfg: Config) -> Tuple[pd.DataFrame, np.ndarray, np.ndarray, pd.DataFrame]:
+    """Read the file and figure out which recordings belong to which person.
 
-    Returns
-    -------
-    X : DataFrame (n_recordings, n_features)   numeric predictors only
-    y : ndarray (n_recordings,)                1 = PD, 0 = healthy control
-    groups : ndarray (n_recordings,)           subject ID in 1..n_subjects
-    subject_map : DataFrame                    row, original id, subject_id, label
+    Returns X (numeric features only), y (1 = PD, 0 = healthy), groups (a
+    person number from 1 to the number of people, one per row) and a table
+    mapping each row to its original id and person number.
     """
     path = Path(cfg.data)
     if path.suffix.lower() in {".xlsx", ".xls"}:
         df = pd.read_excel(path)
     else:
         df = pd.read_csv(path)
-        # The UCI CSV ships with an extra first row of feature-group names.
-        if cfg.target_col not in df.columns:
+        # The UCI CSV has an extra first row with feature-group names.
+        if cfg.targetCol not in df.columns:
             df = pd.read_csv(path, header=1)
-    if cfg.target_col not in df.columns:
-        raise KeyError(f"Target column '{cfg.target_col}' not found.")
+    if cfg.targetCol not in df.columns:
+        raise KeyError(f"Target column '{cfg.targetCol}' not found.")
 
-    # --- Subject ID mapping -------------------------------------------------
-    if cfg.id_col in df.columns:
-        # factorize(sort=True) maps whatever IDs exist (0..251, strings, ...) to 0..K-1
-        codes, uniques = pd.factorize(df[cfg.id_col], sort=True)
-        groups = codes.astype(int) + 1  # -> 1..K
-        original_id = df[cfg.id_col].to_numpy()
+    if cfg.idCol in df.columns:
+        # Whatever the ids look like (0..251, strings, ...), number them 1..K.
+        codes, _ = pd.factorize(df[cfg.idCol], sort=True)
+        groups = codes.astype(int) + 1
+        originalId = df[cfg.idCol].to_numpy()
     else:
-        LOG.warning(
+        logger.warning(
             "No '%s' column: assuming rows are ordered in consecutive blocks of %d "
-            "recordings per subject.", cfg.id_col, cfg.recordings_per_subject,
+            "recordings per subject.", cfg.idCol, cfg.recordingsPerSubject,
         )
-        groups = np.arange(len(df)) // cfg.recordings_per_subject + 1
-        original_id = groups.copy()
+        groups = np.arange(len(df)) // cfg.recordingsPerSubject + 1
+        originalId = groups.copy()
 
-    y = df[cfg.target_col].astype(int).to_numpy()
+    y = df[cfg.targetCol].astype(int).to_numpy()
     if set(np.unique(y)) - {0, 1}:
         raise ValueError("Target must be binary 0/1 (1 = PD).")
 
-    # --- Integrity checks ----------------------------------------------------
-    per_subject = pd.DataFrame({"g": groups, "y": y}).groupby("g")
-    n_labels = per_subject["y"].nunique()
-    if (n_labels > 1).any():
-        bad = n_labels[n_labels > 1].index.tolist()
-        raise ValueError(f"Subjects with inconsistent labels across recordings: {bad[:10]}")
-    sizes = per_subject.size()
-    if (sizes != cfg.recordings_per_subject).any():
-        LOG.warning("Recording counts per subject vary: %s", sizes.value_counts().to_dict())
+    # Sanity checks: one label per person, and the expected number of recordings.
+    perSubject = pd.DataFrame({"g": groups, "y": y}).groupby("g")
+    labelCounts = perSubject["y"].nunique()
+    if (labelCounts > 1).any():
+        mixed = labelCounts[labelCounts > 1].index.tolist()
+        raise ValueError(f"Subjects with inconsistent labels across recordings: {mixed[:10]}")
+    recordingCounts = perSubject.size()
+    if (recordingCounts != cfg.recordingsPerSubject).any():
+        logger.warning("Recording counts per subject vary: %s",
+                       recordingCounts.value_counts().to_dict())
 
-    drop = [c for c in (cfg.id_col, cfg.target_col) if c in df.columns]
-    X = df.drop(columns=drop).apply(pd.to_numeric, errors="coerce")
-    X = X.replace([np.inf, -np.inf], np.nan)  # stateless cleaning: no leakage
+    dropCols = [c for c in (cfg.idCol, cfg.targetCol) if c in df.columns]
+    X = df.drop(columns=dropCols).apply(pd.to_numeric, errors="coerce")
+    X = X.replace([np.inf, -np.inf], np.nan)  # doesn't learn anything, so no leakage
 
-    subj_y = per_subject["y"].first()
-    LOG.info(
+    subjectLabels = perSubject["y"].first()
+    logger.info(
         "Loaded %d recordings x %d features | %d subjects (%d PD, %d healthy) | "
         "recordings/subject: %s | missing cells: %d",
-        X.shape[0], X.shape[1], len(subj_y), int(subj_y.sum()), int((subj_y == 0).sum()),
-        sizes.value_counts().to_dict(), int(X.isna().sum().sum()),
+        X.shape[0], X.shape[1], len(subjectLabels), int(subjectLabels.sum()),
+        int((subjectLabels == 0).sum()), recordingCounts.value_counts().to_dict(),
+        int(X.isna().sum().sum()),
     )
-    subject_map = pd.DataFrame(
-        {"row": np.arange(len(df)), "original_id": original_id, "subject_id": groups, "label": y}
+    subjectMap = pd.DataFrame(
+        {"row": np.arange(len(df)), "original_id": originalId, "subject_id": groups, "label": y}
     )
-    return X, y, groups, subject_map
+    return X, y, groups, subjectMap
 
 
-# =============================================================================
-# 2. Leakage-safe feature filters (fitted on training folds only)
-# =============================================================================
-class _SupportMixin:
-    """Shared transform/get_feature_names_out for boolean-mask selectors."""
+# ---------------------------------------------------------------------------
+# Feature filters (only ever fitted on training folds)
+# ---------------------------------------------------------------------------
+class MaskSelectorMixin:
+    """transform / get_support / get_feature_names_out for filters that keep a boolean mask."""
 
     def transform(self, X):
         check_is_fitted(self, "support_")
@@ -236,14 +225,14 @@ class _SupportMixin:
         return np.asarray(input_features, dtype=object)[self.support_]
 
 
-class NearZeroVarianceFilter(_SupportMixin, TransformerMixin, BaseEstimator):
-    """Drop constant and near-constant features (caret::nearZeroVar rule).
+class NearZeroVarianceFilter(MaskSelectorMixin, TransformerMixin, BaseEstimator):
+    """Drop features that are constant or almost constant (same rule as caret::nearZeroVar).
 
-    Unlike sklearn's VarianceThreshold this is scale-free, which matters here
-    because raw feature scales span >10 orders of magnitude (jitter ~1e-5,
-    wavelet energies ~1e+6). A feature is removed if it is constant, or if
-    (most-common / second-most-common frequency) > freq_cut AND the share of
-    distinct values < unique_cut %.
+    sklearn's VarianceThreshold depends on scale, which is useless here: the raw
+    features range from ~1e-5 (jitter) to ~1e+6 (wavelet energies). A feature is
+    dropped if it is constant, or if its most common value is more than
+    freq_cut times as common as the second one AND fewer than unique_cut % of
+    its values are distinct.
     """
 
     def __init__(self, freq_cut: float = 95 / 5, unique_cut: float = 10.0):
@@ -254,31 +243,31 @@ class NearZeroVarianceFilter(_SupportMixin, TransformerMixin, BaseEstimator):
         X = np.asarray(X, dtype=float)
         self.n_features_in_ = X.shape[1]
         keep = np.ones(X.shape[1], dtype=bool)
-        for j in range(X.shape[1]):
-            col = X[:, j]
-            col = col[~np.isnan(col)]
-            vals, counts = np.unique(col, return_counts=True)
-            if vals.size <= 1:
-                keep[j] = False
+        for col in range(X.shape[1]):
+            values = X[:, col]
+            values = values[~np.isnan(values)]
+            distinct, counts = np.unique(values, return_counts=True)
+            if distinct.size <= 1:
+                keep[col] = False
                 continue
-            top2 = np.sort(counts)[-2:]
-            freq_ratio = top2[1] / top2[0]
-            pct_unique = 100.0 * vals.size / col.size
-            if freq_ratio > self.freq_cut and pct_unique < self.unique_cut:
-                keep[j] = False
+            secondMost, most = np.sort(counts)[-2:]
+            freqRatio = most / secondMost
+            pctUnique = 100.0 * distinct.size / values.size
+            if freqRatio > self.freq_cut and pctUnique < self.unique_cut:
+                keep[col] = False
         self.support_ = keep
         return self
 
 
-class CorrelationFilter(_SupportMixin, TransformerMixin, BaseEstimator):
-    """Remove redundant features with |correlation| > threshold.
+class CorrelationFilter(MaskSelectorMixin, TransformerMixin, BaseEstimator):
+    """Drop features that are too correlated (|r| > threshold) with one we keep.
 
-    Greedy rule (as in caret::findCorrelation): visit features from the most
-    globally redundant (highest mean |r|) to the least, and drop a feature if
-    it still has a retained partner above the threshold. Exactly one member of
-    each highly correlated cluster survives. Spearman (rank) correlation is the
-    default because acoustic features are heavy-tailed and often monotone but
-    non-linearly related.
+    Same greedy idea as caret::findCorrelation: go through features starting
+    with the most redundant one (highest average |r|), and drop it if it is
+    still strongly correlated with something we kept. One feature from each
+    correlated cluster survives. Spearman is the default because the acoustic
+    features are heavy-tailed and tend to be related monotonically rather than
+    linearly.
     """
 
     def __init__(self, threshold: float = 0.95, method: str = "spearman"):
@@ -288,57 +277,57 @@ class CorrelationFilter(_SupportMixin, TransformerMixin, BaseEstimator):
     def fit(self, X, y=None):
         X = np.asarray(X, dtype=float)
         self.n_features_in_ = X.shape[1]
-        Z = rankdata(X, axis=0) if self.method == "spearman" else X
+        values = rankdata(X, axis=0) if self.method == "spearman" else X
         with np.errstate(invalid="ignore", divide="ignore"):
-            C = np.abs(np.corrcoef(Z, rowvar=False))
-        C = np.nan_to_num(C, nan=0.0)
-        np.fill_diagonal(C, 0.0)
-        order = np.argsort(-C.mean(axis=0), kind="stable")
+            corr = np.abs(np.corrcoef(values, rowvar=False))
+        corr = np.nan_to_num(corr, nan=0.0)
+        np.fill_diagonal(corr, 0.0)
+        order = np.argsort(-corr.mean(axis=0), kind="stable")
         keep = np.ones(X.shape[1], dtype=bool)
-        for j in order:
-            if keep[j] and np.any(C[j, keep] > self.threshold):
-                keep[j] = False
+        for col in order:
+            if keep[col] and np.any(corr[col, keep] > self.threshold):
+                keep[col] = False
         self.support_ = keep
         return self
 
 
-# =============================================================================
-# 3. Model zoo: each entry = pipeline builder + small tuning grid
-# =============================================================================
-def make_enet_logreg(C: float = 0.05, l1_ratio: float = 0.5, seed: int = 0) -> LogisticRegression:
-    """Elastic-net logistic regression, compatible with old and new sklearn APIs."""
-    kw = dict(
-        C=C, l1_ratio=l1_ratio, solver="saga", class_weight="balanced",
+# ---------------------------------------------------------------------------
+# Models: how to build each one, plus a small grid to tune
+# ---------------------------------------------------------------------------
+def makeEnetLogreg(C: float = 0.05, l1Ratio: float = 0.5, seed: int = 0) -> LogisticRegression:
+    """Elastic-net logistic regression that works on both old and new sklearn."""
+    options = dict(
+        C=C, l1_ratio=l1Ratio, solver="saga", class_weight="balanced",
         max_iter=5000, tol=1e-3, random_state=seed,
     )
-    if SKLEARN_VERSION < (1, 8):  # `penalty` was deprecated in 1.8
-        kw["penalty"] = "elasticnet"
-    return LogisticRegression(**kw)
+    if sklearnVersion < (1, 8):  # sklearn 1.8 deprecated `penalty`
+        options["penalty"] = "elasticnet"
+    return LogisticRegression(**options)
 
 
-def preprocessing_steps(cfg: Config, seed: int) -> List[Tuple[str, object]]:
+def preprocessingSteps(cfg: Config, seed: int) -> List[Tuple[str, object]]:
     return [
         ("impute", SimpleImputer(strategy="median")),
         ("nzv", NearZeroVarianceFilter()),
-        ("corr", CorrelationFilter(threshold=cfg.corr_threshold, method=cfg.corr_method)),
-        # Rank-based Gaussianisation: robust to the extreme outliers and skew in
-        # wavelet/TQWT features; harmless (monotone) for tree models.
+        ("corr", CorrelationFilter(threshold=cfg.corrThreshold, method=cfg.corrMethod)),
+        # Map every feature onto a normal distribution by rank. This tames the
+        # huge outliers in the wavelet/TQWT features, and trees don't care.
         ("scale", QuantileTransformer(output_distribution="normal", n_quantiles=200,
                                       random_state=seed)),
     ]
 
 
-def enet_selector(k: int, seed: int) -> SelectFromModel:
-    # threshold=-inf + max_features=k => keep the k largest |coef|. Always
-    # returns k features, even when strong regularisation zeroes most out.
-    return SelectFromModel(make_enet_logreg(C=0.1, l1_ratio=0.5, seed=seed),
+def enetSelector(k: int, seed: int) -> SelectFromModel:
+    # threshold=-inf with max_features=k keeps the k largest coefficients, so we
+    # always get k features even if the penalty zeroes most of them.
+    return SelectFromModel(makeEnetLogreg(C=0.1, l1Ratio=0.5, seed=seed),
                            threshold=-np.inf, max_features=k)
 
 
-def tree_selector(k: int, seed: int) -> SelectFromModel:
-    est = ExtraTreesClassifier(n_estimators=300, min_samples_leaf=2, class_weight="balanced",
-                               max_features="sqrt", n_jobs=1, random_state=seed)
-    return SelectFromModel(est, threshold=-np.inf, max_features=k)
+def treeSelector(k: int, seed: int) -> SelectFromModel:
+    trees = ExtraTreesClassifier(n_estimators=300, min_samples_leaf=2, class_weight="balanced",
+                                 max_features="sqrt", n_jobs=1, random_state=seed)
+    return SelectFromModel(trees, threshold=-np.inf, max_features=k)
 
 
 @dataclass
@@ -347,45 +336,45 @@ class ModelSpec:
     grid: Dict[str, list]
 
 
-def _enet(cfg, y_tr, seed):
-    # The elastic-net model IS the feature selector (L1 part zeroes coefficients).
-    return Pipeline(preprocessing_steps(cfg, seed) + [("clf", make_enet_logreg(seed=seed))])
+def buildEnet(cfg, yTrain, seed):
+    # No separate selector: the L1 part of the penalty does the selecting.
+    return Pipeline(preprocessingSteps(cfg, seed) + [("clf", makeEnetLogreg(seed=seed))])
 
 
-def _svm(cfg, y_tr, seed):
-    # probability=False on purpose: SVC's internal Platt scaling uses a plain
-    # (non-grouped) 5-fold CV. We use decision_function -> sigmoid instead; the
-    # threshold is learned separately, so calibration is not needed.
-    return Pipeline(preprocessing_steps(cfg, seed) + [
-        ("select", enet_selector(50, seed)),
+def buildSvm(cfg, yTrain, seed):
+    # probability=False on purpose. SVC's built-in Platt scaling runs its own
+    # ungrouped 5-fold CV, which would leak speakers. A sigmoid of the decision
+    # function is enough, since the threshold is learned separately anyway.
+    return Pipeline(preprocessingSteps(cfg, seed) + [
+        ("select", enetSelector(50, seed)),
         ("clf", SVC(kernel="rbf", C=1.0, gamma="scale", class_weight="balanced")),
     ])
 
 
-def _rf(cfg, y_tr, seed):
-    return Pipeline(preprocessing_steps(cfg, seed) + [
-        ("select", tree_selector(100, seed)),
+def buildForest(cfg, yTrain, seed):
+    return Pipeline(preprocessingSteps(cfg, seed) + [
+        ("select", treeSelector(100, seed)),
         ("clf", RandomForestClassifier(n_estimators=400, max_features="sqrt", min_samples_leaf=1,
                                        class_weight="balanced_subsample", n_jobs=1,
                                        random_state=seed)),
     ])
 
 
-def _xgb(cfg, y_tr, seed):
-    # Class weight from the TRAINING fold only (PD is the majority class here).
-    spw = float((y_tr == 0).sum()) / max(float((y_tr == 1).sum()), 1.0)
-    return Pipeline(preprocessing_steps(cfg, seed) + [
-        ("select", tree_selector(100, seed)),
+def buildXgb(cfg, yTrain, seed):
+    # Class weight from the training fold only (PD is the majority class here).
+    posWeight = float((yTrain == 0).sum()) / max(float((yTrain == 1).sum()), 1.0)
+    return Pipeline(preprocessingSteps(cfg, seed) + [
+        ("select", treeSelector(100, seed)),
         ("clf", XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=3, subsample=0.8,
                               colsample_bytree=0.5, min_child_weight=2, reg_lambda=1.0,
-                              scale_pos_weight=spw, eval_metric="logloss", tree_method="hist",
-                              n_jobs=1, random_state=seed, verbosity=0)),
+                              scale_pos_weight=posWeight, eval_metric="logloss",
+                              tree_method="hist", n_jobs=1, random_state=seed, verbosity=0)),
     ])
 
 
-def _lgbm(cfg, y_tr, seed):
-    return Pipeline(preprocessing_steps(cfg, seed) + [
-        ("select", tree_selector(100, seed)),
+def buildLgbm(cfg, yTrain, seed):
+    return Pipeline(preprocessingSteps(cfg, seed) + [
+        ("select", treeSelector(100, seed)),
         ("clf", LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=15,
                                min_child_samples=10, subsample=0.8, subsample_freq=1,
                                colsample_bytree=0.5, reg_lambda=1.0, class_weight="balanced",
@@ -393,109 +382,110 @@ def _lgbm(cfg, y_tr, seed):
     ])
 
 
-MODEL_ZOO: Dict[str, ModelSpec] = {
-    "enet_logreg": ModelSpec(_enet, {"clf__C": [0.02, 0.1, 0.5], "clf__l1_ratio": [0.2, 0.5, 0.9]}),
-    "svm_rbf": ModelSpec(_svm, {"select__max_features": [30, 60],
-                                "clf__C": [0.5, 2.0, 8.0], "clf__gamma": ["scale"]}),
-    "random_forest": ModelSpec(_rf, {"select__max_features": [50, 150],
-                                     "clf__min_samples_leaf": [1, 3]}),
+modelZoo: Dict[str, ModelSpec] = {
+    "enet_logreg": ModelSpec(buildEnet, {"clf__C": [0.02, 0.1, 0.5],
+                                         "clf__l1_ratio": [0.2, 0.5, 0.9]}),
+    "svm_rbf": ModelSpec(buildSvm, {"select__max_features": [30, 60],
+                                    "clf__C": [0.5, 2.0, 8.0], "clf__gamma": ["scale"]}),
+    "random_forest": ModelSpec(buildForest, {"select__max_features": [50, 150],
+                                             "clf__min_samples_leaf": [1, 3]}),
 }
-if HAS_XGB:
-    MODEL_ZOO["xgboost"] = ModelSpec(_xgb, {"select__max_features": [50, 150],
-                                            "clf__max_depth": [2, 4]})
-if HAS_LGBM:
-    MODEL_ZOO["lightgbm"] = ModelSpec(_lgbm, {"select__max_features": [50, 150],
-                                              "clf__num_leaves": [7, 15]})
+if hasXgb:
+    modelZoo["xgboost"] = ModelSpec(buildXgb, {"select__max_features": [50, 150],
+                                               "clf__max_depth": [2, 4]})
+if hasLgbm:
+    modelZoo["lightgbm"] = ModelSpec(buildLgbm, {"select__max_features": [50, 150],
+                                                 "clf__num_leaves": [7, 15]})
 
 
-# =============================================================================
-# 4. Group-aware cross-validation
-# =============================================================================
-def make_outer_cv(cfg: Config, repeat: int):
+# ---------------------------------------------------------------------------
+# Splitting by person
+# ---------------------------------------------------------------------------
+def makeOuterCv(cfg: Config, repeat: int):
     seed = cfg.seed + 1000 * repeat
     if cfg.cv == "sgkf":
-        return StratifiedGroupKFold(n_splits=cfg.n_splits, shuffle=True, random_state=seed)
+        return StratifiedGroupKFold(n_splits=cfg.nSplits, shuffle=True, random_state=seed)
     if cfg.cv == "gkf":
-        return GroupKFold(n_splits=cfg.n_splits)
+        return GroupKFold(n_splits=cfg.nSplits)
     if cfg.cv == "logo":
         return LeaveOneGroupOut()
     raise ValueError(f"Unknown cv '{cfg.cv}'")
 
 
-def make_inner_cv(cfg: Config, seed: int) -> StratifiedGroupKFold:
-    return StratifiedGroupKFold(n_splits=cfg.inner_splits, shuffle=True, random_state=seed)
+def makeInnerCv(cfg: Config, seed: int) -> StratifiedGroupKFold:
+    return StratifiedGroupKFold(n_splits=cfg.innerSplits, shuffle=True, random_state=seed)
 
 
-def assert_disjoint(groups: np.ndarray, train_idx: np.ndarray, test_idx: np.ndarray) -> None:
-    overlap = np.intersect1d(groups[train_idx], groups[test_idx])
+def assertDisjoint(groups: np.ndarray, trainIdx: np.ndarray, testIdx: np.ndarray) -> None:
+    overlap = np.intersect1d(groups[trainIdx], groups[testIdx])
     if overlap.size:
         raise RuntimeError(f"LEAKAGE: subjects {overlap[:10]} appear in both train and test.")
 
 
-def iter_group_splits(cv, X, y, groups):
-    """Yield (train_idx, test_idx), checking subject disjointness on every fold."""
-    for tr, te in cv.split(X, y, groups):
-        assert_disjoint(groups, tr, te)
-        yield tr, te
+def iterGroupSplits(cv, X, y, groups):
+    """Yield (trainIdx, testIdx) and make sure no person is on both sides."""
+    for trainIdx, testIdx in cv.split(X, y, groups):
+        assertDisjoint(groups, trainIdx, testIdx)
+        yield trainIdx, testIdx
 
 
-# =============================================================================
-# 5. Scoring, aggregation, thresholds, metrics
-# =============================================================================
-def positive_scores(model, X) -> np.ndarray:
-    """P(PD) per recording; sigmoid(decision_function) for margin-based models."""
+# ---------------------------------------------------------------------------
+# Scores, per-person aggregation, thresholds and metrics
+# ---------------------------------------------------------------------------
+def positiveScores(model, X) -> np.ndarray:
+    """P(PD) for each recording. For margin models, a sigmoid of the decision function."""
     if hasattr(model, "predict_proba"):
         return model.predict_proba(X)[:, 1]
     return 1.0 / (1.0 + np.exp(-model.decision_function(X)))
 
 
-def aggregate_by_subject(scores, groups, y=None, method="mean", rec_threshold=0.5) -> pd.DataFrame:
-    """Collapse recording-level scores into one score per subject.
+def aggregateBySubject(scores, groups, y=None, method="mean", recThreshold=0.5) -> pd.DataFrame:
+    """Turn recording scores into one score per person.
 
-    mean       soft voting: average P(PD) of the subject's recordings
-    median     robust to one bad recording
-    logit_mean average in log-odds space (equivalent to a geometric-mean odds)
-    majority   share of recordings classified PD at `rec_threshold`
-               (subject is PD if >= half of the recordings are)
+    mean        average P(PD) over the person's recordings (soft voting)
+    median      less affected by one bad recording
+    logit_mean  average in log-odds space
+    majority    share of recordings called PD at recThreshold
+                (the person is PD if at least half of them are)
     """
-    s = np.clip(np.asarray(scores, dtype=float), 1e-6, 1 - 1e-6)
-    frame = pd.DataFrame({"subject_id": groups, "s": s})
+    clipped = np.clip(np.asarray(scores, dtype=float), 1e-6, 1 - 1e-6)
+    frame = pd.DataFrame({"subject_id": groups, "s": clipped})
     if y is not None:
         frame["y"] = y
-    g = frame.groupby("subject_id", sort=True)
+    bySubject = frame.groupby("subject_id", sort=True)
     if method == "mean":
-        agg = g["s"].mean()
+        combined = bySubject["s"].mean()
     elif method == "median":
-        agg = g["s"].median()
+        combined = bySubject["s"].median()
     elif method == "logit_mean":
-        agg = g["s"].apply(lambda v: 1 / (1 + np.exp(-np.mean(np.log(v / (1 - v))))))
+        combined = bySubject["s"].apply(lambda v: 1 / (1 + np.exp(-np.mean(np.log(v / (1 - v))))))
     elif method == "majority":
-        agg = g["s"].apply(lambda v: float(np.mean(v >= rec_threshold)))
+        combined = bySubject["s"].apply(lambda v: float(np.mean(v >= recThreshold)))
     else:
         raise ValueError(method)
-    out = pd.DataFrame({"subject_id": agg.index, "score": agg.to_numpy()})
+    result = pd.DataFrame({"subject_id": combined.index, "score": combined.to_numpy()})
     if y is not None:
-        out["y"] = g["y"].first().to_numpy()
-    return out
+        result["y"] = bySubject["y"].first().to_numpy()
+    return result
 
 
-def youden_threshold(y, scores) -> float:
-    """Threshold maximising sensitivity + specificity - 1."""
+def youdenThreshold(y, scores) -> float:
+    """The threshold that maximises sensitivity + specificity - 1."""
     if len(np.unique(y)) < 2:
         return 0.5
-    fpr, tpr, thr = roc_curve(y, scores)
-    finite = np.isfinite(thr)
-    j = (tpr - fpr)[finite]
-    return float(thr[finite][int(np.argmax(j))])
+    fpr, tpr, thresholds = roc_curve(y, scores)
+    finite = np.isfinite(thresholds)
+    youden = (tpr - fpr)[finite]
+    return float(thresholds[finite][int(np.argmax(youden))])
 
 
-def binary_metrics(y, scores, pred) -> Dict[str, float]:
+def binaryMetrics(y, scores, pred) -> Dict[str, float]:
     y, pred = np.asarray(y).astype(int), np.asarray(pred).astype(int)
     tn, fp, fn, tp = confusion_matrix(y, pred, labels=[0, 1]).ravel()
-    two_classes = len(np.unique(y)) == 2
+    bothClasses = len(np.unique(y)) == 2
     return {
-        "roc_auc": roc_auc_score(y, scores) if two_classes else np.nan,
-        "pr_auc": average_precision_score(y, scores) if two_classes else np.nan,
+        "roc_auc": roc_auc_score(y, scores) if bothClasses else np.nan,
+        "pr_auc": average_precision_score(y, scores) if bothClasses else np.nan,
         "sensitivity": tp / (tp + fn) if (tp + fn) else np.nan,
         "specificity": tn / (tn + fp) if (tn + fp) else np.nan,
         "precision": tp / (tp + fp) if (tp + fp) else np.nan,
@@ -506,438 +496,478 @@ def binary_metrics(y, scores, pred) -> Dict[str, float]:
     }
 
 
-def subject_bootstrap_ci(subj_df: pd.DataFrame, n_boot: int, seed: int) -> pd.DataFrame:
-    """95% percentile CIs by resampling SUBJECTS (each row = one subject)."""
+def subjectBootstrapCi(subjectDf: pd.DataFrame, nBoot: int, seed: int) -> pd.DataFrame:
+    """95% percentile CIs from resampling people (one row per person)."""
     rng = np.random.default_rng(seed)
-    y, s, p = subj_df["y"].to_numpy(), subj_df["score"].to_numpy(), subj_df["pred"].to_numpy()
+    y = subjectDf["y"].to_numpy()
+    scores = subjectDf["score"].to_numpy()
+    preds = subjectDf["pred"].to_numpy()
     rows = []
-    for _ in range(n_boot):
+    for _ in range(nBoot):
         idx = rng.integers(0, len(y), len(y))
         if len(np.unique(y[idx])) < 2:
             continue
-        rows.append(binary_metrics(y[idx], s[idx], p[idx]))
+        rows.append(binaryMetrics(y[idx], scores[idx], preds[idx]))
     boot = pd.DataFrame(rows)
     return boot.quantile([0.025, 0.975]).T.rename(columns={0.025: "ci_low", 0.975: "ci_high"})
 
 
-# =============================================================================
-# 6. One outer fold: tune -> pick thresholds -> predict held-out subjects
-# =============================================================================
-def selected_feature_names(model: Pipeline) -> List[str]:
-    """Names of features the final classifier actually uses."""
+# ---------------------------------------------------------------------------
+# One outer fold: tune, choose thresholds, predict the held-out people
+# ---------------------------------------------------------------------------
+def selectedFeatureNames(model: Pipeline) -> List[str]:
+    """The features the final classifier actually uses."""
     names = np.asarray(model[:-1].get_feature_names_out(), dtype=object)
     clf = model[-1]
-    if hasattr(clf, "coef_"):  # elastic net: non-zero coefficients only
+    if hasattr(clf, "coef_"):  # elastic net: only the non-zero coefficients count
         names = names[np.ravel(clf.coef_) != 0]
     return names.tolist()
 
 
-def inner_oof_scores(model, X, y, groups, cv) -> np.ndarray:
-    """Out-of-fold scores on the TRAINING subjects (for threshold selection)."""
+def innerOofScores(model, X, y, groups, cv) -> np.ndarray:
+    """Out-of-fold scores on the training people, used to pick thresholds."""
     oof = np.full(len(y), np.nan)
-    for tr, te in iter_group_splits(cv, X, y, groups):
-        m = clone(model).fit(X.iloc[tr], y[tr])
-        oof[te] = positive_scores(m, X.iloc[te])
+    for trainIdx, testIdx in iterGroupSplits(cv, X, y, groups):
+        fitted = clone(model).fit(X.iloc[trainIdx], y[trainIdx])
+        oof[testIdx] = positiveScores(fitted, X.iloc[testIdx])
     return oof
 
 
-def run_fold(cfg: Config, name: str, X: pd.DataFrame, y, groups, tr, te, repeat: int, fold: int):
-    warnings.filterwarnings("ignore", category=UserWarning)  # LightGBM/XGB chatter in workers
+def runFold(cfg: Config, name: str, X: pd.DataFrame, y, groups, trainIdx, testIdx,
+            repeat: int, fold: int):
+    warnings.filterwarnings("ignore", category=UserWarning)  # LightGBM/XGBoost noise in workers
     seed = cfg.seed + 1000 * repeat + fold
-    spec = MODEL_ZOO[name]
-    X_tr, y_tr, g_tr = X.iloc[tr], y[tr], groups[tr]
-    X_te, y_te, g_te = X.iloc[te], y[te], groups[te]
-    inner = make_inner_cv(cfg, seed)
-    pipe = spec.build(cfg, y_tr, seed)
+    spec = modelZoo[name]
+    xTrain, yTrain, gTrain = X.iloc[trainIdx], y[trainIdx], groups[trainIdx]
+    xTest, yTest, gTest = X.iloc[testIdx], y[testIdx], groups[testIdx]
+    innerCv = makeInnerCv(cfg, seed)
+    pipe = spec.build(cfg, yTrain, seed)
 
-    # (a) Nested hyper-parameter search, grouped by subject
-    best_params = {}
+    # Tune with CV that is also split by person.
+    bestParams = {}
     if cfg.tune and spec.grid:
-        search = GridSearchCV(pipe, spec.grid, scoring="roc_auc", cv=inner, n_jobs=1,
+        search = GridSearchCV(pipe, spec.grid, scoring="roc_auc", cv=innerCv, n_jobs=1,
                               refit=True, error_score="raise")
-        search.fit(X_tr, y_tr, groups=g_tr)
-        model, best_params = search.best_estimator_, search.best_params_
+        search.fit(xTrain, yTrain, groups=gTrain)
+        model, bestParams = search.best_estimator_, search.best_params_
     else:
-        model = pipe.fit(X_tr, y_tr)
+        model = pipe.fit(xTrain, yTrain)
 
-    # (b) Thresholds learned from TRAINING subjects only
-    thresholds = {"recording": 0.5, **{a: 0.5 for a in AGGREGATORS}}
+    # Thresholds come from the training people only.
+    thresholds = {"recording": 0.5, **{agg: 0.5 for agg in aggregators}}
     if cfg.threshold == "youden_inner":
-        oof = inner_oof_scores(model, X_tr, y_tr, g_tr, inner)
-        thresholds["recording"] = youden_threshold(y_tr, oof)
+        oof = innerOofScores(model, xTrain, yTrain, gTrain, innerCv)
+        thresholds["recording"] = youdenThreshold(yTrain, oof)
         for agg in ("mean", "median", "logit_mean"):
-            sub = aggregate_by_subject(oof, g_tr, y_tr, agg)
-            thresholds[agg] = youden_threshold(sub["y"], sub["score"])
-    thresholds["majority"] = 0.5  # >= half of the recordings voted PD
+            perSubject = aggregateBySubject(oof, gTrain, yTrain, agg)
+            thresholds[agg] = youdenThreshold(perSubject["y"], perSubject["score"])
+    thresholds["majority"] = 0.5  # at least half the recordings voted PD
 
-    # (c) Predict the held-out subjects
-    s_te = positive_scores(model, X_te)
-    rec = pd.DataFrame({"row": te, "subject_id": g_te, "y": y_te, "score": s_te,
-                        "pred": (s_te >= thresholds["recording"]).astype(int)})
-    subj_frames = []
-    for agg in AGGREGATORS:
-        sub = aggregate_by_subject(s_te, g_te, y_te, agg, rec_threshold=thresholds["recording"])
-        sub["pred"] = (sub["score"] >= thresholds[agg]).astype(int)
-        sub["aggregator"] = agg
-        subj_frames.append(sub)
-    for f in [rec] + subj_frames:
-        f["model"], f["repeat"], f["fold"] = name, repeat, fold
+    # Now score the people we held out.
+    testScores = positiveScores(model, xTest)
+    recordingPreds = pd.DataFrame({
+        "row": testIdx, "subject_id": gTest, "y": yTest, "score": testScores,
+        "pred": (testScores >= thresholds["recording"]).astype(int),
+    })
+    subjectFrames = []
+    for agg in aggregators:
+        perSubject = aggregateBySubject(testScores, gTest, yTest, agg,
+                                        recThreshold=thresholds["recording"])
+        perSubject["pred"] = (perSubject["score"] >= thresholds[agg]).astype(int)
+        perSubject["aggregator"] = agg
+        subjectFrames.append(perSubject)
+    for frame in [recordingPreds] + subjectFrames:
+        frame["model"], frame["repeat"], frame["fold"] = name, repeat, fold
 
-    used = selected_feature_names(model)
+    usedFeatures = selectedFeatureNames(model)
     return {
-        "recording": rec,
-        "subject": pd.concat(subj_frames, ignore_index=True),
-        "features": used,
-        "params": {"model": name, "repeat": repeat, "fold": fold, **best_params,
-                   **{f"thr_{k}": v for k, v in thresholds.items()},
-                   "n_features_used": len(used)},
+        "recording": recordingPreds,
+        "subject": pd.concat(subjectFrames, ignore_index=True),
+        "features": usedFeatures,
+        "params": {"model": name, "repeat": repeat, "fold": fold, **bestParams,
+                   **{f"thr_{key}": value for key, value in thresholds.items()},
+                   "n_features_used": len(usedFeatures)},
     }
 
 
-# =============================================================================
-# 7. Repeated outer CV for one model
-# =============================================================================
-def cross_validate_model(cfg: Config, name: str, X, y, groups, label: Optional[str] = None):
+# ---------------------------------------------------------------------------
+# Repeated outer CV for one model
+# ---------------------------------------------------------------------------
+def crossValidateModel(cfg: Config, name: str, X, y, groups, label: Optional[str] = None):
     label = label or name
-    repeats = 1 if cfg.cv in ("logo", "gkf") else cfg.repeats  # deterministic splitters
+    repeats = 1 if cfg.cv in ("logo", "gkf") else cfg.repeats  # those splitters aren't random
     jobs = []
-    for r in range(repeats):
-        for k, (tr, te) in enumerate(iter_group_splits(make_outer_cv(cfg, r), X, y, groups)):
-            jobs.append((r, k, tr, te))
-    t0 = time.time()
-    results = Parallel(n_jobs=cfg.n_jobs)(
-        delayed(run_fold)(cfg, name, X, y, groups, tr, te, r, k) for r, k, tr, te in jobs
+    for repeat in range(repeats):
+        splits = iterGroupSplits(makeOuterCv(cfg, repeat), X, y, groups)
+        for fold, (trainIdx, testIdx) in enumerate(splits):
+            jobs.append((repeat, fold, trainIdx, testIdx))
+    started = time.time()
+    results = Parallel(n_jobs=cfg.nJobs)(
+        delayed(runFold)(cfg, name, X, y, groups, trainIdx, testIdx, repeat, fold)
+        for repeat, fold, trainIdx, testIdx in jobs
     )
-    rec = pd.concat([res["recording"] for res in results], ignore_index=True)
-    subj = pd.concat([res["subject"] for res in results], ignore_index=True)
-    rec["model"] = label
-    subj["model"] = label
+    recordingPreds = pd.concat([res["recording"] for res in results], ignore_index=True)
+    subjectPreds = pd.concat([res["subject"] for res in results], ignore_index=True)
+    recordingPreds["model"] = label
+    subjectPreds["model"] = label
     params = pd.DataFrame([res["params"] for res in results]).assign(model=label)
-    feats = pd.Series([f for res in results for f in res["features"]]).value_counts()
-    stability = (feats / len(results)).rename("selection_frequency").to_frame()
+    featureCounts = pd.Series([f for res in results for f in res["features"]]).value_counts()
+    stability = (featureCounts / len(results)).rename("selection_frequency").to_frame()
     stability["model"] = label
-    LOG.info("  %-28s %d outer folds in %.0fs", label, len(results), time.time() - t0)
-    return rec, subj, params, stability
+    logger.info("  %-28s %d outer folds in %.0fs", label, len(results), time.time() - started)
+    return recordingPreds, subjectPreds, params, stability
 
 
-def summarise(rec: pd.DataFrame, subj: pd.DataFrame) -> pd.DataFrame:
-    """Metrics on pooled out-of-fold predictions, per repeat -> mean/sd over repeats."""
+def summarise(recordingPreds: pd.DataFrame, subjectPreds: pd.DataFrame) -> pd.DataFrame:
+    """Metrics on the pooled out-of-fold predictions of each repeat, then mean/sd over repeats."""
     rows = []
-    for (model, r), d in rec.groupby(["model", "repeat"]):
-        rows.append({"model": model, "level": "recording", "repeat": r,
-                     **binary_metrics(d["y"], d["score"], d["pred"])})
-    for (model, agg, r), d in subj.groupby(["model", "aggregator", "repeat"]):
-        rows.append({"model": model, "level": f"subject_{agg}", "repeat": r,
-                     **binary_metrics(d["y"], d["score"], d["pred"])})
-    per_repeat = pd.DataFrame(rows)
-    metric_cols = [c for c in per_repeat.columns if c not in ("model", "level", "repeat")]
-    g = per_repeat.groupby(["model", "level"])[metric_cols]
-    out = g.mean().add_suffix("_mean").join(g.std(ddof=0).add_suffix("_sd"))
-    return out.reset_index()
+    for (model, repeat), d in recordingPreds.groupby(["model", "repeat"]):
+        rows.append({"model": model, "level": "recording", "repeat": repeat,
+                     **binaryMetrics(d["y"], d["score"], d["pred"])})
+    for (model, agg, repeat), d in subjectPreds.groupby(["model", "aggregator", "repeat"]):
+        rows.append({"model": model, "level": f"subject_{agg}", "repeat": repeat,
+                     **binaryMetrics(d["y"], d["score"], d["pred"])})
+    perRepeat = pd.DataFrame(rows)
+    metricCols = [c for c in perRepeat.columns if c not in ("model", "level", "repeat")]
+    grouped = perRepeat.groupby(["model", "level"])[metricCols]
+    summary = grouped.mean().add_suffix("_mean").join(grouped.std(ddof=0).add_suffix("_sd"))
+    return summary.reset_index()
 
 
-# =============================================================================
-# 8. Leakage audit: what happens if you do it the naive way
-# =============================================================================
-def leakage_audit(cfg: Config, X, y, groups, model_name: str = "svm_rbf") -> pd.DataFrame:
-    """Compare correct grouped CV against two common mistakes (no tuning)."""
-    LOG.info("Leakage audit with %s ...", model_name)
-    spec = MODEL_ZOO[model_name]
+# ---------------------------------------------------------------------------
+# Leakage audit: how much the usual shortcuts inflate the numbers
+# ---------------------------------------------------------------------------
+def leakageAudit(cfg: Config, X, y, groups, modelName: str = "svm_rbf") -> pd.DataFrame:
+    """Compare proper grouped CV with two common mistakes (no tuning)."""
+    logger.info("Leakage audit with %s ...", modelName)
+    spec = modelZoo[modelName]
     rows = []
 
-    def _evaluate(splits, prefit_X=None, label=""):
-        s = np.full(len(y), np.nan)
-        for tr, te in splits:
-            if prefit_X is None:
-                m = spec.build(cfg, y[tr], cfg.seed).fit(X.iloc[tr], y[tr])
-                s[te] = positive_scores(m, X.iloc[te])
+    def evaluate(splits, preselectedX=None, label=""):
+        scores = np.full(len(y), np.nan)
+        for trainIdx, testIdx in splits:
+            if preselectedX is None:
+                fitted = spec.build(cfg, y[trainIdx], cfg.seed).fit(X.iloc[trainIdx], y[trainIdx])
+                scores[testIdx] = positiveScores(fitted, X.iloc[testIdx])
             else:
-                clf = clone(spec.build(cfg, y[tr], cfg.seed)[-1]).fit(prefit_X[tr], y[tr])
-                s[te] = positive_scores(clf, prefit_X[te])
-        sub = aggregate_by_subject(s, groups, y, "mean")
+                clf = clone(spec.build(cfg, y[trainIdx], cfg.seed)[-1])
+                clf.fit(preselectedX[trainIdx], y[trainIdx])
+                scores[testIdx] = positiveScores(clf, preselectedX[testIdx])
+        perSubject = aggregateBySubject(scores, groups, y, "mean")
         rows.append({"scenario": label,
-                     "recording_auc": roc_auc_score(y, s),
-                     "subject_auc_mean": roc_auc_score(sub["y"], sub["score"])})
+                     "recording_auc": roc_auc_score(y, scores),
+                     "subject_auc_mean": roc_auc_score(perSubject["y"], perSubject["score"])})
 
-    sgkf = StratifiedGroupKFold(cfg.n_splits, shuffle=True, random_state=cfg.seed)
-    skf = StratifiedKFold(cfg.n_splits, shuffle=True, random_state=cfg.seed)
+    groupedCv = StratifiedGroupKFold(cfg.nSplits, shuffle=True, random_state=cfg.seed)
+    plainCv = StratifiedKFold(cfg.nSplits, shuffle=True, random_state=cfg.seed)
 
-    _evaluate(list(iter_group_splits(sgkf, X, y, groups)),
-              label="CORRECT: grouped CV, selection inside folds")
-    _evaluate(list(skf.split(X, y)),
-              label="LEAKY: recordings split independently (StratifiedKFold)")
-    # Supervised selection fitted on ALL data, then grouped CV of the classifier only
-    full = spec.build(cfg, y, cfg.seed)
-    X_sel = full[:-1].fit_transform(X, y)
-    _evaluate(list(iter_group_splits(sgkf, X, y, groups)), prefit_X=X_sel,
-              label="LEAKY: feature selection on full data before grouped CV")
+    evaluate(list(iterGroupSplits(groupedCv, X, y, groups)),
+             label="CORRECT: grouped CV, selection inside folds")
+    evaluate(list(plainCv.split(X, y)),
+             label="LEAKY: recordings split independently (StratifiedKFold)")
+    # Feature selection fitted on everything first, then grouped CV of the classifier alone.
+    fullPipe = spec.build(cfg, y, cfg.seed)
+    selectedX = fullPipe[:-1].fit_transform(X, y)
+    evaluate(list(iterGroupSplits(groupedCv, X, y, groups)), preselectedX=selectedX,
+             label="LEAKY: feature selection on full data before grouped CV")
     return pd.DataFrame(rows)
 
 
-# =============================================================================
-# 9. Final model + inference helper
-# =============================================================================
-def fit_final_model(cfg: Config, name: str, X, y, groups, aggregator: str) -> dict:
-    """Refit on all subjects: grouped tuning + grouped OOF threshold selection."""
-    spec = MODEL_ZOO[name]
-    cv = StratifiedGroupKFold(n_splits=cfg.n_splits, shuffle=True, random_state=cfg.seed)
+# ---------------------------------------------------------------------------
+# Final model and predicting for new people
+# ---------------------------------------------------------------------------
+def fitFinalModel(cfg: Config, name: str, X, y, groups, aggregator: str) -> dict:
+    """Refit on everyone, still tuning and picking thresholds with person-grouped CV."""
+    spec = modelZoo[name]
+    cv = StratifiedGroupKFold(n_splits=cfg.nSplits, shuffle=True, random_state=cfg.seed)
     pipe = spec.build(cfg, y, cfg.seed)
-    best_params = {}
+    bestParams = {}
     if cfg.tune and spec.grid:
-        search = GridSearchCV(pipe, spec.grid, scoring="roc_auc", cv=cv, n_jobs=cfg.n_jobs)
+        search = GridSearchCV(pipe, spec.grid, scoring="roc_auc", cv=cv, n_jobs=cfg.nJobs)
         search.fit(X, y, groups=groups)
-        model, best_params = search.best_estimator_, search.best_params_
+        model, bestParams = search.best_estimator_, search.best_params_
     else:
         model = pipe.fit(X, y)
-    oof = inner_oof_scores(model, X, y, groups, cv)
-    rec_thr = youden_threshold(y, oof)
-    sub = aggregate_by_subject(oof, groups, y, aggregator, rec_threshold=rec_thr)
-    subj_thr = 0.5 if aggregator == "majority" else youden_threshold(sub["y"], sub["score"])
+    oof = innerOofScores(model, X, y, groups, cv)
+    recThreshold = youdenThreshold(y, oof)
+    perSubject = aggregateBySubject(oof, groups, y, aggregator, recThreshold=recThreshold)
+    if aggregator == "majority":
+        subjectThreshold = 0.5
+    else:
+        subjectThreshold = youdenThreshold(perSubject["y"], perSubject["score"])
     return {
         "pipeline": model,
         "model_name": name,
         "feature_names": list(X.columns),
         "aggregator": aggregator,
-        "recording_threshold": rec_thr,
-        "subject_threshold": subj_thr,
-        "best_params": best_params,
-        "selected_features": selected_feature_names(model),
-        "positive_label": POSITIVE_LABEL_NAME,
+        "recording_threshold": recThreshold,
+        "subject_threshold": subjectThreshold,
+        "best_params": bestParams,
+        "selected_features": selectedFeatureNames(model),
+        "positive_label": positiveLabel,
         "sklearn_version": sklearn.__version__,
         "trained_on": {"n_recordings": int(len(y)), "n_subjects": int(len(np.unique(groups)))},
     }
 
 
-def predict_subjects(bundle: dict, df: pd.DataFrame, id_col: str = "id") -> pd.DataFrame:
-    """Per-patient diagnosis for new data (any number of recordings per subject)."""
+def predictSubjects(bundle: dict, df: pd.DataFrame, idCol: str = "id") -> pd.DataFrame:
+    """One prediction per person for new data (any number of recordings each)."""
     missing = set(bundle["feature_names"]) - set(df.columns)
     if missing:
-        raise KeyError(f"{len(missing)} expected feature columns missing, e.g. {sorted(missing)[:5]}")
+        raise KeyError(f"{len(missing)} expected feature columns missing, "
+                       f"e.g. {sorted(missing)[:5]}")
     X = (df[bundle["feature_names"]].apply(pd.to_numeric, errors="coerce")
          .replace([np.inf, -np.inf], np.nan))
-    subject = df[id_col].to_numpy() if id_col in df.columns else np.arange(len(df))
-    s = positive_scores(bundle["pipeline"], X)
-    out = aggregate_by_subject(s, subject, method=bundle["aggregator"],
-                               rec_threshold=bundle["recording_threshold"])
-    out["n_recordings"] = pd.Series(subject).value_counts().reindex(out["subject_id"]).to_numpy()
-    out["prediction"] = np.where(out["score"] >= bundle["subject_threshold"],
-                                 POSITIVE_LABEL_NAME, NEGATIVE_LABEL_NAME)
-    return out.rename(columns={"score": "pd_score"})
+    subject = df[idCol].to_numpy() if idCol in df.columns else np.arange(len(df))
+    scores = positiveScores(bundle["pipeline"], X)
+    result = aggregateBySubject(scores, subject, method=bundle["aggregator"],
+                                recThreshold=bundle["recording_threshold"])
+    result["n_recordings"] = (pd.Series(subject).value_counts()
+                              .reindex(result["subject_id"]).to_numpy())
+    result["prediction"] = np.where(result["score"] >= bundle["subject_threshold"],
+                                    positiveLabel, negativeLabel)
+    return result.rename(columns={"score": "pd_score"})
 
 
-# =============================================================================
-# 10. Plots
-# =============================================================================
-def plot_results(subj: pd.DataFrame, stability: pd.DataFrame, best: str, out: Path,
-                 model_order: List[str]) -> None:
+# ---------------------------------------------------------------------------
+# Plots
+# ---------------------------------------------------------------------------
+def plotResults(subjectPreds: pd.DataFrame, stability: pd.DataFrame, best: str, outDir: Path,
+                modelOrder: List[str]) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    # Fixed categorical order: a model keeps its colour regardless of its rank.
+    # Colours follow the model order, so a model keeps its colour whatever its rank.
     palette = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6",
                "#e34948"]
-    color_of = {m: palette[i] for i, m in enumerate(model_order[: len(palette)])}
-    ink, ink2, muted, grid, axis, surface = ("#0b0b0b", "#52514e", "#898781", "#e1e0d9",
-                                             "#c3c2b7", "#fcfcfb")
-    plt.rcParams.update({"font.size": 10, "axes.edgecolor": axis, "axes.labelcolor": ink2,
+    colorOf = {model: palette[i] for i, model in enumerate(modelOrder[: len(palette)])}
+    ink, ink2, muted, gridColor, axisColor, surface = (
+        "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb")
+    plt.rcParams.update({"font.size": 10, "axes.edgecolor": axisColor, "axes.labelcolor": ink2,
                          "xtick.color": muted, "ytick.color": muted, "axes.spines.top": False,
                          "axes.spines.right": False, "figure.facecolor": surface,
                          "axes.facecolor": surface, "legend.labelcolor": ink2})
 
     fig, ax = plt.subplots(figsize=(6.2, 5.6), dpi=150)
-    d = subj[(subj["aggregator"] == "mean") & (subj["repeat"] == 0)
-             & subj["model"].isin(color_of)]
+    firstRepeat = subjectPreds[(subjectPreds["aggregator"] == "mean")
+                               & (subjectPreds["repeat"] == 0)
+                               & subjectPreds["model"].isin(colorOf)]
     curves = []
-    for model, dm in d.groupby("model"):
-        fpr, tpr, _ = roc_curve(dm["y"], dm["score"])
-        curves.append((roc_auc_score(dm["y"], dm["score"]), model, fpr, tpr))
-    for auc, model, fpr, tpr in sorted(curves, reverse=True):  # legend ordered by AUC
-        ax.plot(fpr, tpr, lw=2.4 if model == best else 1.6, color=color_of[model],
+    for model, d in firstRepeat.groupby("model"):
+        fpr, tpr, _ = roc_curve(d["y"], d["score"])
+        curves.append((roc_auc_score(d["y"], d["score"]), model, fpr, tpr))
+    for auc, model, fpr, tpr in sorted(curves, reverse=True):  # legend sorted by AUC
+        ax.plot(fpr, tpr, lw=2.4 if model == best else 1.6, color=colorOf[model],
                 label=f"{model}  (AUC {auc:.3f})", solid_capstyle="round")
-    ax.plot([0, 1], [0, 1], ls="--", lw=1, color=axis)
+    ax.plot([0, 1], [0, 1], ls="--", lw=1, color=axisColor)
     ax.set(xlabel="1 − specificity (healthy flagged as PD)", ylabel="Sensitivity (PD detected)",
            xlim=(0, 1), ylim=(0, 1.01))
     ax.set_title("Subject-level ROC, out-of-fold (soft voting, repeat 1)", loc="left",
                  color=ink, fontsize=11)
-    ax.grid(color=grid, lw=0.8)
+    ax.grid(color=gridColor, lw=0.8)
     ax.legend(loc="lower right", frameon=False, fontsize=8.5)
     fig.tight_layout()
-    fig.savefig(out / "roc_subject_level.png")
+    fig.savefig(outDir / "roc_subject_level.png")
     plt.close(fig)
 
     top = stability[stability["model"] == best].head(20).iloc[::-1]
     if len(top):
         fig, ax = plt.subplots(figsize=(6.8, 5.8), dpi=150)
-        ax.barh(top.index, top["selection_frequency"], color=color_of.get(best, palette[0]),
+        ax.barh(top.index, top["selection_frequency"], color=colorOf.get(best, palette[0]),
                 height=0.65)
         ax.set_xlim(0, 1)
         ax.set_xlabel("Share of outer folds in which the feature was selected")
         ax.set_title(f"Most stable features, {best}", loc="left", color=ink, fontsize=11)
-        ax.grid(axis="x", color=grid, lw=0.8)
+        ax.grid(axis="x", color=gridColor, lw=0.8)
         ax.tick_params(axis="y", labelsize=8)
         fig.tight_layout()
-        fig.savefig(out / "feature_stability.png")
+        fig.savefig(outDir / "feature_stability.png")
         plt.close(fig)
 
 
-# =============================================================================
-# 11. Orchestration
-# =============================================================================
-def parse_args(argv=None) -> Config:
-    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
-                                formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    d = Config(data="")
-    p.add_argument("--data", required=True, help=".xlsx or .csv file")
-    p.add_argument("--out", default=d.out)
-    p.add_argument("--id-col", default=d.id_col)
-    p.add_argument("--target-col", default=d.target_col)
-    p.add_argument("--models", nargs="+", default=[m for m in d.models if m in MODEL_ZOO],
-                   choices=list(MODEL_ZOO))
-    p.add_argument("--cv", default=d.cv, choices=["sgkf", "gkf", "logo"],
-                   help="sgkf=StratifiedGroupKFold, gkf=GroupKFold, logo=Leave-One-Subject-Out")
-    p.add_argument("--n-splits", type=int, default=d.n_splits)
-    p.add_argument("--repeats", type=int, default=d.repeats)
-    p.add_argument("--inner-splits", type=int, default=d.inner_splits)
-    p.add_argument("--no-tune", action="store_true")
-    p.add_argument("--threshold", default=d.threshold, choices=["youden_inner", "fixed"])
-    p.add_argument("--corr-threshold", type=float, default=d.corr_threshold)
-    p.add_argument("--corr-method", default=d.corr_method, choices=["spearman", "pearson"])
-    p.add_argument("--no-early-fusion", action="store_true")
-    p.add_argument("--no-leakage-audit", action="store_true")
-    p.add_argument("--no-final-model", action="store_true")
-    p.add_argument("--final-aggregator", default=d.final_aggregator, choices=AGGREGATORS)
-    p.add_argument("--bootstrap", type=int, default=d.bootstrap)
-    p.add_argument("--seed", type=int, default=d.seed)
-    p.add_argument("--n-jobs", type=int, default=d.n_jobs)
-    a = p.parse_args(argv)
+# ---------------------------------------------------------------------------
+# Command line and the main run
+# ---------------------------------------------------------------------------
+def parseArgs(argv=None) -> Config:
+    parser = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0],
+                                     formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    defaults = Config(data="")
+    parser.add_argument("--data", required=True, help=".xlsx or .csv file")
+    parser.add_argument("--out", default=defaults.out)
+    parser.add_argument("--id-col", default=defaults.idCol)
+    parser.add_argument("--target-col", default=defaults.targetCol)
+    parser.add_argument("--models", nargs="+",
+                        default=[m for m in defaults.models if m in modelZoo],
+                        choices=list(modelZoo))
+    parser.add_argument("--cv", default=defaults.cv, choices=["sgkf", "gkf", "logo"],
+                        help="sgkf=StratifiedGroupKFold, gkf=GroupKFold, "
+                             "logo=Leave-One-Subject-Out")
+    parser.add_argument("--n-splits", type=int, default=defaults.nSplits)
+    parser.add_argument("--repeats", type=int, default=defaults.repeats)
+    parser.add_argument("--inner-splits", type=int, default=defaults.innerSplits)
+    parser.add_argument("--no-tune", action="store_true")
+    parser.add_argument("--threshold", default=defaults.threshold,
+                        choices=["youden_inner", "fixed"])
+    parser.add_argument("--corr-threshold", type=float, default=defaults.corrThreshold)
+    parser.add_argument("--corr-method", default=defaults.corrMethod,
+                        choices=["spearman", "pearson"])
+    parser.add_argument("--no-early-fusion", action="store_true")
+    parser.add_argument("--no-leakage-audit", action="store_true")
+    parser.add_argument("--no-final-model", action="store_true")
+    parser.add_argument("--final-aggregator", default=defaults.finalAggregator,
+                        choices=aggregators)
+    parser.add_argument("--bootstrap", type=int, default=defaults.bootstrap)
+    parser.add_argument("--seed", type=int, default=defaults.seed)
+    parser.add_argument("--n-jobs", type=int, default=defaults.nJobs)
+    args = parser.parse_args(argv)
     return Config(
-        data=a.data, out=a.out, id_col=a.id_col, target_col=a.target_col, models=tuple(a.models),
-        cv=a.cv, n_splits=a.n_splits, repeats=a.repeats, inner_splits=a.inner_splits,
-        tune=not a.no_tune, threshold=a.threshold, corr_threshold=a.corr_threshold,
-        corr_method=a.corr_method, early_fusion=not a.no_early_fusion,
-        leakage_audit=not a.no_leakage_audit, final_model=not a.no_final_model,
-        final_aggregator=a.final_aggregator, bootstrap=a.bootstrap, seed=a.seed, n_jobs=a.n_jobs,
+        data=args.data, out=args.out, idCol=args.id_col, targetCol=args.target_col,
+        models=tuple(args.models), cv=args.cv, nSplits=args.n_splits, repeats=args.repeats,
+        innerSplits=args.inner_splits, tune=not args.no_tune, threshold=args.threshold,
+        corrThreshold=args.corr_threshold, corrMethod=args.corr_method,
+        earlyFusion=not args.no_early_fusion, leakageAudit=not args.no_leakage_audit,
+        finalModel=not args.no_final_model, finalAggregator=args.final_aggregator,
+        bootstrap=args.bootstrap, seed=args.seed, nJobs=args.n_jobs,
     )
 
 
 def main(argv=None) -> int:
-    cfg = parse_args(argv)
-    out = Path(cfg.out)
-    out.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(message)s", datefmt="%H:%M:%S",
+    cfg = parseArgs(argv)
+    outDir = Path(cfg.out)
+    outDir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(message)s",
+                        datefmt="%H:%M:%S",
                         handlers=[logging.StreamHandler(sys.stdout),
-                                  logging.FileHandler(out / "run.log", mode="w")])
+                                  logging.FileHandler(outDir / "run.log", mode="w")])
     warnings.filterwarnings("ignore", category=UserWarning)
     np.random.seed(cfg.seed)
-    LOG.info("Config: %s", json.dumps(asdict(cfg)))
+    logger.info("Config: %s", json.dumps(asdict(cfg)))
 
-    X, y, groups, subject_map = load_dataset(cfg)
-    subject_map.to_csv(out / "subject_id_mapping.csv", index=False)
+    X, y, groups, subjectMap = loadDataset(cfg)
+    subjectMap.to_csv(outDir / "subject_id_mapping.csv", index=False)
 
-    # Fold composition report (repeat 0)
-    comp = []
-    for k, (tr, te) in enumerate(iter_group_splits(make_outer_cv(cfg, 0), X, y, groups)):
-        ts = pd.Series(y[te]).groupby(groups[te]).first()
-        comp.append({"fold": k, "test_subjects": len(ts), "test_PD": int(ts.sum()),
-                     "test_HC": int((ts == 0).sum()), "test_recordings": len(te),
-                     "train_subjects": len(np.unique(groups[tr])), "subject_overlap": 0})
-        if cfg.cv == "logo" and k >= 4:
+    # Show what the outer folds look like (first repeat).
+    foldRows = []
+    outerSplits = iterGroupSplits(makeOuterCv(cfg, 0), X, y, groups)
+    for fold, (trainIdx, testIdx) in enumerate(outerSplits):
+        testLabels = pd.Series(y[testIdx]).groupby(groups[testIdx]).first()
+        foldRows.append({"fold": fold, "test_subjects": len(testLabels),
+                         "test_PD": int(testLabels.sum()),
+                         "test_HC": int((testLabels == 0).sum()),
+                         "test_recordings": len(testIdx),
+                         "train_subjects": len(np.unique(groups[trainIdx])),
+                         "subject_overlap": 0})
+        if cfg.cv == "logo" and fold >= 4:
             break
-    LOG.info("Outer folds (repeat 1), all verified subject-disjoint:\n%s",
-             pd.DataFrame(comp).to_string(index=False))
+    logger.info("Outer folds (repeat 1), all verified subject-disjoint:\n%s",
+                pd.DataFrame(foldRows).to_string(index=False))
 
-    # --- Late fusion: model recordings, aggregate predictions per subject -----
-    LOG.info("Nested, subject-grouped CV (late fusion: 1 row per recording)")
-    all_rec, all_subj, all_params, all_stab = [], [], [], []
+    # Late fusion: model each recording, then combine predictions per person.
+    logger.info("Nested, subject-grouped CV (late fusion: 1 row per recording)")
+    allRecording, allSubject, allParams, allStability = [], [], [], []
     for name in cfg.models:
-        r, s, p, st = cross_validate_model(cfg, name, X, y, groups)
-        all_rec.append(r); all_subj.append(s); all_params.append(p); all_stab.append(st)
+        recordingPreds, subjectPreds, params, stability = crossValidateModel(cfg, name, X, y, groups)
+        allRecording.append(recordingPreds)
+        allSubject.append(subjectPreds)
+        allParams.append(params)
+        allStability.append(stability)
 
-    # --- Early fusion: average each subject's recordings, model 1 row/subject --
-    if cfg.early_fusion:
-        LOG.info("Nested CV (early fusion: features averaged per subject, 1 row per subject)")
-        Xs = X.groupby(groups).mean()
-        ys = pd.Series(y).groupby(groups).first().to_numpy()
-        gs = Xs.index.to_numpy()
+    # Early fusion: average each person's recordings, then model one row per person.
+    if cfg.earlyFusion:
+        logger.info("Nested CV (early fusion: features averaged per subject, 1 row per subject)")
+        xSubjects = X.groupby(groups).mean()
+        ySubjects = pd.Series(y).groupby(groups).first().to_numpy()
+        gSubjects = xSubjects.index.to_numpy()
         for name in cfg.models:
-            r, s, p, st = cross_validate_model(cfg, name, Xs.reset_index(drop=True), ys, gs,
-                                               label=f"{name} [early fusion]")
-            s = s[s["aggregator"] == "mean"]  # one row per subject: all aggregators identical
-            all_rec.append(r.iloc[0:0]); all_subj.append(s); all_params.append(p)
-            all_stab.append(st)
+            recordingPreds, subjectPreds, params, stability = crossValidateModel(
+                cfg, name, xSubjects.reset_index(drop=True), ySubjects, gSubjects,
+                label=f"{name} [early fusion]")
+            # One row per person, so every aggregator gives the same answer; keep one.
+            subjectPreds = subjectPreds[subjectPreds["aggregator"] == "mean"]
+            allRecording.append(recordingPreds.iloc[0:0])
+            allSubject.append(subjectPreds)
+            allParams.append(params)
+            allStability.append(stability)
 
-    rec = pd.concat(all_rec, ignore_index=True)
-    subj = pd.concat(all_subj, ignore_index=True)
-    params = pd.concat(all_params, ignore_index=True)
-    stability = pd.concat(all_stab)
-    summary = summarise(rec, subj)
+    recordingPreds = pd.concat(allRecording, ignore_index=True)
+    subjectPreds = pd.concat(allSubject, ignore_index=True)
+    params = pd.concat(allParams, ignore_index=True)
+    stability = pd.concat(allStability)
+    summary = summarise(recordingPreds, subjectPreds)
 
-    rec.to_csv(out / "oof_recording_predictions.csv", index=False)
-    subj.to_csv(out / "oof_subject_predictions.csv", index=False)
-    params.to_csv(out / "fold_params_and_thresholds.csv", index=False)
-    stability.rename_axis("feature").to_csv(out / "feature_selection_stability.csv")
-    summary.to_csv(out / "cv_summary.csv", index=False)
+    recordingPreds.to_csv(outDir / "oof_recording_predictions.csv", index=False)
+    subjectPreds.to_csv(outDir / "oof_subject_predictions.csv", index=False)
+    params.to_csv(outDir / "fold_params_and_thresholds.csv", index=False)
+    stability.rename_axis("feature").to_csv(outDir / "feature_selection_stability.csv")
+    summary.to_csv(outDir / "cv_summary.csv", index=False)
 
-    # --- Report ----------------------------------------------------------------
-    show = ["roc_auc", "sensitivity", "specificity", "f1", "balanced_accuracy", "mcc"]
+    # Print the results.
+    shownMetrics = ["roc_auc", "sensitivity", "specificity", "f1", "balanced_accuracy", "mcc"]
     table = summary.copy()
-    for m in show:
-        table[m] = table[f"{m}_mean"].map("{:.3f}".format) + " ± " + table[f"{m}_sd"].map("{:.3f}".format)
-    LOG.info("Pooled out-of-fold metrics (mean ± sd over %d repeat(s)):\n%s",
-             1 if cfg.cv != "sgkf" else cfg.repeats,
-             table[["model", "level"] + show].to_string(index=False))
+    for metric in shownMetrics:
+        table[metric] = (table[f"{metric}_mean"].map("{:.3f}".format) + " ± "
+                         + table[f"{metric}_sd"].map("{:.3f}".format))
+    logger.info("Pooled out-of-fold metrics (mean ± sd over %d repeat(s)):\n%s",
+                1 if cfg.cv != "sgkf" else cfg.repeats,
+                table[["model", "level"] + shownMetrics].to_string(index=False))
 
-    ranked = summary[summary["level"] == "subject_mean"].sort_values("roc_auc_mean", ascending=False)
-    LOG.info("Ranking by subject-level AUC (soft voting):\n%s",
-             ranked[["model", "roc_auc_mean", "roc_auc_sd"]].round(3).to_string(index=False))
+    ranked = (summary[summary["level"] == "subject_mean"]
+              .sort_values("roc_auc_mean", ascending=False))
+    logger.info("Ranking by subject-level AUC (soft voting):\n%s",
+                ranked[["model", "roc_auc_mean", "roc_auc_sd"]].round(3).to_string(index=False))
 
-    # Subject-level bootstrap CIs for the best late-fusion model
-    late = summary[(summary["level"] == "subject_mean") & ~summary["model"].str.contains("early")]
-    best_late = late.sort_values("roc_auc_mean", ascending=False).iloc[0]["model"]
-    d0 = subj[(subj["model"] == best_late) & (subj["aggregator"] == "mean") & (subj["repeat"] == 0)]
-    ci = subject_bootstrap_ci(d0, cfg.bootstrap, cfg.seed)
-    ci.insert(0, "point", pd.Series(binary_metrics(d0["y"], d0["score"], d0["pred"])))
-    ci.to_csv(out / f"bootstrap_ci_{best_late}.csv")
-    LOG.info("Subject-level 95%% bootstrap CIs, %s (soft voting, repeat 1, %d resamples):\n%s",
-             best_late, cfg.bootstrap, ci.round(3).to_string())
+    # Bootstrap CIs (resampling people) for the best late-fusion model.
+    lateFusion = summary[(summary["level"] == "subject_mean")
+                         & ~summary["model"].str.contains("early")]
+    bestModel = lateFusion.sort_values("roc_auc_mean", ascending=False).iloc[0]["model"]
+    bestFirstRepeat = subjectPreds[(subjectPreds["model"] == bestModel)
+                                   & (subjectPreds["aggregator"] == "mean")
+                                   & (subjectPreds["repeat"] == 0)]
+    ci = subjectBootstrapCi(bestFirstRepeat, cfg.bootstrap, cfg.seed)
+    ci.insert(0, "point", pd.Series(binaryMetrics(bestFirstRepeat["y"], bestFirstRepeat["score"],
+                                                  bestFirstRepeat["pred"])))
+    ci.to_csv(outDir / f"bootstrap_ci_{bestModel}.csv")
+    logger.info("Subject-level 95%% bootstrap CIs, %s (soft voting, repeat 1, %d resamples):\n%s",
+                bestModel, cfg.bootstrap, ci.round(3).to_string())
 
-    if cfg.leakage_audit:
-        # Needs a pipeline with an explicit supervised selector step to show the
-        # "selection outside CV" mistake; prefer the best model if it has one.
-        has_sel = [m for m in [best_late, *cfg.models]
-                   if "select" in MODEL_ZOO[m].build(cfg, y, 0).named_steps]
-        audit = leakage_audit(cfg, X, y, groups, model_name=(has_sel or [best_late])[0])
-        audit.to_csv(out / "leakage_audit.csv", index=False)
-        LOG.info("Leakage audit (same model, no tuning):\n%s", audit.round(3).to_string(index=False))
+    if cfg.leakageAudit:
+        # Showing the "selection outside CV" mistake needs a model with a separate
+        # selector step; use the best model if it has one.
+        withSelector = [m for m in [bestModel, *cfg.models]
+                        if "select" in modelZoo[m].build(cfg, y, 0).named_steps]
+        audit = leakageAudit(cfg, X, y, groups, modelName=(withSelector or [bestModel])[0])
+        audit.to_csv(outDir / "leakage_audit.csv", index=False)
+        logger.info("Leakage audit (same model, no tuning):\n%s",
+                    audit.round(3).to_string(index=False))
 
     try:
-        plot_results(subj, stability, best_late, out, model_order=list(cfg.models))
-    except Exception as exc:  # plotting must never break a run
-        LOG.warning("Plotting skipped: %s", exc)
+        plotResults(subjectPreds, stability, bestModel, outDir, modelOrder=list(cfg.models))
+    except Exception as exc:  # a broken plot shouldn't kill the whole run
+        logger.warning("Plotting skipped: %s", exc)
 
-    if cfg.final_model:
-        LOG.info("Refitting %s on all %d subjects ...", best_late, len(np.unique(groups)))
-        bundle = fit_final_model(cfg, best_late, X, y, groups, cfg.final_aggregator)
-        bundle["cv_summary"] = summary[summary["model"] == best_late].to_dict("records")
-        joblib.dump(bundle, out / "final_model.joblib")
-        LOG.info("Saved final_model.joblib | params=%s | %d features used | thresholds: "
-                 "recording=%.3f, subject(%s)=%.3f", bundle["best_params"],
-                 len(bundle["selected_features"]), bundle["recording_threshold"],
-                 bundle["aggregator"], bundle["subject_threshold"])
-        demo = predict_subjects(bundle, pd.concat([X, pd.Series(groups, name=cfg.id_col)], axis=1)
-                                .iloc[:9], id_col=cfg.id_col)
-        LOG.info("predict_subjects() demo on the first 3 subjects (training data, so optimistic):\n%s",
-                 demo.round(3).to_string(index=False))
+    if cfg.finalModel:
+        logger.info("Refitting %s on all %d subjects ...", bestModel, len(np.unique(groups)))
+        bundle = fitFinalModel(cfg, bestModel, X, y, groups, cfg.finalAggregator)
+        bundle["cv_summary"] = summary[summary["model"] == bestModel].to_dict("records")
+        joblib.dump(bundle, outDir / "final_model.joblib")
+        logger.info("Saved final_model.joblib | params=%s | %d features used | thresholds: "
+                    "recording=%.3f, subject(%s)=%.3f", bundle["best_params"],
+                    len(bundle["selected_features"]), bundle["recording_threshold"],
+                    bundle["aggregator"], bundle["subject_threshold"])
+        demoInput = pd.concat([X, pd.Series(groups, name=cfg.idCol)], axis=1).iloc[:9]
+        demo = predictSubjects(bundle, demoInput, idCol=cfg.idCol)
+        logger.info("predictSubjects() demo on the first 3 subjects "
+                    "(training data, so optimistic):\n%s", demo.round(3).to_string(index=False))
 
-    LOG.info("All outputs written to %s", out.resolve())
+    logger.info("All outputs written to %s", outDir.resolve())
     return 0
 
 
 if __name__ == "__main__":
-    # Re-import under the file's real module name so pickled models reference
-    # `pd_voice_pipeline.CorrelationFilter` (loadable elsewhere), not `__main__.…`.
+    # Import the file under its real module name, so the pickled model refers to
+    # pd_voice_pipeline.CorrelationFilter (loadable anywhere), not __main__.
     import importlib
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
